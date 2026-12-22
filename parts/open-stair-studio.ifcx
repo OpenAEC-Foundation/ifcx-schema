@@ -32,6 +32,15 @@
             },
             "upAxis": {
               "dataType": "String"
+            },
+            "generated": {
+              "dataType": "Array",
+              "optional": true,
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              }
             }
           }
         }
@@ -58,7 +67,8 @@
         "objectRestrictions": {
           "values": {
             "definitionPath": {
-              "dataType": "String"
+              "dataType": "String",
+              "optional": true
             },
             "placement": {
               "dataType": "Object"

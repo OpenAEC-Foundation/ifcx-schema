@@ -4,6 +4,14 @@ Welke velden een begrip heeft, staat in het bestand van het domein. Hier staat w
 betekenen en hoe ze samenwerken. Een verwijzing wijst altijd naar waar iets van
 afhangt, zoals in de [modelleerregels](https://github.com/OpenAEC-Foundation/ifcx/blob/main/architecture/modelling-principles.md).
 
+## Pad van een object
+
+Heeft een object een `GlobalId` uit IFC, dan is zijn pad de UUID die daarin zit: dezelfde
+128 bits, in kleine letters met streepjes. `3cHSOn1B5Vx8wg_ICwfkOC` wordt
+`e645c631-04b1-5fec-8eaa-f9233aa6e60c`. Zo verwijzen een planning, een begroting en een
+model naar hetzelfde object, ook als ze het uit een IFC-bestand halen. Een object dat uit een
+IFCX-bestand komt, houdt het pad uit dat bestand.
+
 ## Sparing (`openaec::opening`)
 
 - `host` is het element waar de sparing in zit, `fills` wat erin komt. `fills` mag leeg

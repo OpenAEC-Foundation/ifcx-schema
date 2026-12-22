@@ -13,11 +13,11 @@ Gemaakt door `scripts/harmonize.py`; niet met de hand aanpassen.
 | `parts/foundation.ifcx` | 7 |
 | `parts/ifc.ifcx` | 9 |
 | `parts/ifccad.ifcx` | 70 |
-| `parts/ifcx-explorer.ifcx` | 39 |
+| `parts/ifcx-explorer.ifcx` | 41 |
 | `parts/material.ifcx` | 3 |
 | `parts/open-bim-studio.ifcx` | 32 |
 | `parts/open-calc-studio.ifcx` | 33 |
-| `parts/open-frame-studio.ifcx` | 7 |
+| `parts/open-frame-studio.ifcx` | 14 |
 | `parts/open-office-studio.ifcx` | 2 |
 | `parts/open-paint-studio.ifcx` | 1 |
 | `parts/open-planner-studio.ifcx` | 9 |
@@ -29,7 +29,7 @@ Gemaakt door `scripts/harmonize.py`; niet met de hand aanpassen.
 | `parts/quantity.ifcx` | 1 |
 | `parts/source.ifcx` | 3 |
 | `parts/work.ifcx` | 2 |
-| **Superschema** | **318** |
+| **Superschema** | **327** |
 
 ## Conflicten (0)
 

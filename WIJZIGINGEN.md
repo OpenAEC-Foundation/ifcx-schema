@@ -14,6 +14,11 @@ lezen.
 - Nieuwe optionele velden bij `openaec::opening`, `openaec::quantity`,
   `openaec::project::metadata` en `openaec::source::embeddedFile`.
 - De schemaversie staat alleen nog in `imports`, zie de README.
+- Het pad van een object met een `GlobalId` is de UUID die daarin zit, zie `parts/README.md`.
+- De definities van Open BIM Studio en ifccad hebben nu velden. Van IFCX Explorer blijft
+  alleen `openaec::properties` vrij.
+- Open Frame Studio legt ook profielen, vulling, sierwerk en verbindingen vast.
+- Het schemabestand van de release staat op één regel, zodat het kleiner is.
 - De controle toetst nu ook de definities zelf en de waarden in de voorbeelden.
 
 | Verdwenen | Gebruik nu |
@@ -21,16 +26,16 @@ lezen.
 | `openaec::precast::element`, `openaec::stair::element` | `openaec::ifc4::element` |
 | `openaec::office::payload` | `openaec::source::embeddedFile`; `content` heet daar `data` |
 | `openaec::pile` | `openaec::foundation::pile` |
-| `openaec::sounding` | `openaec::cpt` |
+| `openaec::sounding` | `openaec::cpt`; de meetwaarden van IFCX Explorer staan in `openaec::explorer::cptProfile` |
 | `openaec::cost::costItem` | `openaec::cost::estimateItem` |
-| `openaec::foundation::pilePlan` van IFCX Explorer | `openaec::foundation::pilePlan` van Pile Plan Studio, met `variantId` |
+| `openaec::foundation::pilePlan` van IFCX Explorer | `openaec::foundation::pilePlan` van Pile Plan Studio, met `variantId`; de invoer van IFCX Explorer staat in `openaec::explorer::pilePlanInput` |
 
 Alle tools schrijven `header.openaecSchema` niet meer. Daarnaast per tool:
 
 | Tool | Te doen bij de overstap |
 | --- | --- |
 | IFCX Explorer | De vervangen namen uit de tabel hierboven. Een taak heeft nu `name` en `predefinedType`; een voorganger is een eigen `openaec::planning::sequence`. |
-| Open BIM Studio | Schrijf naast de eigen `opening` ook `openaec::opening`, met maat, `exteriorDirection` en `OperationType`. Schrijf `openaec::project::metadata`. Geef de 32 eigen definities hun velden. |
+| Open BIM Studio | Schrijf naast de eigen `opening` ook `openaec::opening`, met maat, `exteriorDirection` en `OperationType`. Schrijf `openaec::project::metadata`. |
 | Open Calc Studio | Zoek de schemaversie eerst in `imports`. Schrijf `openaec::project::metadata`. Verwijs vanuit een post met `openaec::work::reference` naar het werk. |
 | Open Frame Studio | `hingeSide` ook als `bsi::ifc::prop::OperationType` schrijven. |
 | Open Infra Studio | `manhole::rotation` heeft nu de grootheid `Plane angle` en staat dus in radialen. |

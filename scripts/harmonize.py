@@ -87,9 +87,10 @@ def lees(pad):
     return json.loads(pad.read_text(encoding="utf-8"), object_pairs_hook=geen_dubbele)
 
 
-def schrijf(pad, doc):
+def schrijf(pad, doc, compact=False):
     pad.parent.mkdir(parents=True, exist_ok=True)
-    pad.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    opmaak = {"separators": (",", ":")} if compact else {"indent": 2}
+    pad.write_text(json.dumps(doc, ensure_ascii=False, **opmaak) + "\n", encoding="utf-8", newline="\n")
 
 
 def main():
@@ -181,7 +182,7 @@ def main():
     if not args.versie:
         schrijf(ROOT / "schemas/openaec.ifcx", superschema)
         return 0
-    schrijf(ROOT / "dist/openaec.ifcx", superschema)
+    schrijf(ROOT / "dist/openaec.ifcx", superschema, compact=True)
     for naam in ("voorbeeld", "heiwerk"):
         voorbeeld = lees(ROOT / f"examples/{naam}.ifcx")
         voorbeeld["imports"] = [{"uri": RELEASE_URL.format(args.versie)}]

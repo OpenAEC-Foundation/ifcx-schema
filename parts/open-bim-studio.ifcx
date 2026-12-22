@@ -2,170 +2,1468 @@
   "header": {
     "id": "urn:openaec:schema:open-bim-studio",
     "ifcxVersion": "ifcx_alpha",
-    "dataVersion": "0.1.0",
+    "dataVersion": "0.2.0",
     "author": "OpenAEC Foundation",
-    "timestamp": "2026-12-22T08:46:12Z"
+    "timestamp": "2026-12-22T12:40:55Z"
   },
   "imports": [],
   "schemas": {
     "openaec::open-bim-studio::component": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "Integer"
+            },
+            "name": {
+              "dataType": "String"
+            },
+            "parts": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "id": {
+                        "dataType": "Integer"
+                      },
+                      "level": {
+                        "dataType": "Integer"
+                      },
+                      "kind": {
+                        "dataType": "Integer"
+                      },
+                      "height": {
+                        "dataType": "Real",
+                        "quantityKind": "Length"
+                      },
+                      "points": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Array",
+                            "arrayRestrictions": {
+                              "min": 2,
+                              "max": 2,
+                              "value": {
+                                "dataType": "Real",
+                                "quantityKind": "Length"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "text": {
+                        "dataType": "String"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "role": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "connectors": {
+              "dataType": "Array",
+              "optional": true,
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "min": 8,
+                    "max": 8,
+                    "value": {
+                      "dataType": "Real"
+                    }
+                  }
+                }
+              }
+            },
+            "solids": {
+              "dataType": "Array",
+              "optional": true,
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "kind": {
+                        "dataType": "Integer"
+                      },
+                      "operation": {
+                        "dataType": "Integer"
+                      },
+                      "origin": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "min": 3,
+                          "max": 3,
+                          "value": {
+                            "dataType": "Real",
+                            "quantityKind": "Length"
+                          }
+                        }
+                      },
+                      "size": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "min": 3,
+                          "max": 3,
+                          "value": {
+                            "dataType": "Real",
+                            "quantityKind": "Length"
+                          }
+                        }
+                      },
+                      "angle": {
+                        "dataType": "Real",
+                        "quantityKind": "Plane angle"
+                      },
+                      "profile": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Array",
+                            "arrayRestrictions": {
+                              "min": 2,
+                              "max": 2,
+                              "value": {
+                                "dataType": "Real",
+                                "quantityKind": "Length"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "material": {
+                        "dataType": "String"
+                      },
+                      "points": {
+                        "dataType": "Array",
+                        "optional": true,
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Array",
+                            "arrayRestrictions": {
+                              "min": 3,
+                              "max": 3,
+                              "value": {
+                                "dataType": "Real",
+                                "quantityKind": "Length"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "faces": {
+                        "dataType": "Array",
+                        "optional": true,
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Integer"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::curtain": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "Integer"
+            },
+            "level": {
+              "dataType": "Integer"
+            },
+            "start": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 2,
+                "max": 2,
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            },
+            "finish": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 2,
+                "max": 2,
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            },
+            "height": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "bay": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "row": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "material": {
+              "dataType": "String"
+            },
+            "bulge": {
+              "dataType": "Real",
+              "optional": true,
+              "quantityKind": "Length"
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::dimension": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "Integer"
+            },
+            "first": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 2,
+                "max": 2,
+                "value": {
+                  "dataType": "Integer"
+                }
+              }
+            },
+            "second": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 2,
+                "max": 2,
+                "value": {
+                  "dataType": "Integer"
+                }
+              }
+            },
+            "place": {
+              "dataType": "Array",
+              "optional": true,
+              "arrayRestrictions": {
+                "min": 2,
+                "max": 2,
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            },
+            "paperOffset": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "outward": {
+              "dataType": "Array",
+              "optional": true,
+              "arrayRestrictions": {
+                "min": 2,
+                "max": 2,
+                "value": {
+                  "dataType": "Real"
+                }
+              }
+            },
+            "view": {
+              "dataType": "Integer",
+              "optional": true
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::drawingType": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "Integer"
+            },
+            "name": {
+              "dataType": "String"
+            },
+            "parent": {
+              "dataType": "Integer"
+            },
+            "phaseFilter": {
+              "dataType": "Integer"
+            },
+            "shown": {
+              "dataType": "String"
+            },
+            "halftone": {
+              "dataType": "String"
+            },
+            "annotations": {
+              "dataType": "String"
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::fastenerCSG": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "version": {
+              "dataType": "Integer"
+            },
+            "parts": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "name": {
+                        "dataType": "String"
+                      },
+                      "kind": {
+                        "dataType": "Integer"
+                      },
+                      "terms": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Object",
+                            "objectRestrictions": {
+                              "values": {
+                                "primitive": {
+                                  "dataType": "Integer"
+                                },
+                                "operation": {
+                                  "dataType": "Integer"
+                                },
+                                "origin": {
+                                  "dataType": "Array",
+                                  "arrayRestrictions": {
+                                    "min": 3,
+                                    "max": 3,
+                                    "value": {
+                                      "dataType": "Real",
+                                      "quantityKind": "Length"
+                                    }
+                                  }
+                                },
+                                "axis": {
+                                  "dataType": "Array",
+                                  "arrayRestrictions": {
+                                    "min": 3,
+                                    "max": 3,
+                                    "value": {
+                                      "dataType": "Real"
+                                    }
+                                  }
+                                },
+                                "size": {
+                                  "dataType": "Array",
+                                  "arrayRestrictions": {
+                                    "min": 3,
+                                    "max": 3,
+                                    "value": {
+                                      "dataType": "Real"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::grid": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "Integer"
+            },
+            "name": {
+              "dataType": "String"
+            },
+            "start": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 2,
+                "max": 2,
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            },
+            "finish": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 2,
+                "max": 2,
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            },
+            "low": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "high": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::group": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "Integer"
+            },
+            "members": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Integer"
+                }
+              }
+            },
+            "name": {
+              "dataType": "String"
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::instance": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "Integer"
+            },
+            "component": {
+              "dataType": "Integer"
+            },
+            "level": {
+              "dataType": "Integer"
+            },
+            "origin": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 2,
+                "max": 2,
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            },
+            "angle": {
+              "dataType": "Real",
+              "quantityKind": "Plane angle"
+            },
+            "view": {
+              "dataType": "Integer",
+              "optional": true
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::level": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "Integer"
+            },
+            "elevation": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "height": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "name": {
+              "dataType": "String"
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::linear": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "Integer"
+            },
+            "type": {
+              "dataType": "Integer"
+            },
+            "level": {
+              "dataType": "Integer"
+            },
+            "start": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 3,
+                "max": 3,
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            },
+            "finish": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 3,
+                "max": 3,
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            },
+            "angle": {
+              "dataType": "Real",
+              "quantityKind": "Plane angle"
+            },
+            "twist": {
+              "dataType": "Real",
+              "optional": true,
+              "quantityKind": "Plane angle"
+            },
+            "taper": {
+              "dataType": "Array",
+              "optional": true,
+              "arrayRestrictions": {
+                "min": 2,
+                "max": 2,
+                "value": {
+                  "dataType": "Real"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::lineartype": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "Integer"
+            },
+            "name": {
+              "dataType": "String"
+            },
+            "role": {
+              "dataType": "Integer"
+            },
+            "width": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "depth": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "round": {
+              "dataType": "Integer"
+            },
+            "material": {
+              "dataType": "String"
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::mesh": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "Integer"
+            },
+            "level": {
+              "dataType": "Integer"
+            },
+            "points": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "min": 3,
+                    "max": 3,
+                    "value": {
+                      "dataType": "Real",
+                      "quantityKind": "Length"
+                    }
+                  }
+                }
+              }
+            },
+            "faces": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Integer"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::opening": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "Integer"
+            },
+            "type": {
+              "dataType": "Integer"
+            },
+            "host": {
+              "dataType": "Integer"
+            },
+            "offset": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::openingtype": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "Integer"
+            },
+            "name": {
+              "dataType": "String"
+            },
+            "width": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "height": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "sill": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "frame": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "door": {
+              "dataType": "Boolean"
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::phase": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "Integer"
+            },
+            "name": {
+              "dataType": "String"
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::phasing": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "element": {
+              "dataType": "Integer"
+            },
+            "created": {
+              "dataType": "Integer"
+            },
+            "demolished": {
+              "dataType": "Integer"
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::project": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "next": {
+              "dataType": "Integer"
+            },
+            "units": {
+              "dataType": "Enum",
+              "optional": true,
+              "enumRestrictions": {
+                "options": [
+                  "mm",
+                  "cm",
+                  "m"
+                ]
+              }
+            },
+            "viewrules": {
+              "dataType": "Array",
+              "optional": true,
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "min": 4,
+                    "max": 4,
+                    "value": {
+                      "dataType": "Integer"
+                    }
+                  }
+                }
+              }
+            },
+            "reinforcementV1": {
+              "dataType": "String",
+              "optional": true
+            },
+            "pileTipLevelsV1": {
+              "dataType": "String",
+              "optional": true
+            },
+            "materialsV1": {
+              "dataType": "String",
+              "optional": true
+            },
+            "connectionsV1": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::properties": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "lines": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::railing": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "Integer"
+            },
+            "level": {
+              "dataType": "Integer"
+            },
+            "host": {
+              "dataType": "Integer"
+            },
+            "height": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "points": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "min": 2,
+                    "max": 2,
+                    "value": {
+                      "dataType": "Real",
+                      "quantityKind": "Length"
+                    }
+                  }
+                }
+              }
+            },
+            "material": {
+              "dataType": "String"
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::ramp": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "Integer"
+            },
+            "level": {
+              "dataType": "Integer"
+            },
+            "start": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 2,
+                "max": 2,
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            },
+            "finish": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 2,
+                "max": 2,
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            },
+            "width": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "thickness": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "base": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "rise": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "material": {
+              "dataType": "String"
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::settings": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "element": {
+              "dataType": "Integer"
+            },
+            "pairs": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "min": 2,
+                    "max": 2,
+                    "value": {
+                      "dataType": "Integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::sheet": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "Integer"
+            },
+            "number": {
+              "dataType": "String"
+            },
+            "name": {
+              "dataType": "String"
+            },
+            "paper": {
+              "dataType": "Integer"
+            },
+            "landscape": {
+              "dataType": "Integer"
+            },
+            "viewports": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "min": 5,
+                    "max": 5,
+                    "value": {
+                      "dataType": "Real"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::sheetview": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "Integer"
+            },
+            "name": {
+              "dataType": "String"
+            },
+            "prefix": {
+              "dataType": "String"
+            },
+            "paper": {
+              "dataType": "Integer"
+            },
+            "landscape": {
+              "dataType": "Integer"
+            },
+            "contents": {
+              "dataType": "Integer"
+            },
+            "pages": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Integer"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::sketch": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "Integer"
+            },
+            "level": {
+              "dataType": "Integer"
+            },
+            "kind": {
+              "dataType": "Integer"
+            },
+            "height": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "points": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "min": 2,
+                    "max": 2,
+                    "value": {
+                      "dataType": "Real",
+                      "quantityKind": "Length"
+                    }
+                  }
+                }
+              }
+            },
+            "text": {
+              "dataType": "String"
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::slab": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "Integer"
+            },
+            "level": {
+              "dataType": "Integer"
+            },
+            "thickness": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "outline": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "min": 2,
+                    "max": 2,
+                    "value": {
+                      "dataType": "Real",
+                      "quantityKind": "Length"
+                    }
+                  }
+                }
+              }
+            },
+            "material": {
+              "dataType": "String"
+            },
+            "type": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "top": {
+              "dataType": "Real",
+              "optional": true,
+              "quantityKind": "Length"
+            },
+            "pitch": {
+              "dataType": "Real",
+              "optional": true,
+              "quantityKind": "Plane angle"
+            },
+            "heading": {
+              "dataType": "Real",
+              "optional": true,
+              "quantityKind": "Plane angle"
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::spaceObject": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "Integer"
+            },
+            "level": {
+              "dataType": "Integer"
+            },
+            "height": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "outline": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "min": 2,
+                    "max": 2,
+                    "value": {
+                      "dataType": "Real",
+                      "quantityKind": "Length"
+                    }
+                  }
+                }
+              }
+            },
+            "name": {
+              "dataType": "String"
+            },
+            "number": {
+              "dataType": "String"
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::stair": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "Integer"
+            },
+            "level": {
+              "dataType": "Integer"
+            },
+            "start": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 2,
+                "max": 2,
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            },
+            "finish": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 2,
+                "max": 2,
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            },
+            "width": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "risers": {
+              "dataType": "Integer"
+            },
+            "material": {
+              "dataType": "String"
+            },
+            "sweep": {
+              "dataType": "Real",
+              "optional": true,
+              "quantityKind": "Plane angle"
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::system": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "Integer"
+            },
+            "discipline": {
+              "dataType": "Integer"
+            },
+            "members": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Integer"
+                }
+              }
+            },
+            "name": {
+              "dataType": "String"
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::tag": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "Integer"
+            },
+            "element": {
+              "dataType": "Integer"
+            },
+            "place": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 2,
+                "max": 2,
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::view": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "Integer"
+            },
+            "kind": {
+              "dataType": "Integer"
+            },
+            "name": {
+              "dataType": "String"
+            },
+            "level": {
+              "dataType": "Integer"
+            },
+            "detail": {
+              "dataType": "Integer"
+            },
+            "cut": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "scale": {
+              "dataType": "Integer"
+            },
+            "cropped": {
+              "dataType": "Integer"
+            },
+            "low": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 2,
+                "max": 2,
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            },
+            "high": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 2,
+                "max": 2,
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            },
+            "from": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 2,
+                "max": 2,
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            },
+            "to": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 2,
+                "max": 2,
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            },
+            "shown": {
+              "dataType": "String"
+            },
+            "halftone": {
+              "dataType": "String"
+            },
+            "phase": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "display": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "depth": {
+              "dataType": "Real",
+              "optional": true,
+              "quantityKind": "Length"
+            },
+            "drawingType": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "automatic": {
+              "dataType": "Integer",
+              "optional": true
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::wall": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "Integer"
+            },
+            "type": {
+              "dataType": "Integer"
+            },
+            "level": {
+              "dataType": "Integer"
+            },
+            "start": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 2,
+                "max": 2,
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            },
+            "finish": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 2,
+                "max": 2,
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            },
+            "height": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "bulge": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "lean": {
+              "dataType": "Real",
+              "optional": true,
+              "quantityKind": "Length"
+            },
+            "rise": {
+              "dataType": "Real",
+              "optional": true,
+              "quantityKind": "Length"
+            },
+            "baseOffset": {
+              "dataType": "Real",
+              "optional": true,
+              "quantityKind": "Length"
+            },
+            "topLevel": {
+              "dataType": "Integer",
+              "optional": true
+            }
+          }
+        }
       }
     },
     "openaec::open-bim-studio::walltype": {
       "value": {
-        "dataType": "Object"
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "Integer"
+            },
+            "name": {
+              "dataType": "String"
+            },
+            "role": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "layers": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array"
+                }
+              }
+            }
+          }
+        }
       }
     }
   },
