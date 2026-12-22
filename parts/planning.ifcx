@@ -454,7 +454,7 @@
               "optional": true
             },
             "createdAt": {
-              "dataType": "String",
+              "dataType": "DateTime",
               "optional": true
             },
             "projectFinish": {
@@ -462,7 +462,7 @@
               "optional": true
             },
             "projectDuration": {
-              "dataType": "Real",
+              "dataType": "String",
               "optional": true
             },
             "tasks": {
@@ -490,7 +490,7 @@
                         "optional": true
                       },
                       "duration": {
-                        "dataType": "Real"
+                        "dataType": "String"
                       },
                       "isMilestone": {
                         "dataType": "Boolean",
@@ -583,12 +583,12 @@
             },
             "workDays": {
               "dataType": "Array",
+              "optional": true,
               "arrayRestrictions": {
                 "value": {
                   "dataType": "Integer"
                 }
-              },
-              "optional": true
+              }
             },
             "workStartHour": {
               "dataType": "Real",

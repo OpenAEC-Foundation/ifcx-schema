@@ -39,9 +39,10 @@ De gedeelde begrippen krijgen alleen nieuwe optionele velden.
   momenten, de speling, de constraint en het werk van een toewijzing. Wat ze betekenen,
   staat in [parts/README.md](parts/README.md#planning-openaecplanning).
 - Nieuw bij `openaec::project::metadata`: `contact` en `logo`.
-- `openaec::ops::*` bevat alleen nog wat van Open Planner Studio zelf is, en heeft daardoor
-  een andere vorm. Een oudere planning noemt een oudere release in `imports`, of brengt
-  haar definities zelf mee, en blijft daarmee geldig.
+- Nieuw zijn `openaec::ops::v2::document`, `calendar`, `task`, `sequence`, `resource`,
+  `assignment` en `baseline`. Daarin staat alleen wat van Open Planner Studio zelf is. De
+  definities met dezelfde naam zonder `v2` blijven zoals ze waren, voor planningen van
+  profiel 1.x.
 
 ## 2026.52.1
 
