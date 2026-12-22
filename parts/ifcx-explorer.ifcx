@@ -565,30 +565,6 @@
         }
       }
     },
-    "openaec::opps::planView": {
-      "value": {
-        "dataType": "Object",
-        "objectRestrictions": {
-          "values": {
-            "foregroundLayer": {
-              "dataType": "String"
-            },
-            "plan": {
-              "dataType": "Reference"
-            },
-            "showGrid": {
-              "dataType": "Boolean"
-            },
-            "showTipLevelRegions": {
-              "dataType": "Boolean"
-            },
-            "symbolScalePercent": {
-              "dataType": "Real"
-            }
-          }
-        }
-      }
-    },
     "openaec::parameters": {
       "value": {
         "dataType": "Object"
