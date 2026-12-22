@@ -8,10 +8,46 @@
   },
   "imports": [],
   "schemas": {
+    "bsi::ifc::geotechnicalStratum": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "observations": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "ref": {
+                        "dataType": "String"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "bsi::ifc::prop::GrossFloorArea": {
       "value": {
         "dataType": "Real",
         "quantityKind": "Area"
+      }
+    },
+    "bsi::ifc::prop::GroundwaterDepth": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "bsi::ifc::prop::HydraulicConductivity": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Linear velocity"
       }
     },
     "bsi::ifc::prop::LongName": {
@@ -35,6 +71,12 @@
         "dataType": "String"
       }
     },
+    "bsi::ifc::prop::PiezometricHead": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
     "bsi::ifc::prop::PredefinedType": {
       "value": {
         "dataType": "String"
@@ -50,6 +92,51 @@
       "value": {
         "dataType": "Real",
         "quantityKind": "Length"
+      }
+    },
+    "epsg28992": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "eastings": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "northings": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            }
+          }
+        }
+      }
+    },
+    "epsg4326": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "latitude": {
+              "dataType": "Real"
+            },
+            "longitude": {
+              "dataType": "Real"
+            }
+          }
+        }
+      }
+    },
+    "epsg5709": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "height": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            }
+          }
+        }
       }
     },
     "openaec::ifc4::element": {
@@ -107,6 +194,28 @@
               "arrayRestrictions": {
                 "value": {
                   "dataType": "Object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "points::array": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "positions": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "value": {
+                      "dataType": "Real"
+                    }
+                  }
                 }
               }
             }

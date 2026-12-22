@@ -154,6 +154,23 @@ Wat ook een gedeeld begrip heeft, zoals materiaal, schrijf je daar ook.
 `data` is de inhoud in base64. `byteLength` en `sha256` gaan over de oorspronkelijke
 bytes. Met `sha256` controleert een lezer of het bestand heel is.
 
+## Sondering en grond (`openaec::cpt`, `openaec::geotechniek`)
+
+- Open Geotechniek Studio schrijft per sondering `openaec::cpt`, met `x` en `y` in RD in
+  millimeters en in `sourceId` het kenmerk uit het project. `number` is het volgnummer in
+  dat bestand.
+- De meetreeksen staan op dezelfde knoop in `openaec::geotechniek::cpt::qc`, `fs`, `rf` en
+  `u2`. `depth` is in meters onder maaiveld, `unit` is de eenheid van `value`.
+- Niveaus (`groundLevel`, `topLevel`, `tipLevel`) zijn meters ten opzichte van NAP.
+- Stijghoogte, doorlatendheid en grondwaterdiepte staan in `bsi::ifc::prop::PiezometricHead`,
+  `HydraulicConductivity` (m/s) en `GroundwaterDepth`.
+
+## Georeferentie (`points::array`, `epsg…`)
+
+Zoals in het voorbeeld van buildingSMART: een knoop met een punt in `points::array` en
+hetzelfde punt in een of meer coördinatenstelsels. `epsg28992` is RD en `epsg5709` is NAP,
+in meters. `epsg4326` is WGS84, in graden.
+
 ## Definitie en plaatsing
 
 Staat iets meer keren in een model, zoals een trap, dan is er een knoop met de definitie.

@@ -44,6 +44,15 @@ De gedeelde begrippen krijgen alleen nieuwe optionele velden.
   definities met dezelfde naam zonder `v2` blijven zoals ze waren, voor planningen van
   profiel 1.x.
 
+### Geotechniek
+
+- Nieuw: twaalf begrippen van Open Geotechniek Studio onder `openaec::geotechniek`, voor
+  sonderingen, grondlagen, grondmodel, palen en peilbuizen. Ze vervangen de namen onder
+  `ogs::`, die nooit in een release stonden.
+- Nieuw in `parts/ifc.ifcx`, van buildingSMART: `bsi::ifc::geotechnicalStratum`,
+  `PiezometricHead`, `HydraulicConductivity` en `GroundwaterDepth`, en voor de
+  georeferentie `points::array`, `epsg28992`, `epsg4326` en `epsg5709`.
+
 ## 2026.52.1
 
 - Gedeelde begrippen staan per domein. De namen zijn gelijk gebleven, behalve hieronder.

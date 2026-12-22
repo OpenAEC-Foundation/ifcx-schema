@@ -1,0 +1,406 @@
+{
+  "header": {
+    "id": "urn:openaec:schema:open-geotechniek-studio",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-22T00:00:00Z"
+  },
+  "imports": [],
+  "schemas": {
+    "openaec::geotechniek::cpt": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "sourceFile": {
+              "dataType": "String",
+              "optional": true
+            },
+            "date": {
+              "dataType": "String",
+              "optional": true
+            },
+            "equipment": {
+              "dataType": "String",
+              "optional": true
+            },
+            "groundLevel": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "finalDepth": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "pointCount": {
+              "dataType": "Integer"
+            }
+          }
+        }
+      }
+    },
+    "openaec::geotechniek::cpt::fs": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "unit": {
+              "dataType": "String"
+            },
+            "depth": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            },
+            "value": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Real"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "openaec::geotechniek::cpt::qc": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "unit": {
+              "dataType": "String"
+            },
+            "depth": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            },
+            "value": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Real"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "openaec::geotechniek::cpt::rf": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "unit": {
+              "dataType": "String"
+            },
+            "depth": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            },
+            "value": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Real"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "openaec::geotechniek::cpt::u2": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "unit": {
+              "dataType": "String"
+            },
+            "depth": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            },
+            "value": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Real"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "openaec::geotechniek::groundModel": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "method": {
+              "dataType": "String"
+            },
+            "cellSizeX": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "cellSizeY": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "cellSizeZ": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "bearingConeResistanceMpa": {
+              "dataType": "Real"
+            },
+            "bearingMinThickness": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "indicative": {
+              "dataType": "Boolean"
+            }
+          }
+        }
+      }
+    },
+    "openaec::geotechniek::pile": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "cpt": {
+              "dataType": "Reference"
+            },
+            "pileType": {
+              "dataType": "String"
+            },
+            "diameterMm": {
+              "dataType": "Real"
+            },
+            "headLevel": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "tipLevel": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "netDesignResistanceKn": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::geotechniek::project": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "location": {
+              "dataType": "String",
+              "optional": true
+            },
+            "date": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::geotechniek::soilLayer": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "cpt": {
+              "dataType": "Reference"
+            },
+            "zone": {
+              "dataType": "Integer"
+            },
+            "soil": {
+              "dataType": "String"
+            },
+            "method": {
+              "dataType": "String",
+              "optional": true
+            },
+            "topLevel": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "bottomLevel": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            }
+          }
+        }
+      }
+    },
+    "openaec::geotechniek::soilZone": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "zone": {
+              "dataType": "Integer"
+            },
+            "soil": {
+              "dataType": "String"
+            },
+            "classification": {
+              "dataType": "String"
+            }
+          }
+        }
+      }
+    },
+    "openaec::geotechniek::stratumSource": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "name": {
+              "dataType": "String"
+            },
+            "method": {
+              "dataType": "String",
+              "optional": true
+            },
+            "cellSize": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              },
+              "optional": true
+            },
+            "units": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              },
+              "optional": true
+            },
+            "lithoClass": {
+              "dataType": "Integer",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::geotechniek::well": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "broId": {
+              "dataType": "String"
+            },
+            "tube": {
+              "dataType": "Integer"
+            },
+            "aquifer": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "levelSeriesIds": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              }
+            },
+            "statistics": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "count": {
+                    "dataType": "Integer"
+                  },
+                  "first": {
+                    "dataType": "String"
+                  },
+                  "last": {
+                    "dataType": "String"
+                  },
+                  "mean": {
+                    "dataType": "Real",
+                    "quantityKind": "Length"
+                  },
+                  "min": {
+                    "dataType": "Real",
+                    "quantityKind": "Length"
+                  },
+                  "max": {
+                    "dataType": "Real",
+                    "quantityKind": "Length"
+                  },
+                  "lastValue": {
+                    "dataType": "Real",
+                    "quantityKind": "Length"
+                  },
+                  "recentMean": {
+                    "dataType": "Real",
+                    "quantityKind": "Length"
+                  },
+                  "meanHighest": {
+                    "dataType": "Real",
+                    "quantityKind": "Length",
+                    "optional": true
+                  },
+                  "meanLowest": {
+                    "dataType": "Real",
+                    "quantityKind": "Length",
+                    "optional": true
+                  },
+                  "years": {
+                    "dataType": "Integer"
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "data": []
+}
