@@ -25,6 +25,10 @@
                 },
                 "target": {
                   "dataType": "Reference"
+                },
+                "part": {
+                  "dataType": "Boolean",
+                  "optional": true
                 }
               }
             }

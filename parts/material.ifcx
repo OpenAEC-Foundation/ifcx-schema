@@ -15,6 +15,66 @@
           "values": {
             "name": {
               "dataType": "String"
+            },
+            "key": {
+              "dataType": "String",
+              "optional": true
+            },
+            "names": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "nl": {
+                    "dataType": "String"
+                  },
+                  "en": {
+                    "dataType": "String"
+                  },
+                  "de": {
+                    "dataType": "String"
+                  },
+                  "fr": {
+                    "dataType": "String"
+                  }
+                }
+              },
+              "optional": true
+            },
+            "colour": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 3,
+                "max": 3,
+                "value": {
+                  "dataType": "Integer"
+                }
+              },
+              "optional": true
+            },
+            "hatch": {
+              "dataType": "String",
+              "optional": true
+            },
+            "sign": {
+              "dataType": "String",
+              "optional": true
+            },
+            "grade": {
+              "dataType": "String",
+              "optional": true
+            },
+            "exposure": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              },
+              "optional": true
+            },
+            "hatches": {
+              "dataType": "Object",
+              "optional": true
             }
           }
         }
@@ -41,12 +101,20 @@
                       },
                       "thicknessM": {
                         "dataType": "Real"
+                      },
+                      "cavity": {
+                        "dataType": "Boolean",
+                        "optional": true
                       }
                     }
                   }
                 }
               },
               "dataType": "Array"
+            },
+            "name": {
+              "dataType": "String",
+              "optional": true
             }
           }
         }

@@ -1,0 +1,79 @@
+{
+  "header": {
+    "id": "urn:openaec:schema:classification",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "1.0.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-22T00:00:00Z"
+  },
+  "imports": [],
+  "schemas": {
+    "nlsfb::class": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "code": {
+              "dataType": "String"
+            },
+            "uri": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "nlsfb::material": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "code": {
+              "dataType": "String"
+            },
+            "uri": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::classification": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "system": {
+              "dataType": "String"
+            },
+            "code": {
+              "dataType": "String"
+            },
+            "names": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "nl": {
+                    "dataType": "String"
+                  },
+                  "en": {
+                    "dataType": "String"
+                  },
+                  "de": {
+                    "dataType": "String"
+                  },
+                  "fr": {
+                    "dataType": "String"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "data": []
+}

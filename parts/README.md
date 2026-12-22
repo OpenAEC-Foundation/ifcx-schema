@@ -165,6 +165,33 @@ bytes. Met `sha256` controleert een lezer of het bestand heel is.
 - Stijghoogte, doorlatendheid en grondwaterdiepte staan in `bsi::ifc::prop::PiezometricHead`,
   `HydraulicConductivity` (m/s) en `GroundwaterDepth`.
 
+## Tekenstandaard (`openaec::drawing`)
+
+Een `standard` is een set afspraken, zoals die voor Nederland. Pennen, lijnpatronen, lijnen,
+tekststijlen en soorten tekening noemen met `standard` de sleutel van hun set. Een `line`
+combineert een pen en een patroon (`linestyle`). Maten op papier (`width`, `dashes`,
+`height`) zijn in millimeters. `names` geeft de naam in het Nederlands, Engels, Duits en Frans.
+
+`openaec::viewtemplate` zegt per klasse of code wat een aanzicht toont en hoe,
+`openaec::drawingset` welke labels en maten erin komen, `openaec::housestyle` hoe het blad
+eruitziet. Een arcering (`openaec::hatch`) is een tegel in millimeters, met y naar beneden.
+
+## Document (`openaec::document`) en opmerking (`openaec::issue`)
+
+- `status` volgt ISO 19650: `work`, `shared`, `published` of `archived`. `file` is het pad
+  in de projectmap, `path` het pad vanaf het IFCX-bestand.
+- Een opmerking heeft dezelfde velden als een onderwerp in BCF. `openaec::links` op dezelfde
+  knoop zegt waar ze over gaat: `remarks` wijst naar het document, `concerns` naar een
+  element. `at` is de plek op de bladzijde in PDF-punten, `world` de plek in het model in meters.
+
+## Open BIM Suite
+
+Lengten in het model zijn in meters. Het getekende aanzicht (`o3v::view::plan`,
+`o3v::view::section`, `o3v::view::3d`) is een eigen knoop. `o3v::sheet` plaatst aanzichten op
+een blad: `paper` en `at` zijn meters op papier, `at` vanaf de hoek linksonder. `openaec::obs::modelElement` heeft wat de suite
+nodig heeft om een element opnieuw te maken; `openaec::wallDefinition` en
+`openaec::materialLayerSetUsage` staan ernaast voor andere lezers.
+
 ## Georeferentie (`points::array`, `epsg…`)
 
 Zoals in het voorbeeld van buildingSMART: een knoop met een punt in `points::array` en

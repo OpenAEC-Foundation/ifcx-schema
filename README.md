@@ -19,7 +19,7 @@ en [upstream](upstream/) samen in [`openaec.ifcx`](schemas/openaec.ifcx).
 | [parts](parts/) | De gedeelde begrippen per domein, en per tool een bestand `<reponaam>.ifcx`. Hier schrijf je. |
 | [schemas](schemas/) | Het superschema en het harmonisatierapport. Gegenereerd, niet met de hand aanpassen. |
 | [upstream](upstream/) | De schema's van buitenaf waar we op bouwen: IFC en USD. |
-| [examples](examples/) | `voorbeeld.ifcx` (wand, hoeveelheid en planning), `heiwerk.ifcx` (planning en begroting op hetzelfde werk) en de [twee IFCCAD-tekeningen](parts/IFCCAD.md#voorbeelden). |
+| [examples](examples/) | `voorbeeld.ifcx` (wand, hoeveelheid en planning), `heiwerk.ifcx` (planning en begroting op hetzelfde werk), `bim-suite.ifcx` (wand, tekening, document en opmerking) en de [twee IFCCAD-tekeningen](parts/IFCCAD.md#voorbeelden). |
 
 De definities kunnen per week veranderen. In [WIJZIGINGEN.md](WIJZIGINGEN.md)
 lees je wat er per release verandert en wat jouw tool daarvoor moet doen.
@@ -42,6 +42,10 @@ in [parts/README.md](parts/README.md).
 | [foundation](parts/foundation.ifcx) | paal, belasting, sondering, draagkracht | Pile Plan Studio |
 | [project](parts/project.ifcx) | projectgegevens | alle tools |
 | [source](parts/source.ifcx) | bronbestand en ingesloten bestand | Open Office Studio, Pile Plan Studio |
+| [drawing](parts/drawing.ifcx) | tekenstandaard, pennen, lijnen, arceringen, tekeningsjabloon en huisstijl | Open BIM Suite |
+| [classification](parts/classification.ifcx) | NL-SfB en andere classificatie | Open BIM Suite |
+| [document](parts/document.ifcx) | document met revisies, rapport | Open BIM Suite, Open Geotechniek Studio |
+| [issue](parts/issue.ifcx) | opmerking met reacties, zoals een onderwerp in BCF | Open BIM Suite |
 
 **Eigen gegevens** staan in `parts/<reponaam>.ifcx`: alles wat alleen die tool nodig
 heeft om een project te heropenen, zoals weergave en instellingen.
@@ -110,7 +114,8 @@ openvenster de versie van het gekozen bestand.
 
 In de twee IFCCAD-voorbeelden in de broncode verwijst `imports` naar het
 ontwikkelschema van deze checkout. De weekrelease vervangt die verwijzing
-door de URL van het bijbehorende `openaec.ifcx`.
+door de URL van het bijbehorende `openaec.ifcx`. `bim-suite.ifcx` verwijst ook naar
+het ontwikkelschema en zit niet in de release.
 
 ## Licentie
 

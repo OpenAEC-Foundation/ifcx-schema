@@ -1,0 +1,106 @@
+{
+  "header": {
+    "id": "urn:openaec:schema:issue",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "1.0.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-22T00:00:00Z"
+  },
+  "imports": [],
+  "schemas": {
+    "openaec::issue": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "guid": {
+              "dataType": "String"
+            },
+            "type": {
+              "dataType": "String"
+            },
+            "status": {
+              "dataType": "String"
+            },
+            "author": {
+              "dataType": "String"
+            },
+            "date": {
+              "dataType": "String"
+            },
+            "description": {
+              "dataType": "String"
+            },
+            "page": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "at": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 2,
+                "max": 2,
+                "value": {
+                  "dataType": "Real"
+                }
+              },
+              "optional": true
+            },
+            "world": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 3,
+                "max": 3,
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              },
+              "optional": true
+            },
+            "source": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "kind": {
+                    "dataType": "String"
+                  },
+                  "markup": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
+            "comments": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "guid": {
+                        "dataType": "String"
+                      },
+                      "author": {
+                        "dataType": "String"
+                      },
+                      "date": {
+                        "dataType": "String"
+                      },
+                      "comment": {
+                        "dataType": "String"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "data": []
+}

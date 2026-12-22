@@ -1,0 +1,461 @@
+{
+  "header": {
+    "id": "urn:openaec:voorbeeld:bim-suite",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "1.0.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-22T00:00:00Z"
+  },
+  "imports": [
+    {
+      "uri": "urn:openaec:schema:ontwikkeling"
+    }
+  ],
+  "schemas": {},
+  "data": [
+    {
+      "path": "00000000-0000-4000-8000-000000000001",
+      "children": {
+        "Verdieping": "00000000-0000-4000-8000-000000000002",
+        "Tekeningen": "00000000-0000-4000-8000-000000000006",
+        "Stramien_1": "00000000-0000-4000-8000-000000000012",
+        "Opmerking": "00000000-0000-4000-8000-000000000009",
+        "Tekening_A101": "00000000-0000-4000-8000-000000000010",
+        "Constructeur": "00000000-0000-4000-8000-000000000011"
+      },
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcProject",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcProject"
+        },
+        "bsi::ifc::prop::Name": "Voorbeeldwoning",
+        "openaec::project::metadata": {
+          "name": "Voorbeeldwoning",
+          "number": "0001"
+        },
+        "openaec::platform": {
+          "number": "0001",
+          "name": "Voorbeeldwoning",
+          "models": [
+            {
+              "path": "model.ifcx",
+              "name": "Constructie",
+              "versions": [
+                {
+                  "version": "A",
+                  "date": "2026-12-22",
+                  "status": "Concept",
+                  "path": "model.ifcx"
+                }
+              ]
+            }
+          ],
+          "documents": [],
+          "extensions": [
+            "takeoff"
+          ]
+        }
+      }
+    },
+    {
+      "path": "00000000-0000-4000-8000-000000000002",
+      "children": {
+        "Wand": "00000000-0000-4000-8000-000000000003"
+      },
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcBuildingStorey",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuildingStorey"
+        },
+        "bsi::ifc::prop::Name": "Begane grond"
+      }
+    },
+    {
+      "path": "00000000-0000-4000-8000-000000000003",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcWall",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWall"
+        },
+        "bsi::ifc::prop::Name": "Wand 1",
+        "nlsfb::class": {
+          "code": "22.21"
+        },
+        "o3v::layer": {
+          "name": "IfcWall",
+          "hidden": false
+        },
+        "openaec::wallDefinition": {
+          "kind": "straight",
+          "unit": "m",
+          "frame": "project",
+          "axis": {
+            "start": [
+              0,
+              0
+            ],
+            "end": [
+              5,
+              0
+            ]
+          },
+          "base": 0,
+          "height": 2.8,
+          "thickness": 0.2
+        },
+        "openaec::materialLayerSet": "00000000-0000-4000-8000-000000000004",
+        "openaec::materialLayerSetUsage": {
+          "layerSet": "00000000-0000-4000-8000-000000000004",
+          "reference": "axis",
+          "direction": "right-to-left",
+          "offset": 0,
+          "unit": "m",
+          "thickness": 0.2
+        },
+        "openaec::obs::modelElement": [
+          {
+            "id": 1,
+            "name": "Wand 1",
+            "tile": {
+              "x": 0,
+              "y": 0
+            },
+            "level": "00000000-0000-4000-8000-000000000002",
+            "shape": {
+              "planar": {
+                "form": {
+                  "wall": {
+                    "start": [
+                      0,
+                      0
+                    ],
+                    "end": [
+                      5,
+                      0
+                    ],
+                    "base": 0,
+                    "height": 2.8
+                  }
+                },
+                "thickness": 0.2,
+                "build_up": {
+                  "id": "wall.concrete-200",
+                  "layers": [
+                    {
+                      "material": "concrete",
+                      "thickness": 0.2
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "00000000-0000-4000-8000-000000000004",
+      "attributes": {
+        "openaec::materialLayers": {
+          "name": "wall.concrete-200",
+          "layers": [
+            {
+              "material": "00000000-0000-4000-8000-000000000005",
+              "thicknessM": 0.2,
+              "cavity": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "00000000-0000-4000-8000-000000000005",
+      "attributes": {
+        "openaec::material": {
+          "name": "Beton",
+          "key": "concrete",
+          "names": {
+            "nl": "beton",
+            "en": "concrete",
+            "de": "Beton",
+            "fr": "béton"
+          },
+          "colour": [
+            190,
+            190,
+            185
+          ],
+          "hatch": "concrete"
+        },
+        "nlsfb::material": {
+          "code": "f2"
+        }
+      }
+    },
+    {
+      "path": "00000000-0000-4000-8000-000000000012",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcGridAxis",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcGridAxis"
+        },
+        "bsi::ifc::prop::Name": "1",
+        "openaec::grid": {
+          "name": "1",
+          "start": [
+            0,
+            -1
+          ],
+          "end": [
+            0,
+            6
+          ],
+          "z_offsets": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "path": "00000000-0000-4000-8000-000000000006",
+      "children": {
+        "Plattegrond": "00000000-0000-4000-8000-000000000007",
+        "Blad A-101": "00000000-0000-4000-8000-000000000008"
+      },
+      "attributes": {
+        "o3v::drawings": {
+          "version": 1,
+          "dimension_styles": [
+            {
+              "name": "Standard",
+              "size": 0.0025,
+              "tick": "slash",
+              "tick_size": 0.002,
+              "extension": 0.002,
+              "gap": 0.001,
+              "unit": "mm",
+              "decimals": 0,
+              "aligned_text": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "00000000-0000-4000-8000-000000000007",
+      "attributes": {
+        "o3v::view::plan": {
+          "name": "Begane grond",
+          "kind": "floor",
+          "level": "Begane grond",
+          "cut": 1.2,
+          "depth": 1.2,
+          "scale": 50,
+          "dimension_format": 2,
+          "dimensions": [
+            [
+              [
+                0,
+                -0.5
+              ],
+              [
+                5,
+                -0.5
+              ]
+            ]
+          ],
+          "notes": [
+            {
+              "at": [
+                2.5,
+                3
+              ],
+              "text": "Woonkamer",
+              "size": 0.0025
+            }
+          ],
+          "lines": [
+            [
+              [
+                0,
+                2
+              ],
+              [
+                5,
+                2
+              ]
+            ]
+          ],
+          "fills": [],
+          "layers": {}
+        }
+      }
+    },
+    {
+      "path": "00000000-0000-4000-8000-000000000008",
+      "attributes": {
+        "o3v::sheet": {
+          "number": "A-101",
+          "name": "Plattegrond begane grond",
+          "paper": [
+            0.42,
+            0.297
+          ],
+          "fields": {},
+          "revisions": [
+            {
+              "date": "2026-12-22",
+              "description": "Eerste uitgave"
+            }
+          ],
+          "views": [
+            {
+              "view": "00000000-0000-4000-8000-000000000007",
+              "at": [
+                0.21,
+                0.15
+              ],
+              "scale": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "00000000-0000-4000-8000-000000000009",
+      "attributes": {
+        "openaec::label": "Maat controleren",
+        "openaec::issue": {
+          "guid": "00000000-0000-4000-8000-000000000009",
+          "type": "Remark",
+          "status": "Open",
+          "author": "Constructeur",
+          "date": "2026-12-22",
+          "description": "Klopt de lengte van deze wand?",
+          "page": 1,
+          "at": [
+            300,
+            200
+          ],
+          "comments": []
+        },
+        "openaec::links": [
+          {
+            "relation": "remarks",
+            "target": "00000000-0000-4000-8000-000000000010"
+          },
+          {
+            "relation": "concerns",
+            "target": "00000000-0000-4000-8000-000000000003"
+          }
+        ]
+      }
+    },
+    {
+      "path": "00000000-0000-4000-8000-000000000010",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcDocumentInformation",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcDocumentInformation"
+        },
+        "bsi::ifc::prop::Name": "Plattegrond begane grond",
+        "openaec::document": {
+          "id": "00000000-0000-4000-8000-000000000010",
+          "file": "tekeningen/A-101.pdf",
+          "title": "Plattegrond begane grond",
+          "status": "shared",
+          "revision": "P01",
+          "revisions": [
+            {
+              "code": "P01",
+              "date": "2026-12-22T09:00:00Z",
+              "by": "Tekenaar",
+              "note": "Eerste uitgave",
+              "size": 1024,
+              "modified": 0
+            }
+          ],
+          "elements": [
+            {
+              "key": "00000000-0000-4000-8000-000000000003",
+              "path": "00000000-0000-4000-8000-000000000003",
+              "name": "Wand 1",
+              "model": "model.ifcx"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "00000000-0000-4000-8000-000000000011",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcActor",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcActor"
+        },
+        "bsi::ifc::prop::Name": "Voorbeeld Constructeurs",
+        "openaec::actor": {
+          "kind": "organization",
+          "role": "Structural engineer",
+          "email": "",
+          "phone": "",
+          "address": ""
+        }
+      }
+    },
+    {
+      "path": "00000000-0000-4000-8000-000000000020",
+      "attributes": {
+        "openaec::drawing::pen": {
+          "key": "0.35",
+          "names": {
+            "nl": "0,35 mm",
+            "en": "0.35 mm",
+            "de": "0,35 mm",
+            "fr": "0,35 mm"
+          },
+          "standard": "nl",
+          "width": 0.35
+        }
+      }
+    },
+    {
+      "path": "00000000-0000-4000-8000-000000000021",
+      "attributes": {
+        "openaec::drawing::linestyle": {
+          "key": "dashed",
+          "names": {
+            "nl": "gestreept",
+            "en": "dashed",
+            "de": "gestrichelt",
+            "fr": "tirets"
+          },
+          "standard": "nl",
+          "number": 2,
+          "dashes": [
+            3,
+            1.5
+          ]
+        }
+      }
+    },
+    {
+      "path": "00000000-0000-4000-8000-000000000022",
+      "attributes": {
+        "openaec::drawing::line": {
+          "key": "hidden",
+          "names": {
+            "nl": "verborgen lijn",
+            "en": "hidden line",
+            "de": "verdeckte Linie",
+            "fr": "ligne cachée"
+          },
+          "standard": "nl",
+          "pen": "0.35",
+          "pattern": "dashed"
+        }
+      }
+    }
+  ]
+}

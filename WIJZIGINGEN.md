@@ -53,6 +53,34 @@ De gedeelde begrippen krijgen alleen nieuwe optionele velden.
   `PiezometricHead`, `HydraulicConductivity` en `GroundwaterDepth`, en voor de
   georeferentie `points::array`, `epsg28992`, `epsg4326` en `epsg5709`.
 
+### Open BIM Suite
+
+- Nieuw: de definities van Open BIM Suite (repository `open-3d-viewer`) voor model,
+  bibliotheek, tekeningen, controles, documenten, beheer en platform, in
+  `parts/open-3d-viewer.ifcx`.
+- Nieuwe domeinen: `drawing`, `classification`, `document` en `issue`.
+- Nieuwe optionele velden bij `openaec::material` (`key`, `names`, `colour`, `hatch`,
+  `sign`, `grade`, `exposure`, `hatches`), `openaec::materialLayers` (`name` en per laag
+  `cavity`) en `openaec::links` (`part`: het doel telt maar voor een deel mee).
+- De suite schrijft een deel van haar eigen begrippen zonder toolnaam, zoals
+  `openaec::groups`. Ze zijn vastgelegd zoals ze in bestaande bestanden staan. Ze zijn van de
+  suite alleen: bouw er niet op.
+
+Te doen in Open BIM Suite. Blijf de oude vorm lezen.
+
+| Nu | Wordt |
+| --- | --- |
+| `openaec::project` (betekent bij IFCX Explorer iets anders) | `o3v::project` |
+| `openaec::profile` (idem) | `o3v::profile` |
+| `openaec::links` in een bibliotheek | `o3v::libraryLinks` |
+| `openaec::material` zonder `name` | `name` erbij |
+| laag in `openaec::materialLayers` met de sleutel van het materiaal en `thickness` | verwijzing naar het materiaal en `thicknessM` |
+| `openaec::document::<id>` op een element | `openaec::links` naar het document |
+| `bsi::ifc::class` zonder `uri` | `uri` erbij |
+| `Height`, `Length` en `Volume` als tekst met eenheid | getal in m of m³ |
+| `null` bij een leeg veld, zoals `crop` | veld weglaten |
+| lege `imports` | de release van het schema |
+
 ## 2026.52.1
 
 - Gedeelde begrippen staan per domein. De namen zijn gelijk gebleven, behalve hieronder.
