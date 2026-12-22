@@ -1,0 +1,598 @@
+{
+  "header": {
+    "id": "urn:openaec:schema:open-infra-studio",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-22T00:00:00Z"
+  },
+  "imports": [],
+  "schemas": {
+    "openaec::infra::alignment": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "startStation": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            },
+            "profile": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "distance": {
+                        "dataType": "Real",
+                        "quantityKind": "Length"
+                      },
+                      "elevation": {
+                        "dataType": "Real",
+                        "quantityKind": "Length"
+                      },
+                      "curveLength": {
+                        "dataType": "Real",
+                        "quantityKind": "Length"
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::change": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "number": {
+              "dataType": "Integer"
+            },
+            "time": {
+              "dataType": "DateTime"
+            },
+            "person": {
+              "dataType": "String",
+              "optional": true
+            },
+            "cause": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "import",
+                  "edit",
+                  "update",
+                  "answer"
+                ]
+              }
+            },
+            "delivery": {
+              "dataType": "Reference",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::delivery": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "form": {
+              "dataType": "String"
+            },
+            "layer": {
+              "dataType": "String"
+            },
+            "address": {
+              "dataType": "String"
+            },
+            "fetched": {
+              "dataType": "DateTime"
+            },
+            "updated": {
+              "dataType": "String",
+              "optional": true
+            },
+            "licence": {
+              "dataType": "String"
+            },
+            "credit": {
+              "dataType": "String"
+            },
+            "complete": {
+              "dataType": "Boolean"
+            },
+            "crs": {
+              "dataType": "String",
+              "optional": true
+            },
+            "area": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "crs": {
+                        "dataType": "String"
+                      },
+                      "bbox": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Real"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "position": {
+              "dataType": "String",
+              "optional": true
+            },
+            "quality": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              },
+              "optional": true
+            },
+            "said": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "property": {
+                        "dataType": "String"
+                      },
+                      "field": {
+                        "dataType": "String"
+                      },
+                      "unit": {
+                        "dataType": "String",
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::fingerprint": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "openaec::infra::kind": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "openaec::infra::location": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "crs": {
+              "dataType": "String"
+            },
+            "definition": {
+              "dataType": "String",
+              "optional": true
+            },
+            "origin": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Real"
+                }
+              }
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::manhole::cover_level": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::manhole::depth": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "openaec::infra::manhole::diameter": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "openaec::infra::manhole::invert_level": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::manhole::length": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "openaec::infra::manhole::material": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "concrete",
+            "reinforced_concrete",
+            "masonry",
+            "pe",
+            "pp",
+            "grp",
+            "pvc",
+            "cast_iron",
+            "steel"
+          ]
+        }
+      }
+    },
+    "openaec::infra::manhole::outline": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "round",
+            "square",
+            "rectangular"
+          ]
+        }
+      }
+    },
+    "openaec::infra::manhole::rotation": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "PlaneAngle"
+      }
+    },
+    "openaec::infra::manhole::width": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "openaec::infra::origin": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "delivery": {
+              "dataType": "Reference"
+            },
+            "id": {
+              "dataType": "String",
+              "optional": true
+            },
+            "version": {
+              "dataType": "String",
+              "optional": true
+            },
+            "quality": {
+              "dataType": "String",
+              "optional": true
+            },
+            "original": {
+              "dataType": "String",
+              "optional": true
+            },
+            "content": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::sewer_pipe::diameter": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "openaec::infra::sewer_pipe::flow": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "gravity",
+            "pressure",
+            "vacuum"
+          ]
+        }
+      }
+    },
+    "openaec::infra::sewer_pipe::inside_diameter": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "openaec::infra::sewer_pipe::invert_end": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::sewer_pipe::invert_start": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::sewer_pipe::material": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "concrete",
+            "reinforced_concrete",
+            "vitrified_clay",
+            "pvc",
+            "pe",
+            "pp",
+            "grp",
+            "cast_iron",
+            "ductile_iron",
+            "steel",
+            "asbestos_cement",
+            "pitch_fibre",
+            "resin_aggregate",
+            "masonry"
+          ]
+        }
+      }
+    },
+    "openaec::infra::sewer_pipe::system": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "combined",
+            "foul",
+            "storm"
+          ]
+        }
+      }
+    },
+    "openaec::infra::statements": {
+      "value": {
+        "dataType": "Array",
+        "arrayRestrictions": {
+          "value": {
+            "dataType": "Object",
+            "objectRestrictions": {
+              "values": {
+                "property": {
+                  "dataType": "String"
+                },
+                "layer": {
+                  "dataType": "Enum",
+                  "enumRestrictions": {
+                    "options": [
+                      "supplied",
+                      "corrected",
+                      "designed"
+                    ]
+                  }
+                },
+                "change": {
+                  "dataType": "Reference",
+                  "optional": true
+                },
+                "measured": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "within": {
+                        "dataType": "Real",
+                        "quantityKind": "Length",
+                        "optional": true
+                      }
+                    }
+                  },
+                  "optional": true
+                },
+                "number": {
+                  "dataType": "Real",
+                  "optional": true
+                },
+                "datum": {
+                  "dataType": "String",
+                  "optional": true
+                },
+                "text": {
+                  "dataType": "String",
+                  "optional": true
+                },
+                "rows": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "value": {
+                      "dataType": "Array",
+                      "arrayRestrictions": {
+                        "value": {
+                          "dataType": "Object",
+                          "objectRestrictions": {
+                            "values": {
+                              "number": {
+                                "dataType": "Real",
+                                "optional": true
+                              },
+                              "text": {
+                                "dataType": "String",
+                                "optional": true
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "optional": true
+                },
+                "target": {
+                  "dataType": "Reference",
+                  "optional": true
+                },
+                "none": {
+                  "dataType": "Enum",
+                  "enumRestrictions": {
+                    "options": [
+                      "absent",
+                      "sentinel",
+                      "declared-empty",
+                      "conflict",
+                      "placeholder",
+                      "unmapped",
+                      "out-of-range",
+                      "unreadable",
+                      "unproven",
+                      "withdrawn",
+                      "not-in-file"
+                    ]
+                  },
+                  "optional": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::status": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "existing",
+            "planned",
+            "removed",
+            "unknown",
+            "disused",
+            "temporary",
+            "under_construction"
+          ]
+        }
+      }
+    },
+    "openaec::infra::terrain": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            },
+            "basis": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "survey",
+                  "model"
+                ]
+              }
+            },
+            "surveyed": {
+              "dataType": "String",
+              "optional": true
+            },
+            "delivered": {
+              "dataType": "String",
+              "optional": true
+            },
+            "order": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "data": []
+}
