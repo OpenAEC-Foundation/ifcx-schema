@@ -6,6 +6,12 @@ lezen.
 
 ## Volgende weekrelease
 
+### Open Frame Studio
+
+- Nieuw: `openaec::frame::curtainWall`, `openaec::frame::curtainPanel` en
+  `openaec::frame::combination`, voor vliesgevels en gekoppelde kozijnen. Geen wijziging
+  aan bestaande begrippen. Zie [parts/README.md](parts/README.md#open-frame-studio-openaecframe).
+
 ### Open PDF Studio
 
 - Nieuw: de definities van Open PDF Studio onder `openaec::pdf`, in
