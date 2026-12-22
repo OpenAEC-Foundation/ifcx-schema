@@ -4,7 +4,7 @@
     "ifcxVersion": "ifcx_alpha",
     "dataVersion": "0.1.0",
     "author": "OpenAEC Foundation",
-    "timestamp": "2026-12-22T18:21:37Z"
+    "timestamp": "2026-12-22T18:25:10Z"
   },
   "imports": [],
   "schemas": {
@@ -413,7 +413,11 @@
               "dataType": "Boolean",
               "optional": true
             },
-            "uri": {
+            "path": {
+              "dataType": "String",
+              "optional": true
+            },
+            "sha256": {
               "dataType": "String",
               "optional": true
             },
@@ -832,7 +836,10 @@
         "dataType": "Object",
         "objectRestrictions": {
           "values": {
-            "uri": {
+            "path": {
+              "dataType": "String"
+            },
+            "sha256": {
               "dataType": "String"
             },
             "byteLength": {
