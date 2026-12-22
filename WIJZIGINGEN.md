@@ -29,6 +29,21 @@ Alleen de import vervangen is geen conversie.
 
 Zie [de CAD-afspraken en voorbeelden](parts/IFCCAD.md) voor de omzetting.
 
+### Planning
+
+De gedeelde begrippen krijgen alleen nieuwe optionele velden.
+
+- Een planning van Open Planner Studio staat vanaf profiel 2.0.0 helemaal in
+  `openaec::planning`. Daarvoor zijn er nieuwe velden bij `workplan`, `calendar`,
+  `activity`, `resource`, `assignment` en `baseline`, zoals de duur, de berekende
+  momenten, de speling, de constraint en het werk van een toewijzing. Wat ze betekenen,
+  staat in [parts/README.md](parts/README.md#planning-openaecplanning).
+- Nieuw bij `openaec::project::metadata`: `contact` en `logo`.
+- Nieuw zijn `openaec::ops::v2::document`, `calendar`, `task`, `sequence`, `resource`,
+  `assignment` en `baseline`. Daarin staat alleen wat van Open Planner Studio zelf is. De
+  definities met dezelfde naam zonder `v2` blijven zoals ze waren, voor planningen van
+  profiel 1.x.
+
 ## 2026.52.1
 
 - Gedeelde begrippen staan per domein. De namen zijn gelijk gebleven, behalve hieronder.

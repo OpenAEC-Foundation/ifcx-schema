@@ -70,6 +70,79 @@ dat zien: twee taken van drie palen, en een post voor alle zes.
 `openaec::links` blijft bestaan voor bestaande bestanden. Gebruik het niet voor nieuwe
 koppelingen tussen tools.
 
+## Planning (`openaec::planning`)
+
+Een planning staat helemaal in deze begrippen. Een tool zet er alleen naast wat geen
+andere tool nodig heeft, in zijn eigen deel.
+
+**Duur en moment**
+
+- Een duur is een ISO 8601-duur in dagen (`P3D`) of in minuten (`PT90M`), met een
+  minteken als hij negatief is. Bij `WORKTIME` is het werktijd op de kalender, bij
+  `ELAPSEDTIME` gewone tijd met dagen van 24 uur. Het type staat in `durationType` voor de
+  duren van een taak, in `lagDurationType` voor `timeLag` en in `levelingDelayType` voor
+  `levelingDelay`. Het werk van een toewijzing (`plannedWork`, `actualWork`,
+  `remainingWork`) is een hoeveelheid werk in minuten.
+- Een moment is lokale tijd van het project, zonder tijdzone: `2027-06-01` of
+  `2027-06-01T07:30`. Alleen `statusDate` en `createdAt` mogen een tijdzone hebben.
+- Met alleen een datum gaat een moment over de hele dag. Een taak van 1 tot en met 2 juni
+  heeft dus `earlyStart` `2027-06-01` en `earlyFinish` `2027-06-02`.
+
+**Taak (`activity`)**
+
+- `start` en `endExclusive` zijn hele dagen, voor wie alleen een balk tekent.
+  `endExclusive` is de dag na de laatste dag. Ze volgen uit de momenten. Moet een taak
+  later beginnen, zet dan `constraint` op `SNET` met die datum.
+- `place` is de plaats van de taak onder haar ouder, geteld vanaf 0. Zonder `place` geldt
+  de volgorde in het bestand.
+- In `splits` is `after` de tijd vanaf het begin van de taak tot de onderbreking, met de
+  onderbrekingen ervoor meegeteld. `gap` is hoe lang de onderbreking duurt. Beide zijn
+  werktijd op de kalender van de taak.
+- Een waarde in `customFields` staat in `text`, `number` of `boolean`, naar het type in
+  `customFieldDefs` van het werkplan. Een datum staat in `text`, als datum of moment in
+  ISO 8601. `integer` en `cost` staan in `number`.
+
+**Kalender (`calendar`)**
+
+- In `workDays` en in de sleutels van `workTime.byWeekday` is 1 maandag en 7 zondag.
+- `workStartHour` en `workEndHour` zijn uren na middernacht, met decimalen: `7.5` is
+  07:30. `breakStartMinute` is in minuten na middernacht, `breakDurationMinutes` in
+  minuten. `hoursPerDay` is het aantal werkuren per dag. Daarmee reken je een duur in
+  dagen om naar uren.
+- `start` en `end` van een band in `workTime` en in `workingExceptions` zijn minuten na
+  middernacht. De minuut `end` hoort niet meer bij de band.
+- Staat `workTime` er, dan geldt alleen dat. De losse velden gelden alleen zonder
+  `workTime`.
+- `exceptionTimes[].end` en `workingExceptions[].endDate` zijn de laatste dag die
+  meetelt. Een uitzondering in `workingExceptions` zonder `bands` is een werkdag met de
+  gewone werktijd van die dag van de week.
+
+**Resource en toewijzing**
+
+- `maxUnits` is wat een resource per werkdag aankan: `1` is één persoon of machine, de
+  hele dag. `availability` verandert dat vanaf `from`.
+- `scheduleUsage` is hoeveel daarvan een toewijzing per werkdag vraagt, op dezelfde schaal.
+  `plannedUsage` is wat er oorspronkelijk gepland was.
+- `contourValues` zijn 21 gewichten. Het eerste is altijd `0`. De andere twintig verdelen
+  het werk over twintig gelijke stukken van de taak. Alleen de verhouding telt, de som doet
+  er niet toe. Zonder `contourValues` geldt de vorm in `scheduleContour`.
+- `costPerHour` en `cost` zijn bedragen zonder munteenheid. Een planning noemt geen
+  munteenheid. `cost` is het bedrag van een toewijzing aan een kostenresource (`isCost`).
+
+**Baseline**
+
+- `projectDuration` is de duur van het project in werkdagen van de projectkalender.
+- `tasks[].duration` is de duur van de taak toen de baseline werd gemaakt, in dagen zoals
+  de taak telde: werkdagen, of dagen van 24 uur bij een taak met `ELAPSEDTIME`. De rij
+  noemt dat type niet.
+- `createdAt` is wanneer de baseline is gemaakt.
+
+## Projectgegevens (`openaec::project::metadata`)
+
+`contact` en `logo` horen bij de organisatie in `organization`: haar adres en
+contactgegevens, en haar logo als data-URL (`data:image/png;base64,…` of
+`data:image/jpeg;base64,…`).
+
 ## Gegevens uit IFC4 (`openaec::ifc4::element`)
 
 Voor wie een element uit IFC4 zonder verlies wil meenemen. `propertySets` en
