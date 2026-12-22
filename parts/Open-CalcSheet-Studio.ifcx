@@ -1,0 +1,2912 @@
+{
+  "header": {
+    "id": "urn:openaec:schema:Open-CalcSheet-Studio",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "1.0.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-22T00:00:00Z"
+  },
+  "imports": [],
+  "schemas": {
+    "ocss::belasting": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "symbool": {
+              "dataType": "String"
+            },
+            "soort": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "G",
+                  "Q"
+                ]
+              }
+            },
+            "waarde": {
+              "dataType": "Real"
+            },
+            "eenheid": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "kN/m2",
+                  "kN/m"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "ocss::bestek": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "soort": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "hoofdstuk",
+                  "paragraaf",
+                  "artikel"
+                ]
+              }
+            },
+            "code": {
+              "dataType": "String"
+            },
+            "titel": {
+              "dataType": "String"
+            },
+            "tekst": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              }
+            },
+            "verwijzingen": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "naam": {
+                        "dataType": "String"
+                      },
+                      "veld": {
+                        "dataType": "String",
+                        "optional": true
+                      },
+                      "pad": {
+                        "dataType": "String"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ocss::bestek::bron": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "ocss::blad": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "String"
+            },
+            "volgorde": {
+              "dataType": "Integer"
+            },
+            "templateId": {
+              "dataType": "String"
+            },
+            "soort": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "rekenblad",
+                  "pdf",
+                  "spreadsheet",
+                  "markdown",
+                  "graaf",
+                  "tekenblad",
+                  "jupyter",
+                  "marimo",
+                  "eisen",
+                  "plan",
+                  "oppervlakte",
+                  "pve",
+                  "oplevering",
+                  "quickscan",
+                  "bbl",
+                  "energie"
+                ]
+              }
+            },
+            "module": {
+              "dataType": "String",
+              "optional": true
+            },
+            "bronVersie": {
+              "dataType": "String",
+              "optional": true
+            },
+            "ref": {
+              "dataType": "String",
+              "optional": true
+            },
+            "ouder": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "ocss::blad::aanzichten": {
+      "value": {
+        "dataType": "Array",
+        "arrayRestrictions": {
+          "value": {
+            "dataType": "String"
+          }
+        }
+      }
+    },
+    "ocss::blad::bbl": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "oppervlakte": {
+              "dataType": "String",
+              "optional": true
+            },
+            "ruimten": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object"
+                }
+              }
+            },
+            "status": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "concept",
+                  "ter_beoordeling",
+                  "definitief",
+                  "ingediend"
+                ]
+              }
+            },
+            "revisies": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ocss::blad::beelden": {
+      "value": {
+        "dataType": "Array",
+        "arrayRestrictions": {
+          "value": {
+            "dataType": "Object",
+            "objectRestrictions": {
+              "values": {
+                "naam": {
+                  "dataType": "String"
+                },
+                "data": {
+                  "dataType": "String"
+                },
+                "bron": {
+                  "dataType": "Enum",
+                  "enumRestrictions": {
+                    "options": [
+                      "fem-studio",
+                      "api",
+                      "gebruiker"
+                    ]
+                  }
+                },
+                "datum": {
+                  "dataType": "String"
+                },
+                "titel": {
+                  "dataType": "String",
+                  "optional": true
+                },
+                "sleutel": {
+                  "dataType": "String",
+                  "optional": true
+                },
+                "versie": {
+                  "dataType": "String",
+                  "optional": true
+                },
+                "breedtePx": {
+                  "dataType": "Integer",
+                  "optional": true
+                },
+                "hoogtePx": {
+                  "dataType": "Integer",
+                  "optional": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ocss::blad::controle": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "registraties": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "id": {
+                        "dataType": "String"
+                      },
+                      "controleur": {
+                        "dataType": "String"
+                      },
+                      "datum": {
+                        "dataType": "String"
+                      },
+                      "uitkomst": {
+                        "dataType": "String"
+                      },
+                      "opmerkingen": {
+                        "dataType": "String"
+                      },
+                      "vrijgegeven": {
+                        "dataType": "Boolean"
+                      },
+                      "tijd": {
+                        "dataType": "String"
+                      },
+                      "rekenversie": {
+                        "dataType": "String",
+                        "optional": true
+                      },
+                      "hash": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "rekentekst": {
+                              "dataType": "String"
+                            },
+                            "invoer": {
+                              "dataType": "String"
+                            },
+                            "uitkomst": {
+                              "dataType": "String"
+                            },
+                            "totaal": {
+                              "dataType": "String"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ocss::blad::eisen": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "eisen": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "id": {
+                        "dataType": "String"
+                      },
+                      "code": {
+                        "dataType": "String"
+                      },
+                      "tekst": {
+                        "dataType": "String"
+                      },
+                      "bron": {
+                        "dataType": "String"
+                      },
+                      "blad": {
+                        "dataType": "String"
+                      },
+                      "grootheid": {
+                        "dataType": "String"
+                      },
+                      "vergelijking": {
+                        "dataType": "Enum",
+                        "enumRestrictions": {
+                          "options": [
+                            "<=",
+                            ">=",
+                            "=",
+                            "voldoet"
+                          ]
+                        }
+                      },
+                      "grens": {
+                        "dataType": "String"
+                      },
+                      "eenheid": {
+                        "dataType": "String"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ocss::blad::elementen": {
+      "value": {
+        "dataType": "Array",
+        "arrayRestrictions": {
+          "value": {
+            "dataType": "Object",
+            "objectRestrictions": {
+              "values": {
+                "id": {
+                  "dataType": "String"
+                },
+                "naam": {
+                  "dataType": "String",
+                  "optional": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ocss::blad::energie": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "version": {
+              "dataType": "String"
+            },
+            "type": {
+              "dataType": "String"
+            },
+            "project": {
+              "dataType": "Object"
+            }
+          }
+        }
+      }
+    },
+    "ocss::blad::graaf": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "versie": {
+              "dataType": "Integer"
+            },
+            "nodes": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "id": {
+                        "dataType": "String"
+                      },
+                      "soort": {
+                        "dataType": "String"
+                      },
+                      "x": {
+                        "dataType": "Real"
+                      },
+                      "y": {
+                        "dataType": "Real"
+                      },
+                      "naam": {
+                        "dataType": "String",
+                        "optional": true
+                      },
+                      "invoer": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Object",
+                            "objectRestrictions": {
+                              "values": {
+                                "naam": {
+                                  "dataType": "String"
+                                },
+                                "waarde": {
+                                  "dataType": "String"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "optional": true
+                      },
+                      "geheel": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "String"
+                          }
+                        },
+                        "optional": true
+                      },
+                      "verborgen": {
+                        "dataType": "Boolean",
+                        "optional": true
+                      },
+                      "uit": {
+                        "dataType": "Boolean",
+                        "optional": true
+                      },
+                      "schuif": {
+                        "dataType": "Boolean",
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "verbindingen": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "vanNode": {
+                        "dataType": "String"
+                      },
+                      "vanPoort": {
+                        "dataType": "String"
+                      },
+                      "naarNode": {
+                        "dataType": "String"
+                      },
+                      "naarPoort": {
+                        "dataType": "String"
+                      },
+                      "label": {
+                        "dataType": "Boolean",
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "groepen": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "id": {
+                        "dataType": "String"
+                      },
+                      "naam": {
+                        "dataType": "String"
+                      },
+                      "leden": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "String"
+                          }
+                        }
+                      },
+                      "ingeklapt": {
+                        "dataType": "Boolean",
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "teksten": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "id": {
+                        "dataType": "String"
+                      },
+                      "x": {
+                        "dataType": "Real"
+                      },
+                      "y": {
+                        "dataType": "Real"
+                      },
+                      "breedte": {
+                        "dataType": "Real"
+                      },
+                      "titel": {
+                        "dataType": "String",
+                        "optional": true
+                      },
+                      "tekst": {
+                        "dataType": "String"
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "ocss::blad::includes": {
+      "value": {
+        "dataType": "Array",
+        "arrayRestrictions": {
+          "value": {
+            "dataType": "Object",
+            "objectRestrictions": {
+              "values": {
+                "sleutel": {
+                  "dataType": "String"
+                },
+                "pad": {
+                  "dataType": "String"
+                },
+                "tekst": {
+                  "dataType": "String"
+                },
+                "gelezenOp": {
+                  "dataType": "String"
+                },
+                "hash": {
+                  "dataType": "String"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ocss::blad::invoer": {
+      "value": {
+        "dataType": "Array",
+        "arrayRestrictions": {
+          "value": {
+            "dataType": "Object",
+            "objectRestrictions": {
+              "values": {
+                "naam": {
+                  "dataType": "String"
+                },
+                "waarde": {
+                  "dataType": "String"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ocss::blad::jupyter": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "bestandsnaam": {
+              "dataType": "String"
+            },
+            "mediaType": {
+              "dataType": "String"
+            },
+            "grootte": {
+              "dataType": "Integer"
+            },
+            "data": {
+              "dataType": "String"
+            },
+            "metCode": {
+              "dataType": "Boolean"
+            },
+            "automatisch": {
+              "dataType": "Boolean",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "ocss::blad::marimo": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "bestandsnaam": {
+              "dataType": "String"
+            },
+            "code": {
+              "dataType": "String"
+            },
+            "metCode": {
+              "dataType": "Boolean"
+            },
+            "uitvoer": {
+              "dataType": "String"
+            }
+          }
+        }
+      }
+    },
+    "ocss::blad::markdown": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "bestandsnaam": {
+              "dataType": "String"
+            },
+            "mediaType": {
+              "dataType": "String"
+            },
+            "grootte": {
+              "dataType": "Integer"
+            },
+            "tekst": {
+              "dataType": "String"
+            },
+            "beelden": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "koppenUit": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "koppeling": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "soort": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "rtf",
+                        "werkmapbereik"
+                      ]
+                    }
+                  },
+                  "pad": {
+                    "dataType": "String"
+                  },
+                  "relatief": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "verwijzing": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "gelezenOp": {
+                    "dataType": "String"
+                  },
+                  "hash": {
+                    "dataType": "String"
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "ocss::blad::oplevering": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "bibliotheekVersie": {
+              "dataType": "String"
+            },
+            "bouwdelen": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object"
+                }
+              }
+            },
+            "stukken": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object"
+                }
+              }
+            },
+            "opleverdatum": {
+              "dataType": "String"
+            },
+            "status": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "concept",
+                  "ter_beoordeling",
+                  "definitief",
+                  "ingediend"
+                ]
+              }
+            },
+            "revisies": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ocss::blad::oppervlakte": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "ruimten": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object"
+                }
+              }
+            },
+            "bouwlagen": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object"
+                }
+              }
+            },
+            "status": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "concept",
+                  "ter_beoordeling",
+                  "definitief",
+                  "ingediend"
+                ]
+              }
+            },
+            "revisies": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ocss::blad::pdf": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "bestandsnaam": {
+              "dataType": "String"
+            },
+            "mediaType": {
+              "dataType": "String"
+            },
+            "grootte": {
+              "dataType": "Integer"
+            },
+            "data": {
+              "dataType": "String"
+            },
+            "aantekeningen": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "id": {
+                        "dataType": "String"
+                      },
+                      "pagina": {
+                        "dataType": "Integer"
+                      },
+                      "soort": {
+                        "dataType": "String"
+                      },
+                      "kleur": {
+                        "dataType": "String"
+                      },
+                      "dikte": {
+                        "dataType": "Real"
+                      },
+                      "punten": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Array",
+                            "arrayRestrictions": {
+                              "value": {
+                                "dataType": "Real"
+                              }
+                            }
+                          }
+                        },
+                        "optional": true
+                      },
+                      "van": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Real"
+                          }
+                        },
+                        "optional": true
+                      },
+                      "naar": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Real"
+                          }
+                        },
+                        "optional": true
+                      },
+                      "x": {
+                        "dataType": "Real",
+                        "optional": true
+                      },
+                      "y": {
+                        "dataType": "Real",
+                        "optional": true
+                      },
+                      "b": {
+                        "dataType": "Real",
+                        "optional": true
+                      },
+                      "h": {
+                        "dataType": "Real",
+                        "optional": true
+                      },
+                      "tekst": {
+                        "dataType": "String",
+                        "optional": true
+                      },
+                      "grootte": {
+                        "dataType": "Real",
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "opPapier": {
+              "dataType": "Boolean",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "ocss::blad::plan": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "bibliotheek": {
+              "dataType": "String"
+            },
+            "bibliotheekVersie": {
+              "dataType": "String"
+            },
+            "status": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "concept",
+                  "ter_beoordeling",
+                  "definitief",
+                  "ingediend"
+                ]
+              }
+            },
+            "revisies": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object"
+                }
+              }
+            },
+            "secties": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object"
+                }
+              }
+            },
+            "componenten": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ocss::blad::pve": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "sjabloon": {
+              "dataType": "String",
+              "optional": true
+            },
+            "oppervlakte": {
+              "dataType": "String",
+              "optional": true
+            },
+            "margePct": {
+              "dataType": "Real"
+            },
+            "eisen": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object"
+                }
+              }
+            },
+            "algemeen": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object"
+                }
+              }
+            },
+            "status": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "concept",
+                  "ter_beoordeling",
+                  "definitief",
+                  "ingediend"
+                ]
+              }
+            },
+            "revisies": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ocss::blad::quickscan": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "thema": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "stikstof",
+                  "archeologie",
+                  "oo",
+                  "bodem",
+                  "ecologie"
+                ]
+              }
+            },
+            "werkgebied": {
+              "dataType": "Object"
+            },
+            "uitvoering": {
+              "dataType": "String"
+            },
+            "stikstof": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "archeologie": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "oo": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "bodem": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "ecologie": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "bevragingen": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object"
+                }
+              }
+            },
+            "opgehaald": {
+              "dataType": "String"
+            },
+            "toelichting": {
+              "dataType": "String"
+            },
+            "status": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "concept",
+                  "ter_beoordeling",
+                  "definitief",
+                  "ingediend"
+                ]
+              }
+            },
+            "revisies": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ocss::blad::rekentekst": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "ocss::blad::tekenvel": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "formaat": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "A4",
+                  "A3",
+                  "A2"
+                ]
+              }
+            },
+            "ligging": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "staand",
+                  "liggend"
+                ]
+              }
+            },
+            "views": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "id": {
+                        "dataType": "String"
+                      },
+                      "titel": {
+                        "dataType": "String"
+                      },
+                      "x": {
+                        "dataType": "Real"
+                      },
+                      "y": {
+                        "dataType": "Real"
+                      },
+                      "breedte": {
+                        "dataType": "Real"
+                      },
+                      "hoogte": {
+                        "dataType": "Real"
+                      },
+                      "schaal": {
+                        "dataType": "Real"
+                      },
+                      "x0": {
+                        "dataType": "Real"
+                      },
+                      "y0": {
+                        "dataType": "Real"
+                      },
+                      "elementen": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Object"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ocss::blad::toetsing": {
+      "value": {
+        "dataType": "Array",
+        "arrayRestrictions": {
+          "value": {
+            "dataType": "Object",
+            "objectRestrictions": {
+              "values": {
+                "hash": {
+                  "dataType": "String"
+                },
+                "tool": {
+                  "dataType": "String"
+                },
+                "datum": {
+                  "dataType": "String"
+                },
+                "versie": {
+                  "dataType": "String",
+                  "optional": true
+                },
+                "sha256": {
+                  "dataType": "String",
+                  "optional": true
+                },
+                "schema": {
+                  "dataType": "String",
+                  "optional": true
+                },
+                "verzoek": {
+                  "dataType": "String"
+                },
+                "uitkomst": {
+                  "dataType": "String"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ocss::blad::uitkomst": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "status": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "voldoet",
+                  "voldoet_niet",
+                  "geen_oordeel",
+                  "niet_doorgerekend"
+                ]
+              }
+            },
+            "titel": {
+              "dataType": "String"
+            },
+            "norm": {
+              "dataType": "String",
+              "optional": true
+            },
+            "uc": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "ucTekst": {
+              "dataType": "String",
+              "optional": true
+            },
+            "fout": {
+              "dataType": "String",
+              "optional": true
+            },
+            "invoervelden": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "naam": {
+                        "dataType": "String"
+                      },
+                      "label": {
+                        "dataType": "String",
+                        "optional": true
+                      },
+                      "soort": {
+                        "dataType": "Enum",
+                        "enumRestrictions": {
+                          "options": [
+                            "veld",
+                            "keuze"
+                          ]
+                        }
+                      },
+                      "waarde": {
+                        "dataType": "String"
+                      },
+                      "getal": {
+                        "dataType": "Real",
+                        "optional": true
+                      },
+                      "eenheid": {
+                        "dataType": "String",
+                        "optional": true
+                      },
+                      "keuzeTekst": {
+                        "dataType": "String",
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "variabelen": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "naam": {
+                        "dataType": "String"
+                      },
+                      "tekst": {
+                        "dataType": "String"
+                      },
+                      "waarde": {
+                        "dataType": "Real",
+                        "optional": true
+                      },
+                      "eenheid": {
+                        "dataType": "String",
+                        "optional": true
+                      },
+                      "formule": {
+                        "dataType": "String",
+                        "optional": true
+                      },
+                      "invulling": {
+                        "dataType": "String",
+                        "optional": true
+                      },
+                      "kop": {
+                        "dataType": "String",
+                        "optional": true
+                      },
+                      "verborgen": {
+                        "dataType": "Boolean",
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "unityChecks": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "naam": {
+                        "dataType": "String"
+                      },
+                      "tekst": {
+                        "dataType": "String"
+                      },
+                      "waarde": {
+                        "dataType": "Real",
+                        "optional": true
+                      },
+                      "voldoet": {
+                        "dataType": "Boolean",
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ocss::blad::varianten": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "velden": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              }
+            },
+            "uitkomsten": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              }
+            },
+            "opPapier": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "samenvatting": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "zoek": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "optimalisatie": {
+              "dataType": "String",
+              "optional": true
+            },
+            "lijst": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "id": {
+                        "dataType": "String"
+                      },
+                      "naam": {
+                        "dataType": "String"
+                      },
+                      "invoer": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Object",
+                            "objectRestrictions": {
+                              "values": {
+                                "naam": {
+                                  "dataType": "String"
+                                },
+                                "waarde": {
+                                  "dataType": "String"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "gezocht": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "String"
+                          }
+                        },
+                        "optional": true
+                      },
+                      "zoektocht": {
+                        "dataType": "Object",
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ocss::blad::xlsx": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "bestandsnaam": {
+              "dataType": "String"
+            },
+            "mediaType": {
+              "dataType": "String"
+            },
+            "grootte": {
+              "dataType": "Integer"
+            },
+            "data": {
+              "dataType": "String"
+            }
+          }
+        }
+      }
+    },
+    "ocss::bouwplaats": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "ifc": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "bestandsnaam": {
+                    "dataType": "String"
+                  },
+                  "mediaType": {
+                    "dataType": "String"
+                  },
+                  "grootte": {
+                    "dataType": "Integer"
+                  },
+                  "data": {
+                    "dataType": "String"
+                  },
+                  "oorsprong": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Real"
+                      }
+                    },
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
+            "feiten": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "bouwhoogteM": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "contour": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "value": {
+                      "dataType": "Real"
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "fasen": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "ocss::bouwplaats::object": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "String"
+            },
+            "soort": {
+              "dataType": "String"
+            },
+            "x": {
+              "dataType": "Real"
+            },
+            "y": {
+              "dataType": "Real"
+            },
+            "z": {
+              "dataType": "Real"
+            },
+            "rotatie": {
+              "dataType": "Real"
+            },
+            "fase": {
+              "dataType": "String"
+            },
+            "eigenschappen": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "naam": {
+                        "dataType": "String"
+                      },
+                      "waarde": {
+                        "dataType": "Real"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "punten": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "value": {
+                      "dataType": "Real"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ocss::calc::aantalBalken": {
+      "value": {
+        "dataType": "Integer"
+      }
+    },
+    "ocss::calc::aantalGetoond": {
+      "value": {
+        "dataType": "Integer"
+      }
+    },
+    "ocss::calc::aantalStaven": {
+      "value": {
+        "dataType": "Integer"
+      }
+    },
+    "ocss::calc::diameter": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "ocss::calc::diameterDwars": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "ocss::calc::hartOpHart": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "ocss::calc::hartOpHartDwars": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "ocss::calc::merk": {
+      "value": {
+        "dataType": "Integer"
+      }
+    },
+    "ocss::calc::opmerking": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "ocss::calc::overspanning": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "ocss::calc::toetsen": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "ocss::calc::unityCheck": {
+      "value": {
+        "dataType": "Real"
+      }
+    },
+    "ocss::element": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "bron": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "herkend",
+                  "gekoppeld",
+                  "geometrie"
+                ]
+              }
+            },
+            "soort": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "paal",
+                  "fundering",
+                  "balk"
+                ]
+              },
+              "optional": true
+            },
+            "bronId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "bronNaam": {
+              "dataType": "String",
+              "optional": true
+            },
+            "toetsingen": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "ref": {
+                        "dataType": "String"
+                      },
+                      "blad": {
+                        "dataType": "String"
+                      },
+                      "status": {
+                        "dataType": "Enum",
+                        "enumRestrictions": {
+                          "options": [
+                            "voldoet",
+                            "voldoet_niet",
+                            "geen_oordeel",
+                            "niet_doorgerekend"
+                          ]
+                        }
+                      },
+                      "uc": {
+                        "dataType": "Real",
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ocss::figuur": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "soort": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "svg",
+                  "plot",
+                  "3d",
+                  "afbeelding",
+                  "iframe",
+                  "ifcx"
+                ]
+              }
+            },
+            "volgnummer": {
+              "dataType": "Integer"
+            },
+            "kop": {
+              "dataType": "String",
+              "optional": true
+            },
+            "svg": {
+              "dataType": "String",
+              "optional": true
+            },
+            "scene": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "bron": {
+              "dataType": "String",
+              "optional": true
+            },
+            "meldingen": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "ocss::gegeven": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "naam": {
+              "dataType": "String"
+            },
+            "omschrijving": {
+              "dataType": "String",
+              "optional": true
+            },
+            "velden": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "naam": {
+                        "dataType": "String"
+                      },
+                      "waarde": {
+                        "dataType": "String"
+                      },
+                      "bron": {
+                        "dataType": "String"
+                      },
+                      "open": {
+                        "dataType": "Boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ocss::kosten": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "symbool": {
+              "dataType": "String"
+            },
+            "totaal": {
+              "dataType": "Real"
+            },
+            "valuta": {
+              "dataType": "String"
+            },
+            "materiaal": {
+              "dataType": "Real"
+            },
+            "arbeid": {
+              "dataType": "Real"
+            },
+            "materieel": {
+              "dataType": "Real"
+            },
+            "onderaannemer": {
+              "dataType": "Real"
+            },
+            "stelpost": {
+              "dataType": "Real"
+            }
+          }
+        }
+      }
+    },
+    "ocss::kostenpost": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "volgnummer": {
+              "dataType": "Integer"
+            },
+            "naam": {
+              "dataType": "String"
+            },
+            "soort": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "materiaal",
+                  "arbeid",
+                  "materieel",
+                  "onderaannemer",
+                  "stelpost"
+                ]
+              }
+            },
+            "hoeveelheid": {
+              "dataType": "Real"
+            },
+            "eenheid": {
+              "dataType": "String"
+            },
+            "prijs": {
+              "dataType": "Real"
+            },
+            "bedrag": {
+              "dataType": "Real"
+            },
+            "artikel": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "ocss::normpakketten": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "keuze": {
+              "dataType": "Object"
+            },
+            "pakketten": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ocss::object": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "soort": {
+              "dataType": "String"
+            },
+            "code": {
+              "dataType": "String"
+            },
+            "koppeling": {
+              "dataType": "String",
+              "optional": true
+            },
+            "elementen": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "id": {
+                        "dataType": "String"
+                      },
+                      "naam": {
+                        "dataType": "String"
+                      },
+                      "klasse": {
+                        "dataType": "String"
+                      },
+                      "pad": {
+                        "dataType": "String"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ocss::paal::id": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "ocss::poer::M_Edx": {
+      "value": {
+        "dataType": "Real"
+      }
+    },
+    "ocss::poer::M_Edy": {
+      "value": {
+        "dataType": "Real"
+      }
+    },
+    "ocss::poer::N_Ed": {
+      "value": {
+        "dataType": "Real"
+      }
+    },
+    "ocss::poer::N_fr": {
+      "value": {
+        "dataType": "Real"
+      }
+    },
+    "ocss::poer::id": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "ocss::project": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "formaatversie": {
+              "dataType": "Integer"
+            },
+            "gegevens": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "naam": {
+                        "dataType": "String"
+                      },
+                      "waarde": {
+                        "dataType": "String"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "verborgen": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "gegevens": {
+                    "dataType": "Boolean",
+                    "optional": true
+                  },
+                  "rapport": {
+                    "dataType": "Boolean",
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
+            "rapporten": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "actief": {
+                    "dataType": "String"
+                  },
+                  "lijst": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Object"
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "modellen": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object"
+                }
+              },
+              "optional": true
+            },
+            "aanzichten": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object"
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "ocss::rapport": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "versie": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "taal": {
+              "dataType": "String",
+              "optional": true
+            },
+            "tekstTaal": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "titel": {
+              "dataType": "String",
+              "optional": true
+            },
+            "kenmerk": {
+              "dataType": "String",
+              "optional": true
+            },
+            "normen": {
+              "dataType": "String",
+              "optional": true
+            },
+            "opdrachtgeverAdres": {
+              "dataType": "String",
+              "optional": true
+            },
+            "verantwoordelijk": {
+              "dataType": "String",
+              "optional": true
+            },
+            "uitvoerend": {
+              "dataType": "String",
+              "optional": true
+            },
+            "fase": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "",
+                  "SO",
+                  "VO",
+                  "DO",
+                  "TO",
+                  "UO"
+                ]
+              },
+              "optional": true
+            },
+            "revisies": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "code": {
+                        "dataType": "String",
+                        "optional": true
+                      },
+                      "datum": {
+                        "dataType": "String",
+                        "optional": true
+                      },
+                      "omschrijving": {
+                        "dataType": "String",
+                        "optional": true
+                      },
+                      "status": {
+                        "dataType": "Enum",
+                        "enumRestrictions": {
+                          "options": [
+                            "concept",
+                            "ter goedkeuring",
+                            "definitief"
+                          ]
+                        },
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "teksten": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "rol": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "rol": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "architect": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "datumOnderlegger": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
+            "uitgangspunten": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "soortBouwwerk": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "brand": {
+                    "dataType": "Object",
+                    "objectRestrictions": {
+                      "values": {
+                        "hoofddraagconstructie": {
+                          "dataType": "String",
+                          "optional": true
+                        },
+                        "brandscheiding": {
+                          "dataType": "String",
+                          "optional": true
+                        },
+                        "vluchtroute": {
+                          "dataType": "String",
+                          "optional": true
+                        },
+                        "verwijzing": {
+                          "dataType": "String",
+                          "optional": true
+                        }
+                      }
+                    },
+                    "optional": true
+                  },
+                  "materialen": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "type": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "soort": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "opmerking": {
+                              "dataType": "String",
+                              "optional": true
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "optional": true
+                  },
+                  "materialenNoot": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "bevestiging": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "type": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "kwaliteit": {
+                              "dataType": "String",
+                              "optional": true
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "optional": true
+                  },
+                  "conservering": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "onderdeel": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "systeem": {
+                              "dataType": "String",
+                              "optional": true
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "optional": true
+                  },
+                  "conserveringSlot": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "bestaand": {
+                    "dataType": "Object",
+                    "objectRestrictions": {
+                      "values": {
+                        "opnemen": {
+                          "dataType": "Boolean",
+                          "optional": true
+                        },
+                        "bouwjaar": {
+                          "dataType": "String",
+                          "optional": true
+                        },
+                        "bron": {
+                          "dataType": "String",
+                          "optional": true
+                        },
+                        "berekeningBeschikbaar": {
+                          "dataType": "String",
+                          "optional": true
+                        },
+                        "materiaalgegevensBeschikbaar": {
+                          "dataType": "String",
+                          "optional": true
+                        }
+                      }
+                    },
+                    "optional": true
+                  },
+                  "vervormingen": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "onderdeel": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "ueind": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "ubij": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "uhor": {
+                              "dataType": "String",
+                              "optional": true
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
+            "belastingen": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "wind": {
+                    "dataType": "Object",
+                    "objectRestrictions": {
+                      "values": {
+                        "gebouwhoogte": {
+                          "dataType": "String",
+                          "optional": true
+                        },
+                        "cscd": {
+                          "dataType": "String",
+                          "optional": true
+                        },
+                        "coefficienten": {
+                          "dataType": "Array",
+                          "arrayRestrictions": {
+                            "value": {
+                              "dataType": "Object",
+                              "objectRestrictions": {
+                                "values": {
+                                  "omschrijving": {
+                                    "dataType": "String",
+                                    "optional": true
+                                  },
+                                  "c": {
+                                    "dataType": "String",
+                                    "optional": true
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "optional": true
+                        }
+                      }
+                    },
+                    "optional": true
+                  },
+                  "klassen": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "categorie": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "lichteScheidingswanden": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "dakhelling": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "qlast": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "symbool": {
+                              "dataType": "String",
+                              "optional": true
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "optional": true
+                  },
+                  "vloerenDaken": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "soort": {
+                              "dataType": "Enum",
+                              "enumRestrictions": {
+                                "options": [
+                                  "vlak",
+                                  "gevel"
+                                ]
+                              },
+                              "optional": true
+                            },
+                            "naam": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "symbool": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "x": {
+                              "dataType": "Real",
+                              "optional": true
+                            },
+                            "y": {
+                              "dataType": "Real",
+                              "optional": true
+                            },
+                            "lagen": {
+                              "dataType": "Array",
+                              "arrayRestrictions": {
+                                "value": {
+                                  "dataType": "Object",
+                                  "objectRestrictions": {
+                                    "values": {
+                                      "naam": {
+                                        "dataType": "String",
+                                        "optional": true
+                                      },
+                                      "d": {
+                                        "dataType": "String",
+                                        "optional": true
+                                      },
+                                      "rho": {
+                                        "dataType": "String",
+                                        "optional": true
+                                      },
+                                      "p": {
+                                        "dataType": "String",
+                                        "optional": true
+                                      },
+                                      "h": {
+                                        "dataType": "String",
+                                        "optional": true
+                                      },
+                                      "vulling": {
+                                        "dataType": "String",
+                                        "optional": true
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "optional": true
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "optional": true
+                  },
+                  "wanden": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "soort": {
+                              "dataType": "Enum",
+                              "enumRestrictions": {
+                                "options": [
+                                  "vlak",
+                                  "gevel"
+                                ]
+                              },
+                              "optional": true
+                            },
+                            "naam": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "symbool": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "x": {
+                              "dataType": "Real",
+                              "optional": true
+                            },
+                            "y": {
+                              "dataType": "Real",
+                              "optional": true
+                            },
+                            "lagen": {
+                              "dataType": "Array",
+                              "arrayRestrictions": {
+                                "value": {
+                                  "dataType": "Object",
+                                  "objectRestrictions": {
+                                    "values": {
+                                      "naam": {
+                                        "dataType": "String",
+                                        "optional": true
+                                      },
+                                      "d": {
+                                        "dataType": "String",
+                                        "optional": true
+                                      },
+                                      "rho": {
+                                        "dataType": "String",
+                                        "optional": true
+                                      },
+                                      "p": {
+                                        "dataType": "String",
+                                        "optional": true
+                                      },
+                                      "h": {
+                                        "dataType": "String",
+                                        "optional": true
+                                      },
+                                      "vulling": {
+                                        "dataType": "String",
+                                        "optional": true
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "optional": true
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
+            "beelden": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "toelichting": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "inHoofdstuk": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "bladVoor": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "uitBladen": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "bladRol": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "huisstijlBron": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "bijlagen": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              },
+              "optional": true
+            },
+            "nieuwePagina": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "opmaak": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "constructieprincipe": {
+                    "dataType": "Boolean",
+                    "optional": true
+                  },
+                  "subkoppen": {
+                    "dataType": "Boolean",
+                    "optional": true
+                  },
+                  "bladenInInhoud": {
+                    "dataType": "Boolean",
+                    "optional": true
+                  },
+                  "bijlageParagrafen": {
+                    "dataType": "Boolean",
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
+            "bureau": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "naam": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "adres": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "postcode": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "plaats": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "telefoon": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "email": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "logo": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "voetafbeelding": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "kopTekst": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "voetTekst": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "logoInKop": {
+                    "dataType": "Boolean",
+                    "optional": true
+                  },
+                  "huisstijl": {
+                    "dataType": "Object",
+                    "objectRestrictions": {
+                      "values": {
+                        "hoofdkleur": {
+                          "dataType": "String",
+                          "optional": true
+                        },
+                        "accentkleur": {
+                          "dataType": "String",
+                          "optional": true
+                        },
+                        "tabeltekst": {
+                          "dataType": "String",
+                          "optional": true
+                        },
+                        "invoerkleur": {
+                          "dataType": "String",
+                          "optional": true
+                        },
+                        "lettertype": {
+                          "dataType": "String",
+                          "optional": true
+                        }
+                      }
+                    },
+                    "optional": true
+                  },
+                  "constructeurs": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "naam": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "telefoon": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "email": {
+                              "dataType": "String",
+                              "optional": true
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
+            "opzet": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object"
+                }
+              },
+              "optional": true
+            },
+            "varianten": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "weggehaald": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object"
+                }
+              },
+              "optional": true
+            },
+            "template": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "huisstijl": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "hoofdkleur": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "accentkleur": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "tabeltekst": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "invoerkleur": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "lettertype": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "ocss::revisie": {
+      "value": {
+        "dataType": "Integer"
+      }
+    },
+    "ocss::set::Belastingen": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "ocss::set::Krachtsverdeling": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "ocss::set::Paal": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "ocss::set::Paalreacties": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "ocss::set::Toetsen": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "ocss::set::Wapening": {
+      "value": {
+        "dataType": "Object"
+      }
+    }
+  },
+  "data": []
+}
