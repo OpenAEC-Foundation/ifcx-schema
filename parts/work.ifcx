@@ -1,0 +1,63 @@
+{
+  "header": {
+    "id": "urn:openaec:schema:work",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-22T00:00:00Z"
+  },
+  "imports": [],
+  "schemas": {
+    "openaec::work": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "name": {
+              "dataType": "String"
+            },
+            "description": {
+              "dataType": "String",
+              "optional": true
+            },
+            "elements": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Reference"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "openaec::work::reference": {
+      "value": {
+        "dataType": "Array",
+        "arrayRestrictions": {
+          "value": {
+            "dataType": "Object",
+            "objectRestrictions": {
+              "values": {
+                "work": {
+                  "dataType": "Reference"
+                },
+                "elements": {
+                  "dataType": "Array",
+                  "optional": true,
+                  "arrayRestrictions": {
+                    "value": {
+                      "dataType": "Reference"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "data": []
+}

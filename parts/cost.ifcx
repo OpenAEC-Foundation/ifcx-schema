@@ -1,0 +1,43 @@
+{
+  "header": {
+    "id": "urn:openaec:schema:cost",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-22T00:00:00Z"
+  },
+  "imports": [],
+  "schemas": {
+    "openaec::cost::estimateItem": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "assumption": {
+              "dataType": "String"
+            },
+            "currency": {
+              "dataType": "String"
+            },
+            "quantity": {
+              "dataType": "Reference"
+            },
+            "rate": {
+              "dataType": "Real"
+            },
+            "status": {
+              "dataType": "String"
+            },
+            "total": {
+              "dataType": "Real"
+            },
+            "unit": {
+              "dataType": "String"
+            }
+          }
+        }
+      }
+    }
+  },
+  "data": []
+}

@@ -1,29 +1,67 @@
 # IFCX-schema van OpenAEC
 
-Eén gedeeld IFCX-schema voor alle OpenAEC-tools. Elke tool schrijft zijn eigen
-deel weg; samen vormen die delen het superschema `openaec.ifcx`. Elke vrijdag
+Eén gedeeld IFCX-schema voor alle OpenAEC-tools. Gedeelde begrippen staan per
+domein, eigen gegevens per tool. Samen vormen die delen het superschema `openaec.ifcx`. Elke vrijdag
 komt daar een release van. Het schema is in ontwikkeling: definities kunnen per
 week veranderen.
 
 | Map | Inhoud |
 | --- | --- |
-| [parts](parts/) | Eén bestand per tool, `<reponaam>.ifcx`. Hier schrijf je. |
+| [parts](parts/) | De gedeelde begrippen per domein, en per tool een bestand `<reponaam>.ifcx`. Hier schrijf je. |
 | [schemas](schemas/) | Het superschema en het harmonisatierapport. Gegenereerd, niet met de hand aanpassen. |
 | [upstream](upstream/) | De schema's van buitenaf waar we op bouwen: IFC en USD. |
-| [examples](examples/) | `voorbeeld.ifcx` (klein, met wand, hoeveelheid en planning) en `ifccad-huis.ifcx` (tekening). |
+| [examples](examples/) | `voorbeeld.ifcx` (wand, hoeveelheid en planning), `heiwerk.ifcx` (planning en begroting op hetzelfde werk) en `ifccad-huis.ifcx` (tekening). |
 
-Het grote voorbeeldgebouw staat in de [IFCX Explorer](https://github.com/OpenAEC-Foundation/ifcx-explorer).
+Wat er per release verandert en wat jouw tool daarvoor moet doen, staat in
+[WIJZIGINGEN.md](WIJZIGINGEN.md). Het grote voorbeeldgebouw staat in de
+[IFCX Explorer](https://github.com/OpenAEC-Foundation/ifcx-explorer).
+
+## Gedeeld of eigen
+
+**Gedeelde begrippen** staan in een bestand per domein. Hoe je ze gebruikt, staat
+in [parts/README.md](parts/README.md).
+
+| Domein | Begrippen | Stemt wijzigingen af |
+| --- | --- | --- |
+| [common](parts/common.ifcx) | naam, categorie en rol van een object | alle tools |
+| [ifc](parts/ifc.ifcx) | IFC-namen die in `upstream/` nog ontbreken, gegevens uit IFC4 | Open BIM Studio, Open Stair Studio |
+| [material](parts/material.ifcx) | materiaal en laagopbouw | Open BIM Studio |
+| [opening](parts/opening.ifcx) | sparing | Open BIM Studio, Open Frame Studio |
+| [quantity](parts/quantity.ifcx) | hoeveelheid | Open Calc Studio |
+| [cost](parts/cost.ifcx) | begrotingspost | Open Calc Studio |
+| [planning](parts/planning.ifcx) | taak, relatie, kalender, resource | Open Planner Studio |
+| [work](parts/work.ifcx) | werkzaamheid waar planning en begroting naar verwijzen | Open Planner Studio, Open Calc Studio |
+| [foundation](parts/foundation.ifcx) | paal, belasting, sondering, draagkracht | Pile Plan Studio |
+| [project](parts/project.ifcx) | projectgegevens | alle tools |
+| [source](parts/source.ifcx) | bronbestand en ingesloten bestand | Open Office Studio, Pile Plan Studio |
+
+**Eigen gegevens** staan in `parts/<reponaam>.ifcx`: alles wat alleen die tool nodig
+heeft om een project te heropenen, zoals weergave en instellingen.
+
+`parts/ifcx-explorer.ifcx` is **experimenteel**. Bouw er niet op: een begrip dat een
+tweede tool nodig heeft, verhuist naar een domein.
 
 ## Jouw deel wegschrijven
 
-1. Zet de definities van je tool in `parts/<reponaam>.ifcx`. Pas alleen je eigen bestand aan.
-2. Kijk eerst in `schemas/openaec.ifcx` of een begrip al bestaat en gebruik dat dan.
-3. Geef nieuwe begrippen de naam `openaec::<tool>::<begrip>`.
-4. Controleer met `python scripts/harmonize.py --controle` (Python 3, verder niets nodig).
-5. Push rechtstreeks naar `main`. Een pull request is niet nodig.
+1. Kijk eerst in de domeinen en in `upstream/` of een begrip al bestaat en gebruik dat dan.
+2. Zet eigen gegevens in `parts/<reponaam>.ifcx`, met de naam `openaec::<tool>::<begrip>`.
+3. Is een begrip ook voor een andere tool bruikbaar? Zet het dan in een domein, met de
+   naam `openaec::<domein>::<begrip>`.
+4. Voeg aan een gedeeld begrip alleen optionele velden toe. Voor een andere wijziging
+   stem je af met de tools uit de tabel, en je zet haar in `WIJZIGINGEN.md`.
+5. Controleer met `python scripts/harmonize.py --controle` (Python 3, verder niets nodig).
+6. Push rechtstreeks naar `main`. Een pull request is niet nodig.
 
 Hetzelfde begrip met twee verschillende definities is een conflict. De controle
-op GitHub wordt dan rood, en zolang het conflict er is komt er geen release.
+op GitHub wordt dan rood, en zolang het conflict er is komt er geen release. Dat
+geldt ook voor een definitie die de taal van IFCX niet volgt en voor een voorbeeld
+dat niet bij het schema past.
+
+## Eenheden
+
+- Een getal met `quantityKind` staat in de SI-eenheid: m, m², m³, N, rad.
+- Een getal in een andere eenheid krijgt geen `quantityKind`. De eenheid staat dan in de
+  naam, zoals `widthMm`, of in een veld ernaast, zoals `unit` bij een hoeveelheid.
 
 ## Ritme
 
@@ -39,20 +77,25 @@ Zo verandert het schema niet terwijl je ermee bouwt.
 
 ## Schemaversie in het bestand
 
-Elk IFCX-bestand dat een tool opslaat, legt de schemaversie op twee plekken vast:
+Elk IFCX-bestand dat een tool opslaat, legt de schemaversie vast in `imports`:
 
 ```json
 {
-  "header": { "openaecSchema": "2026.52.0" },
+  "header": {},
   "imports": [
     { "uri": "https://github.com/OpenAEC-Foundation/ifcx-schema/releases/download/v2026.52.0/openaec.ifcx" }
   ]
 }
 ```
 
-(De overige velden van `header` zijn hier weggelaten.) `openaecSchema` is een
-eigen veld van OpenAEC, zodat een openvenster de versie kan tonen zonder het
-hele bestand te lezen. `imports` is de verwijzing die IFCX zelf kent.
+(De velden van `header` zijn hier weggelaten.)
+
+- **Opslaan:** zet `imports` voor `data`. Een openvenster vindt de versie dan zonder het
+  hele bestand te lezen.
+- **Openen:** lees de versie uit de URI. Downloaden is niet nodig.
+- **Oudere bestanden** hebben ook `header.openaecSchema`. Bewaar dat veld als het er staat
+  en schrijf het niet in nieuwe bestanden. Wijkt het af, dan waarschuwt de tool en geldt
+  `imports`. Staat de versie alleen in de header, gebruik die dan.
 
 Elke tool toont welke schemaversie hij gebruikt, en in de details van het
 openvenster de versie van het gekozen bestand.

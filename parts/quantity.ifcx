@@ -1,0 +1,46 @@
+{
+  "header": {
+    "id": "urn:openaec:schema:quantity",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-22T00:00:00Z"
+  },
+  "imports": [],
+  "schemas": {
+    "openaec::quantity": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "formula": {
+              "dataType": "String"
+            },
+            "status": {
+              "dataType": "String"
+            },
+            "unit": {
+              "dataType": "String"
+            },
+            "value": {
+              "dataType": "Real"
+            },
+            "name": {
+              "dataType": "String",
+              "optional": true
+            },
+            "quantitySet": {
+              "dataType": "String",
+              "optional": true
+            },
+            "element": {
+              "dataType": "Reference",
+              "optional": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "data": []
+}

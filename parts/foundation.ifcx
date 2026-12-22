@@ -1,0 +1,239 @@
+{
+  "header": {
+    "id": "urn:openaec:schema:foundation",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-22T00:00:00Z"
+  },
+  "imports": [],
+  "schemas": {
+    "openaec::cpt": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "number": {
+              "dataType": "Integer"
+            },
+            "sourceId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "x": {
+              "dataType": "Real"
+            },
+            "y": {
+              "dataType": "Real"
+            }
+          }
+        }
+      }
+    },
+    "openaec::foundation::bearingAdvice": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "source": {
+              "dataType": "Reference",
+              "optional": true
+            },
+            "entries": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "order": {
+                        "dataType": "Integer"
+                      },
+                      "cpt": {
+                        "dataType": "Reference",
+                        "optional": true
+                      },
+                      "legacyCptNumber": {
+                        "dataType": "Integer",
+                        "optional": true
+                      },
+                      "pileSize": {
+                        "dataType": "Integer"
+                      },
+                      "tipLevel": {
+                        "dataType": "Real",
+                        "quantityKind": "Length"
+                      },
+                      "direction": {
+                        "dataType": "Enum",
+                        "enumRestrictions": {
+                          "options": [
+                            "compression",
+                            "tension"
+                          ]
+                        }
+                      },
+                      "pileCount": {
+                        "dataType": "Integer",
+                        "optional": true
+                      },
+                      "availability": {
+                        "dataType": "Enum",
+                        "enumRestrictions": {
+                          "options": [
+                            "available",
+                            "missing"
+                          ]
+                        }
+                      },
+                      "resistance": {
+                        "dataType": "Real",
+                        "optional": true
+                      },
+                      "sources": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Reference"
+                          }
+                        },
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "openaec::foundation::cptSelection": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "method": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "manual"
+                ]
+              }
+            },
+            "cpts": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Reference"
+                }
+              }
+            },
+            "legacyCptNumbers": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Integer"
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::foundation::design": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "pileHeadLevel": {
+              "dataType": "Real",
+              "optional": true,
+              "quantityKind": "Length"
+            }
+          }
+        }
+      }
+    },
+    "openaec::foundation::loadPoint": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "number": {
+              "dataType": "Integer"
+            },
+            "x": {
+              "dataType": "Real"
+            },
+            "y": {
+              "dataType": "Real"
+            },
+            "fed": {
+              "dataType": "Real"
+            },
+            "tension": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "state": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "not_imported",
+                        "missing",
+                        "known"
+                      ]
+                    }
+                  },
+                  "value": {
+                    "dataType": "Real",
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::foundation::pile": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "loadPoint": {
+              "dataType": "Reference"
+            },
+            "pileNumber": {
+              "dataType": "String",
+              "optional": true
+            },
+            "pileSize": {
+              "dataType": "Integer"
+            },
+            "tipLevel": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            }
+          }
+        }
+      }
+    },
+    "openaec::foundation::pilePlan": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "variantId": {
+              "dataType": "String"
+            }
+          }
+        }
+      }
+    }
+  },
+  "data": []
+}

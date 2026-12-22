@@ -73,60 +73,6 @@
           }
         }
       }
-    },
-    "openaec::stair::element": {
-      "value": {
-        "dataType": "Object",
-        "objectRestrictions": {
-          "values": {
-            "globalId": {
-              "dataType": "String"
-            },
-            "Name": {
-              "dataType": "String",
-              "optional": true
-            },
-            "ObjectType": {
-              "dataType": "String",
-              "optional": true
-            },
-            "PredefinedType": {
-              "dataType": "String",
-              "optional": true
-            },
-            "propertySets": {
-              "dataType": "Object",
-              "optional": true
-            },
-            "quantitySets": {
-              "dataType": "Object",
-              "optional": true
-            },
-            "material": {
-              "dataType": "String",
-              "optional": true
-            },
-            "classifications": {
-              "dataType": "Array",
-              "optional": true,
-              "arrayRestrictions": {
-                "value": {
-                  "dataType": "Object"
-                }
-              }
-            },
-            "assignments": {
-              "dataType": "Array",
-              "optional": true,
-              "arrayRestrictions": {
-                "value": {
-                  "dataType": "Object"
-                }
-              }
-            }
-          }
-        }
-      }
     }
   },
   "data": []

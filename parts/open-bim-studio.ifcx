@@ -8,45 +8,6 @@
   },
   "imports": [],
   "schemas": {
-    "bsi::ifc::prop::GrossFloorArea": {
-      "value": {
-        "dataType": "Real",
-        "quantityKind": "Area"
-      }
-    },
-    "bsi::ifc::prop::LongName": {
-      "value": {
-        "dataType": "String"
-      }
-    },
-    "bsi::ifc::prop::NetFloorArea": {
-      "value": {
-        "dataType": "Real",
-        "quantityKind": "Area"
-      }
-    },
-    "bsi::ifc::prop::NumberOfRiser": {
-      "value": {
-        "dataType": "Integer"
-      }
-    },
-    "bsi::ifc::prop::PredefinedType": {
-      "value": {
-        "dataType": "String"
-      }
-    },
-    "bsi::ifc::prop::RiserHeight": {
-      "value": {
-        "dataType": "Real",
-        "quantityKind": "Length"
-      }
-    },
-    "bsi::ifc::prop::TreadLength": {
-      "value": {
-        "dataType": "Real",
-        "quantityKind": "Length"
-      }
-    },
     "openaec::open-bim-studio::component": {
       "value": {
         "dataType": "Object"

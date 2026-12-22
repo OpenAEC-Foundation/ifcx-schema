@@ -1,0 +1,119 @@
+{
+  "header": {
+    "id": "urn:openaec:schema:ifc",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-22T00:00:00Z"
+  },
+  "imports": [],
+  "schemas": {
+    "bsi::ifc::prop::GrossFloorArea": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Area"
+      }
+    },
+    "bsi::ifc::prop::LongName": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "bsi::ifc::prop::NetFloorArea": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Area"
+      }
+    },
+    "bsi::ifc::prop::NumberOfRiser": {
+      "value": {
+        "dataType": "Integer"
+      }
+    },
+    "bsi::ifc::prop::OperationType": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "bsi::ifc::prop::PredefinedType": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "bsi::ifc::prop::RiserHeight": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "bsi::ifc::prop::TreadLength": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "openaec::ifc4::element": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "globalId": {
+              "dataType": "String"
+            },
+            "Name": {
+              "dataType": "String",
+              "optional": true
+            },
+            "Description": {
+              "dataType": "String",
+              "optional": true
+            },
+            "ObjectType": {
+              "dataType": "String",
+              "optional": true
+            },
+            "PredefinedType": {
+              "dataType": "String",
+              "optional": true
+            },
+            "Tag": {
+              "dataType": "String",
+              "optional": true
+            },
+            "material": {
+              "dataType": "String",
+              "optional": true
+            },
+            "classifications": {
+              "dataType": "Array",
+              "optional": true,
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object"
+                }
+              }
+            },
+            "propertySets": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "quantitySets": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "assignments": {
+              "dataType": "Array",
+              "optional": true,
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "data": []
+}

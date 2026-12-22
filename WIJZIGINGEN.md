@@ -1,0 +1,42 @@
+# Wijzigingen
+
+Een tool gebruikt een vaste schemaversie. Bestaande bestanden blijven dus geldig. De
+stappen hieronder horen bij het overstappen op de genoemde versie. Blijf de oude namen
+lezen.
+
+## 2026.52.1
+
+- Gedeelde begrippen staan per domein. De namen zijn gelijk gebleven, behalve hieronder.
+- De officiële IFC-eigenschappen (`prop@v5a`) staan in `upstream/`.
+- `openaec::planning::activity` is de definitie van Open Planner Studio.
+- Nieuw: `openaec::work`, `openaec::work::reference`, `openaec::ifc4::element` en
+  `bsi::ifc::prop::OperationType`.
+- Nieuwe optionele velden bij `openaec::opening`, `openaec::quantity`,
+  `openaec::project::metadata` en `openaec::source::embeddedFile`.
+- De schemaversie staat alleen nog in `imports`, zie de README.
+- De controle toetst nu ook de definities zelf en de waarden in de voorbeelden.
+
+| Verdwenen | Gebruik nu |
+| --- | --- |
+| `openaec::precast::element`, `openaec::stair::element` | `openaec::ifc4::element` |
+| `openaec::office::payload` | `openaec::source::embeddedFile`; `content` heet daar `data` |
+| `openaec::pile` | `openaec::foundation::pile` |
+| `openaec::sounding` | `openaec::cpt` |
+| `openaec::cost::costItem` | `openaec::cost::estimateItem` |
+| `openaec::foundation::pilePlan` van IFCX Explorer | `openaec::foundation::pilePlan` van Pile Plan Studio, met `variantId` |
+
+Alle tools schrijven `header.openaecSchema` niet meer. Daarnaast per tool:
+
+| Tool | Te doen bij de overstap |
+| --- | --- |
+| IFCX Explorer | De vervangen namen uit de tabel hierboven. Een taak heeft nu `name` en `predefinedType`; een voorganger is een eigen `openaec::planning::sequence`. |
+| Open BIM Studio | Schrijf naast de eigen `opening` ook `openaec::opening`, met maat, `exteriorDirection` en `OperationType`. Schrijf `openaec::project::metadata`. Geef de 32 eigen definities hun velden. |
+| Open Calc Studio | Zoek de schemaversie eerst in `imports`. Schrijf `openaec::project::metadata`. Verwijs vanuit een post met `openaec::work::reference` naar het werk. |
+| Open Frame Studio | `hingeSide` ook als `bsi::ifc::prop::OperationType` schrijven. |
+| Open Infra Studio | `manhole::rotation` heeft nu de grootheid `Plane angle` en staat dus in radialen. |
+| Open Office Studio | `openaec::source::embeddedFile` schrijven. |
+| Open Planner Studio | De schemaversie in `imports` zetten. Verwijs vanuit een taak met `openaec::work::reference` naar het werk. |
+| Open Precast Concrete Studio | `openaec::ifc4::element` schrijven. Lees de versie uit `imports`. `data` moet een lijst zijn; nu is het een object. |
+| Open Stair Studio | `openaec::ifc4::element` schrijven. Plaatsing met `inherits` en `usd::xformop`, zie `parts/README.md`. |
+| Pile Plan Studio | `quantityKind` is weg bij waarden in mm en kN, want die staan niet in SI. Neem `parts/pile-plan-studio.ifcx` en `parts/foundation.ifcx` over in het eigen profiel. |
+| ifccad | Vijf kleuren, twee keuzelijsten en drie tellers in het profiel waren onvolledig of niet in de taal van IFCX. Neem `parts/ifccad.ifcx` over. |

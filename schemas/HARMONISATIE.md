@@ -5,19 +5,31 @@ Gemaakt door `scripts/harmonize.py`; niet met de hand aanpassen.
 | Bron | Definities |
 | --- | --- |
 | `upstream/ifc-core-v5a.ifcx` | 13 |
+| `upstream/ifc-prop-v5a.ifcx` | 19 |
 | `upstream/usd-v1.ifcx` | 4 |
-| `parts/ifccad.ifcx` | 70 |
-| `parts/ifcx-explorer.ifcx` | 58 |
-| `parts/open-bim-studio.ifcx` | 39 |
-| `parts/open-calc-studio.ifcx` | 35 |
-| `parts/open-frame-studio.ifcx` | 6 |
 | `parts/Open-Infra-Studio.ifcx` | 26 |
-| `parts/open-office-studio.ifcx` | 3 |
+| `parts/common.ifcx` | 4 |
+| `parts/cost.ifcx` | 1 |
+| `parts/foundation.ifcx` | 7 |
+| `parts/ifc.ifcx` | 9 |
+| `parts/ifccad.ifcx` | 70 |
+| `parts/ifcx-explorer.ifcx` | 39 |
+| `parts/material.ifcx` | 3 |
+| `parts/open-bim-studio.ifcx` | 32 |
+| `parts/open-calc-studio.ifcx` | 33 |
+| `parts/open-frame-studio.ifcx` | 7 |
+| `parts/open-office-studio.ifcx` | 2 |
 | `parts/open-paint-studio.ifcx` | 1 |
-| `parts/open-precast-concrete-studio.ifcx` | 1 |
-| `parts/open-stair-studio.ifcx` | 1 |
-| `parts/pile-plan-studio.ifcx` | 30 |
-| **Superschema** | **287** |
+| `parts/open-planner-studio.ifcx` | 9 |
+| `parts/open-stair-studio.ifcx` | 3 |
+| `parts/opening.ifcx` | 1 |
+| `parts/pile-plan-studio.ifcx` | 20 |
+| `parts/planning.ifcx` | 8 |
+| `parts/project.ifcx` | 1 |
+| `parts/quantity.ifcx` | 1 |
+| `parts/source.ifcx` | 3 |
+| `parts/work.ifcx` | 2 |
+| **Superschema** | **318** |
 
 ## Conflicten (0)
 

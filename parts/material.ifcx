@@ -1,0 +1,57 @@
+{
+  "header": {
+    "id": "urn:openaec:schema:material",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-22T00:00:00Z"
+  },
+  "imports": [],
+  "schemas": {
+    "openaec::material": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "name": {
+              "dataType": "String"
+            }
+          }
+        }
+      }
+    },
+    "openaec::materialLayerSet": {
+      "value": {
+        "dataType": "Reference"
+      }
+    },
+    "openaec::materialLayers": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "layers": {
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "material": {
+                        "dataType": "Reference"
+                      },
+                      "thicknessM": {
+                        "dataType": "Real"
+                      }
+                    }
+                  }
+                }
+              },
+              "dataType": "Array"
+            }
+          }
+        }
+      }
+    }
+  },
+  "data": []
+}

@@ -1,0 +1,113 @@
+{
+  "header": {
+    "id": "urn:openaec:schema:source",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-22T00:00:00Z"
+  },
+  "imports": [],
+  "schemas": {
+    "openaec::source::document": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "kind": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "spreadsheet",
+                  "csv",
+                  "unknown"
+                ]
+              }
+            },
+            "fileName": {
+              "dataType": "String"
+            },
+            "revision": {
+              "dataType": "String",
+              "optional": true
+            },
+            "worksheets": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "openaec::source::embeddedFile": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "encoding": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "base64"
+                ]
+              }
+            },
+            "data": {
+              "dataType": "String"
+            },
+            "fileName": {
+              "dataType": "String",
+              "optional": true
+            },
+            "mediaType": {
+              "dataType": "String",
+              "optional": true
+            },
+            "byteLength": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "sha256": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::source::externalReferences": {
+      "value": {
+        "dataType": "Array",
+        "arrayRestrictions": {
+          "value": {
+            "dataType": "Object",
+            "objectRestrictions": {
+              "values": {
+                "sourceFile": {
+                  "dataType": "String",
+                  "optional": true
+                },
+                "globalId": {
+                  "dataType": "String",
+                  "optional": true
+                },
+                "entity": {
+                  "dataType": "String",
+                  "optional": true
+                },
+                "description": {
+                  "dataType": "String",
+                  "optional": true
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "data": []
+}

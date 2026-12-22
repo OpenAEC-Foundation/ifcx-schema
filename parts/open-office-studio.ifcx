@@ -50,38 +50,6 @@
           }
         }
       }
-    },
-    "openaec::office::payload": {
-      "value": {
-        "dataType": "Object",
-        "objectRestrictions": {
-          "values": {
-            "fileName": {
-              "dataType": "String"
-            },
-            "mediaType": {
-              "dataType": "String"
-            },
-            "byteLength": {
-              "dataType": "Integer"
-            },
-            "sha256": {
-              "dataType": "String"
-            },
-            "encoding": {
-              "dataType": "Enum",
-              "enumRestrictions": {
-                "options": [
-                  "base64"
-                ]
-              }
-            },
-            "content": {
-              "dataType": "String"
-            }
-          }
-        }
-      }
     }
   },
   "data": []

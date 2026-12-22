@@ -1,0 +1,54 @@
+{
+  "header": {
+    "id": "urn:openaec:schema:project",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-22T00:00:00Z"
+  },
+  "imports": [],
+  "schemas": {
+    "openaec::project::metadata": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "author": {
+              "dataType": "String",
+              "optional": true
+            },
+            "organization": {
+              "dataType": "String",
+              "optional": true
+            },
+            "createdAt": {
+              "dataType": "String",
+              "optional": true
+            },
+            "modifiedAt": {
+              "dataType": "String",
+              "optional": true
+            },
+            "description": {
+              "dataType": "String",
+              "optional": true
+            },
+            "name": {
+              "dataType": "String",
+              "optional": true
+            },
+            "number": {
+              "dataType": "String",
+              "optional": true
+            },
+            "client": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "data": []
+}

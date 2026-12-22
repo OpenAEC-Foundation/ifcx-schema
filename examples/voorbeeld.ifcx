@@ -4,12 +4,11 @@
     "ifcxVersion": "ifcx_alpha",
     "dataVersion": "1.0.0",
     "author": "OpenAEC Foundation",
-    "timestamp": "2026-12-22T00:00:00Z",
-    "openaecSchema": "2026.52.0"
+    "timestamp": "2026-12-22T00:00:00Z"
   },
   "imports": [
     {
-      "uri": "https://github.com/OpenAEC-Foundation/ifcx-schema/releases/download/v2026.52.0/openaec.ifcx"
+      "uri": "https://github.com/OpenAEC-Foundation/ifcx-schema/releases/download/v2026.52.1/openaec.ifcx"
     }
   ],
   "schemas": {},
@@ -49,7 +48,8 @@
           "formula": "5.0 * 2.8 * 0.15",
           "status": "voorbeeld",
           "unit": "m3",
-          "value": 2.1
+          "value": 2.1,
+          "element": "wand-1"
         }
       }
     },
@@ -58,9 +58,10 @@
       "attributes": {
         "openaec::label": "Buitenwand noord lijmen",
         "openaec::planning::activity": {
+          "name": "Buitenwand noord lijmen",
+          "predefinedType": "CONSTRUCTION",
           "start": "2027-01-11",
-          "endExclusive": "2027-01-13",
-          "status": "voorbeeld"
+          "endExclusive": "2027-01-13"
         }
       }
     }

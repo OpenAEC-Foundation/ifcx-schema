@@ -304,7 +304,7 @@
     "openaec::infra::manhole::rotation": {
       "value": {
         "dataType": "Real",
-        "quantityKind": "PlaneAngle"
+        "quantityKind": "Plane angle"
       }
     },
     "openaec::infra::manhole::width": {
