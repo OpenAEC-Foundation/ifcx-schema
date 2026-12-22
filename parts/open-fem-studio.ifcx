@@ -14,13 +14,16 @@
         "objectRestrictions": {
           "values": {
             "activeLoadCase": {
-              "dataType": "Reference"
+              "dataType": "Reference",
+              "optional": true
             },
             "selfWeightEnabled": {
-              "dataType": "Boolean"
+              "dataType": "Boolean",
+              "optional": true
             },
             "nonlinearEnabled": {
-              "dataType": "Boolean"
+              "dataType": "Boolean",
+              "optional": true
             },
             "analysetype": {
               "dataType": "String",
@@ -48,10 +51,12 @@
               "objectRestrictions": {
                 "values": {
                   "rhProcent": {
-                    "dataType": "Real"
+                    "dataType": "Real",
+                    "optional": true
                   },
                   "t0Dagen": {
-                    "dataType": "Real"
+                    "dataType": "Real",
+                    "optional": true
                   },
                   "cementklasse": {
                     "dataType": "Enum",
@@ -61,7 +66,8 @@
                         "N",
                         "R"
                       ]
-                    }
+                    },
+                    "optional": true
                   }
                 }
               },
@@ -4216,6 +4222,105 @@
               "dataType": "Real",
               "optional": true
             },
+            "meshCache": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "signature": {
+                    "dataType": "String"
+                  },
+                  "points": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "xMm": {
+                              "dataType": "Real"
+                            },
+                            "zMm": {
+                              "dataType": "Real"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "triangles": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Real"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "quads": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Real"
+                          }
+                        }
+                      }
+                    },
+                    "optional": true
+                  },
+                  "meshSoort": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "driehoeken",
+                        "vierhoeken",
+                        "gemengd"
+                      ]
+                    },
+                    "optional": true
+                  },
+                  "edgeNodeIndices": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Real"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "openingEdgeNodeIndices": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Array",
+                            "arrayRestrictions": {
+                              "value": {
+                                "dataType": "Real"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
             "meshType": {
               "dataType": "Enum",
               "enumRestrictions": {
@@ -4571,13 +4676,16 @@
         "objectRestrictions": {
           "values": {
             "date": {
-              "dataType": "String"
+              "dataType": "String",
+              "optional": true
             },
             "notes": {
-              "dataType": "String"
+              "dataType": "String",
+              "optional": true
             },
             "location": {
-              "dataType": "String"
+              "dataType": "String",
+              "optional": true
             },
             "calculationNumber": {
               "dataType": "String",
@@ -4604,13 +4712,16 @@
               "objectRestrictions": {
                 "values": {
                   "en1993": {
-                    "dataType": "Boolean"
+                    "dataType": "Boolean",
+                    "optional": true
                   },
                   "en1995": {
-                    "dataType": "Boolean"
+                    "dataType": "Boolean",
+                    "optional": true
                   },
                   "en1992": {
-                    "dataType": "Boolean"
+                    "dataType": "Boolean",
+                    "optional": true
                   },
                   "normenHandmatig": {
                     "dataType": "Array",
@@ -4636,7 +4747,8 @@
                         "CC2",
                         "CC3"
                       ]
-                    }
+                    },
+                    "optional": true
                   },
                   "beoordelingsniveau": {
                     "dataType": "Enum",
@@ -4667,7 +4779,8 @@
                         "4",
                         "5"
                       ]
-                    }
+                    },
+                    "optional": true
                   },
                   "nationaleBijlage": {
                     "dataType": "Enum",
@@ -4675,7 +4788,8 @@
                       "options": [
                         "NL"
                       ]
-                    }
+                    },
+                    "optional": true
                   },
                   "windCodeId": {
                     "dataType": "Enum",
@@ -4693,28 +4807,36 @@
                     "objectRestrictions": {
                       "values": {
                         "land": {
-                          "dataType": "String"
+                          "dataType": "String",
+                          "optional": true
                         },
                         "norm": {
-                          "dataType": "String"
+                          "dataType": "String",
+                          "optional": true
                         },
                         "bijlage": {
-                          "dataType": "String"
+                          "dataType": "String",
+                          "optional": true
                         },
                         "uitgave": {
-                          "dataType": "String"
+                          "dataType": "String",
+                          "optional": true
                         },
                         "zone": {
-                          "dataType": "String"
+                          "dataType": "String",
+                          "optional": true
                         },
                         "vb0MPerS": {
-                          "dataType": "Real"
+                          "dataType": "Real",
+                          "optional": true
                         },
                         "bron": {
-                          "dataType": "String"
+                          "dataType": "String",
+                          "optional": true
                         },
                         "pakketVersie": {
-                          "dataType": "String"
+                          "dataType": "String",
+                          "optional": true
                         }
                       }
                     },
@@ -4764,7 +4886,8 @@
                   "A4",
                   "A3"
                 ]
-              }
+              },
+              "optional": true
             },
             "orientation": {
               "dataType": "Enum",
@@ -4773,7 +4896,8 @@
                   "portrait",
                   "landscape"
                 ]
-              }
+              },
+              "optional": true
             },
             "hiddenSections": {
               "dataType": "Array",
@@ -4791,7 +4915,8 @@
                     }
                   }
                 }
-              }
+              },
+              "optional": true
             },
             "rapportType": {
               "dataType": "Enum",
@@ -4800,7 +4925,8 @@
                   "volledig",
                   "beperkt"
                 ]
-              }
+              },
+              "optional": true
             },
             "toetsingDetail": {
               "dataType": "Enum",
@@ -4810,7 +4936,8 @@
                   "beknopt",
                   "gedetailleerd"
                 ]
-              }
+              },
+              "optional": true
             },
             "verborgenToetsStaven": {
               "dataType": "Array",
@@ -4828,32 +4955,40 @@
                     }
                   }
                 }
-              }
+              },
+              "optional": true
             },
             "inhoudsopgaveDiepte": {
-              "dataType": "Integer"
+              "dataType": "Integer",
+              "optional": true
             },
             "maximaliseerGrafisch": {
               "dataType": "Boolean",
               "optional": true
             },
             "margeBovenMm": {
-              "dataType": "Real"
+              "dataType": "Real",
+              "optional": true
             },
             "margeOnderMm": {
-              "dataType": "Real"
+              "dataType": "Real",
+              "optional": true
             },
             "margeBinnenMm": {
-              "dataType": "Real"
+              "dataType": "Real",
+              "optional": true
             },
             "margeBuitenMm": {
-              "dataType": "Real"
+              "dataType": "Real",
+              "optional": true
             },
             "basisLettergroottePt": {
-              "dataType": "Real"
+              "dataType": "Real",
+              "optional": true
             },
             "regelafstand": {
-              "dataType": "Real"
+              "dataType": "Real",
+              "optional": true
             }
           }
         }
@@ -5719,7 +5854,8 @@
                   "II",
                   "III"
                 ]
-              }
+              },
+              "optional": true
             },
             "terreincategorie": {
               "dataType": "Enum",
@@ -5731,20 +5867,24 @@
                   "0",
                   "IV"
                 ]
-              }
+              },
+              "optional": true
             },
             "vb0Basis": {
               "dataType": "Object",
               "objectRestrictions": {
                 "values": {
                   "zone": {
-                    "dataType": "String"
+                    "dataType": "String",
+                    "optional": true
                   },
                   "vb0MPerS": {
-                    "dataType": "Real"
+                    "dataType": "Real",
+                    "optional": true
                   },
                   "bron": {
-                    "dataType": "String"
+                    "dataType": "String",
+                    "optional": true
                   }
                 }
               },
@@ -5757,10 +5897,12 @@
                   "berekend",
                   "handmatig"
                 ]
-              }
+              },
+              "optional": true
             },
             "qpHandmatig_kNm2": {
-              "dataType": "Real"
+              "dataType": "Real",
+              "optional": true
             },
             "qpHandmatigBron": {
               "dataType": "String",
@@ -5771,13 +5913,16 @@
               "optional": true
             },
             "richtingLinks": {
-              "dataType": "Boolean"
+              "dataType": "Boolean",
+              "optional": true
             },
             "richtingRechts": {
-              "dataType": "Boolean"
+              "dataType": "Boolean",
+              "optional": true
             },
             "richtingHaaks": {
-              "dataType": "Boolean"
+              "dataType": "Boolean",
+              "optional": true
             },
             "cpiKeuze": {
               "dataType": "Enum",
@@ -5788,17 +5933,20 @@
                   "plus",
                   "min"
                 ]
-              }
+              },
+              "optional": true
             },
             "cpiHandmatig": {
-              "dataType": "Real"
+              "dataType": "Real",
+              "optional": true
             },
             "cpiHandmatigBron": {
               "dataType": "String",
               "optional": true
             },
             "hohSpant_m": {
-              "dataType": "Real"
+              "dataType": "Real",
+              "optional": true
             },
             "positieSpant": {
               "dataType": "Enum",
@@ -5807,17 +5955,20 @@
                   "tussenspant",
                   "kopgevelspant"
                 ]
-              }
+              },
+              "optional": true
             },
             "belastingbreedteOverride_m": {
               "dataType": "Real",
               "optional": true
             },
             "gebouwlengte_m": {
-              "dataType": "Real"
+              "dataType": "Real",
+              "optional": true
             },
             "afstandTotKopgevel_m": {
-              "dataType": "Real"
+              "dataType": "Real",
+              "optional": true
             },
             "cpeDakLoef": {
               "dataType": "Real",
@@ -5832,7 +5983,8 @@
               "optional": true
             },
             "combinatiesGenereren": {
-              "dataType": "Boolean"
+              "dataType": "Boolean",
+              "optional": true
             },
             "gevelhoogte_m": {
               "dataType": "Real",
@@ -5845,7 +5997,8 @@
                   "gebouw",
                   "vrijstaandDak"
                 ]
-              }
+              },
+              "optional": true
             },
             "vrijstaandDakvorm": {
               "dataType": "Enum",
@@ -5854,10 +6007,12 @@
                   "lessenaar",
                   "zadel"
                 ]
-              }
+              },
+              "optional": true
             },
             "blokkering_phi": {
-              "dataType": "Real"
+              "dataType": "Real",
+              "optional": true
             },
             "vrijstaandHoogte_m": {
               "dataType": "Real",
