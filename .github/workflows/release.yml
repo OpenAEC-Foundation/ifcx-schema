@@ -1,0 +1,35 @@
+name: Weekrelease
+on:
+  schedule:
+    - cron: "0 14 * * 5" # vrijdag 15:00 in de winter, 16:00 in de zomer
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Release maken
+        shell: bash
+        run: |
+          week=$(TZ=Europe/Amsterdam date +%G.%-V)
+          laatste=$(git tag --list "v$week.*" --sort=-v:refname | head -n 1)
+          patch=0
+          if [ -n "$laatste" ]; then
+            if git diff --quiet "$laatste" HEAD -- parts upstream examples scripts; then
+              echo "Niets veranderd sinds $laatste, geen nieuwe release." | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            patch=$(( ${laatste##*.} + 1 ))
+          fi
+          versie="$week.$patch"
+          python3 scripts/harmonize.py --versie "$versie" | tee dist-rapport.md
+          gh release create "v$versie" dist/openaec.ifcx dist/voorbeeld.ifcx \
+            --target "$GITHUB_SHA" --title "IFCX-schema $versie" \
+            --notes-file dist-rapport.md --generate-notes

@@ -1,0 +1,15 @@
+name: Controle
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Delen samenvoegen en conflicten melden
+        shell: bash
+        run: python3 scripts/harmonize.py --controle | tee -a "$GITHUB_STEP_SUMMARY"
