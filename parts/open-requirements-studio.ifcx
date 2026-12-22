@@ -1,0 +1,119 @@
+{
+  "header": {
+    "id": "urn:openaec:schema:open-requirements-studio",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "1.0.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-22T00:00:00Z"
+  },
+  "imports": [],
+  "schemas": {
+    "openaec::requirements::project": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "name": {
+              "dataType": "String"
+            },
+            "nodes": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "id": {
+                        "dataType": "String"
+                      },
+                      "name": {
+                        "dataType": "String"
+                      },
+                      "parentId": {
+                        "dataType": "String",
+                        "optional": true
+                      },
+                      "definition": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "id": {
+                              "dataType": "String"
+                            },
+                            "name": {
+                              "dataType": "String"
+                            },
+                            "version": {
+                              "dataType": "String"
+                            },
+                            "kind": {
+                              "dataType": "Enum",
+                              "enumRestrictions": {
+                                "options": [
+                                  "group",
+                                  "plan",
+                                  "calculation"
+                                ]
+                              }
+                            },
+                            "description": {
+                              "dataType": "String"
+                            },
+                            "fields": {
+                              "dataType": "Array",
+                              "optional": true,
+                              "arrayRestrictions": {
+                                "value": {
+                                  "dataType": "Object",
+                                  "objectRestrictions": {
+                                    "values": {
+                                      "id": {
+                                        "dataType": "String"
+                                      },
+                                      "label": {
+                                        "dataType": "String"
+                                      },
+                                      "kind": {
+                                        "dataType": "String"
+                                      },
+                                      "unit": {
+                                        "dataType": "String",
+                                        "optional": true
+                                      },
+                                      "section": {
+                                        "dataType": "String"
+                                      },
+                                      "options": {
+                                        "dataType": "Array",
+                                        "arrayRestrictions": {
+                                          "value": {
+                                            "dataType": "String"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "inputs": {
+                        "dataType": "Object"
+                      },
+                      "status": {
+                        "dataType": "String"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "data": []
+}

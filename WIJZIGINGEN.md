@@ -81,6 +81,15 @@ Te doen in Open BIM Suite. Blijf de oude vorm lezen.
 | `null` bij een leeg veld, zoals `crop` | veld weglaten |
 | lege `imports` | de release van het schema |
 
+### Open Requirements Studio
+
+- Nieuw: `openaec::requirements::project`, de moduleboom met de invoer per module. Het
+  vervangt `ors::project`, dat nooit in een release stond en het project als JSON-tekst
+  bevatte.
+- Een gewoon project van Open Requirements Studio heeft hetzelfde bladformaat als een
+  project van Open CalcSheet Studio. Daar gelden de definities uit
+  `parts/Open-CalcSheet-Studio.ifcx`; ze staan niet dubbel in het deel van Requirements.
+
 ## 2026.52.1
 
 - Gedeelde begrippen staan per domein. De namen zijn gelijk gebleven, behalve hieronder.
