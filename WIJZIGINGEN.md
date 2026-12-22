@@ -52,6 +52,9 @@ De gedeelde begrippen krijgen alleen nieuwe optionele velden.
 - Nieuw in `parts/ifc.ifcx`, van buildingSMART: `bsi::ifc::geotechnicalStratum`,
   `PiezometricHead`, `HydraulicConductivity` en `GroundwaterDepth`, en voor de
   georeferentie `points::array`, `epsg28992`, `epsg4326` en `epsg5709`.
+- Nieuw: `openaec::geotechniek::projectFile`, het hele project voor de projectbestanden
+  (`.ifcgis`, `.ifcgeo`) van Open Geotechniek Studio. Het vervangt `metadata.openGeoStudio` in
+  de header. Blijf die plek lezen voor oudere bestanden.
 
 ### Open BIM Suite
 

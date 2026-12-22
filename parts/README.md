@@ -164,6 +164,9 @@ bytes. Met `sha256` controleert een lezer of het bestand heel is.
 - Niveaus (`groundLevel`, `topLevel`, `tipLevel`) zijn meters ten opzichte van NAP.
 - Stijghoogte, doorlatendheid en grondwaterdiepte staan in `bsi::ifc::prop::PiezometricHead`,
   `HydraulicConductivity` (m/s) en `GroundwaterDepth`.
+- `openaec::geotechniek::projectFile` staat op de knoop van het project en houdt in `content` het
+  hele project van Open Geotechniek Studio vast, om het zonder verlies te heropenen. `format` is
+  de versie van die inhoud. Andere tools lezen de gedeelde begrippen ernaast.
 
 ## Tekenstandaard (`openaec::drawing`)
 

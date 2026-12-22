@@ -237,6 +237,27 @@
         }
       }
     },
+    "openaec::geotechniek::projectFile": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "format": {
+              "dataType": "String"
+            },
+            "program": {
+              "dataType": "String"
+            },
+            "savedAt": {
+              "dataType": "String"
+            },
+            "content": {
+              "dataType": "Object"
+            }
+          }
+        }
+      }
+    },
     "openaec::geotechniek::soilLayer": {
       "value": {
         "dataType": "Object",
