@@ -4,7 +4,7 @@
     "ifcxVersion": "ifcx_alpha",
     "dataVersion": "0.1.0",
     "author": "OpenAEC Foundation",
-    "timestamp": "2026-12-22T18:25:10Z"
+    "timestamp": "2026-12-22T18:28:07Z"
   },
   "imports": [],
   "schemas": {
@@ -393,6 +393,43 @@
                   "edited"
                 ]
               }
+            }
+          }
+        }
+      }
+    },
+    "openaec::pointcloud::measurement": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "mode": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "distance",
+                  "area"
+                ]
+              }
+            },
+            "points": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "min": 3,
+                    "max": 3,
+                    "value": {
+                      "dataType": "Real",
+                      "quantityKind": "Length"
+                    }
+                  }
+                }
+              }
+            },
+            "finished": {
+              "dataType": "Boolean"
             }
           }
         }
@@ -870,6 +907,45 @@
                   "dataType": "Integer"
                 }
               }
+            }
+          }
+        }
+      }
+    },
+    "openaec::pointcloud::section": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "enabled": {
+              "dataType": "Boolean"
+            },
+            "min": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 3,
+                "max": 3,
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            },
+            "max": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 3,
+                "max": 3,
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            },
+            "rotation": {
+              "dataType": "Real",
+              "optional": true,
+              "quantityKind": "Plane angle"
             }
           }
         }
