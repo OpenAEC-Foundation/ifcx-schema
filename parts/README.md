@@ -187,6 +187,22 @@ eruitziet. Een arcering (`openaec::hatch`) is een tegel in millimeters, met y na
   knoop zegt waar ze over gaat: `remarks` wijst naar het document, `concerns` naar een
   element. `at` is de plek op de bladzijde in PDF-punten, `world` de plek in het model in meters.
 
+## Open Frame Studio (`openaec::frame`)
+
+Maten staan in millimeters, vormen en plaatsingen in meters. Het nulpunt van een kozijn en van
+een vliesgevel is de hoek linksonder aan de binnenkant, van buiten gezien. De X-as loopt naar
+rechts en de Y-as naar binnen.
+
+- Een vliesgevel is een `IfcCurtainWall` met `openaec::frame::curtainWall`. `xMm` en `yMm`
+  zijn de hartlijn van een stijl of regel, vanaf links en vanaf onder. De randstijlen en de onder-
+  en bovenregel liggen binnen de buitenmaat en staan niet in `mullions` en `transoms`, wel in
+  `pieces`. Elk paneel heeft `openaec::frame::curtainPanel`, met kolom en rij geteld vanaf 0,
+  links en onder.
+- Gekoppelde kozijnen staan onder een `IfcElementAssembly` met `openaec::frame::combination`.
+  `offsetXMm` en `offsetYMm` tellen naar rechts en naar beneden, tot de hoek linksboven van het
+  kozijn. Waar een kozijn echt staat, zegt zijn `usd::xformop`. Een kozijn dat er vaker in staat,
+  is een knoop met `inherits` en een eigen plaatsing.
+
 ## Open BIM Suite
 
 Lengten in het model zijn in meters. Het getekende aanzicht (`o3v::view::plan`,
