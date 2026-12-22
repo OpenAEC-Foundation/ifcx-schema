@@ -67,7 +67,8 @@
               "dataType": "String"
             },
             "productPath": {
-              "dataType": "String"
+              "dataType": "String",
+              "optional": true
             }
           }
         }
@@ -82,25 +83,32 @@
               "dataType": "String"
             },
             "Name": {
-              "dataType": "String"
+              "dataType": "String",
+              "optional": true
             },
             "ObjectType": {
-              "dataType": "String"
+              "dataType": "String",
+              "optional": true
             },
             "PredefinedType": {
-              "dataType": "String"
+              "dataType": "String",
+              "optional": true
             },
             "propertySets": {
-              "dataType": "Object"
+              "dataType": "Object",
+              "optional": true
             },
             "quantitySets": {
-              "dataType": "Object"
+              "dataType": "Object",
+              "optional": true
             },
             "material": {
-              "dataType": "String"
+              "dataType": "String",
+              "optional": true
             },
             "classifications": {
               "dataType": "Array",
+              "optional": true,
               "arrayRestrictions": {
                 "value": {
                   "dataType": "Object"
@@ -109,6 +117,7 @@
             },
             "assignments": {
               "dataType": "Array",
+              "optional": true,
               "arrayRestrictions": {
                 "value": {
                   "dataType": "Object"

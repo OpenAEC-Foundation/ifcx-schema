@@ -1,0 +1,23 @@
+{
+  "header": {
+    "id": "urn:openaec:schema:open-precast-concrete-studio",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "Open Precast Concrete Studio",
+    "timestamp": "2026-12-22T00:00:00Z"
+  },
+  "imports": [],
+  "schemas": {
+    "openaec::precast::element": {
+      "value": {"dataType": "Object", "objectRestrictions": {"values": {
+        "globalId": {"dataType": "String"},
+        "Name": {"dataType": "String"},
+        "ObjectType": {"dataType": "String"},
+        "material": {"dataType": "String"},
+        "classifications": {"dataType": "Array"},
+        "propertySets": {"dataType": "Object"}
+      }}}
+    }
+  },
+  "data": {}
+}
