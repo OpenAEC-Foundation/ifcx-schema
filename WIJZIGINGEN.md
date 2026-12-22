@@ -15,8 +15,10 @@ lezen.
   `openaec::project::metadata` en `openaec::source::embeddedFile`.
 - De schemaversie staat alleen nog in `imports`, zie de README.
 - Het pad van een object met een `GlobalId` is de UUID die daarin zit, zie `parts/README.md`.
-- De definities van Open BIM Studio en ifccad hebben nu velden. Van IFCX Explorer blijft
-  alleen `openaec::properties` vrij.
+- De definities van Open BIM Studio, ifccad en IFCX Explorer hebben nu velden. Alleen
+  `openaec::properties` blijft vrij, en `ifccad::multiLeaderBranches`,
+  `ifccad::multiLeaderContent` en `ifccad::multiLeaderBlockLabels` blijven leeg omdat
+  bestanden daar `{}` schrijven.
 - Open Frame Studio legt ook profielen, vulling, sierwerk en verbindingen vast.
 - Het schemabestand van de release staat op één regel, zodat het kleiner is.
 - De controle toetst nu ook de definities zelf en de waarden in de voorbeelden.
