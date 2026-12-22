@@ -973,7 +973,7 @@
               "objectRestrictions": {
                 "values": {
                   "entityId": {
-                    "dataType": "Integer",
+                    "dataType": "Reference",
                     "optional": true
                   },
                   "dictionaryPath": {
@@ -27372,7 +27372,7 @@
                               "optional": true
                             },
                             "textStyleId": {
-                              "dataType": "Integer",
+                              "dataType": "Reference",
                               "optional": true
                             },
                             "contentColor": {
@@ -27737,7 +27737,7 @@
                                           }
                                         },
                                         "value": {
-                                          "dataType": "Integer",
+                                          "dataType": "Reference",
                                           "optional": true
                                         }
                                       }
@@ -27881,7 +27881,7 @@
                                           }
                                         },
                                         "value": {
-                                          "dataType": "Integer",
+                                          "dataType": "Reference",
                                           "optional": true
                                         }
                                       }
@@ -28025,7 +28025,7 @@
                                           }
                                         },
                                         "value": {
-                                          "dataType": "Integer",
+                                          "dataType": "Reference",
                                           "optional": true
                                         }
                                       }
@@ -28169,7 +28169,7 @@
                                           }
                                         },
                                         "value": {
-                                          "dataType": "Integer",
+                                          "dataType": "Reference",
                                           "optional": true
                                         }
                                       }
@@ -28313,7 +28313,7 @@
                                           }
                                         },
                                         "value": {
-                                          "dataType": "Integer",
+                                          "dataType": "Reference",
                                           "optional": true
                                         }
                                       }
@@ -28457,7 +28457,7 @@
                                           }
                                         },
                                         "value": {
-                                          "dataType": "Integer",
+                                          "dataType": "Reference",
                                           "optional": true
                                         }
                                       }
@@ -28636,7 +28636,7 @@
                                                   "optional": true
                                                 },
                                                 "textStyleId": {
-                                                  "dataType": "Integer",
+                                                  "dataType": "Reference",
                                                   "optional": true
                                                 },
                                                 "contentColor": {
@@ -29001,7 +29001,7 @@
                                                               }
                                                             },
                                                             "value": {
-                                                              "dataType": "Integer",
+                                                              "dataType": "Reference",
                                                               "optional": true
                                                             }
                                                           }
@@ -29145,7 +29145,7 @@
                                                               }
                                                             },
                                                             "value": {
-                                                              "dataType": "Integer",
+                                                              "dataType": "Reference",
                                                               "optional": true
                                                             }
                                                           }
@@ -29289,7 +29289,7 @@
                                                               }
                                                             },
                                                             "value": {
-                                                              "dataType": "Integer",
+                                                              "dataType": "Reference",
                                                               "optional": true
                                                             }
                                                           }
@@ -29433,7 +29433,7 @@
                                                               }
                                                             },
                                                             "value": {
-                                                              "dataType": "Integer",
+                                                              "dataType": "Reference",
                                                               "optional": true
                                                             }
                                                           }
@@ -29577,7 +29577,7 @@
                                                               }
                                                             },
                                                             "value": {
-                                                              "dataType": "Integer",
+                                                              "dataType": "Reference",
                                                               "optional": true
                                                             }
                                                           }
@@ -29721,7 +29721,7 @@
                                                               }
                                                             },
                                                             "value": {
-                                                              "dataType": "Integer",
+                                                              "dataType": "Reference",
                                                               "optional": true
                                                             }
                                                           }
@@ -29807,7 +29807,7 @@
                                             "objectRestrictions": {
                                               "values": {
                                                 "definitionId": {
-                                                  "dataType": "Integer"
+                                                  "dataType": "Reference"
                                                 },
                                                 "attributes": {
                                                   "dataType": "Array",
@@ -29817,7 +29817,7 @@
                                                       "objectRestrictions": {
                                                         "values": {
                                                           "definitionId": {
-                                                            "dataType": "Integer"
+                                                            "dataType": "Reference"
                                                           },
                                                           "value": {
                                                             "dataType": "String"
@@ -29890,7 +29890,7 @@
                                                             "dataType": "Array",
                                                             "arrayRestrictions": {
                                                               "value": {
-                                                                "dataType": "Integer"
+                                                                "dataType": "Reference"
                                                               }
                                                             }
                                                           },
@@ -30075,7 +30075,7 @@
                                         "optional": true
                                       },
                                       "textStyleId": {
-                                        "dataType": "Integer",
+                                        "dataType": "Reference",
                                         "optional": true
                                       },
                                       "contentColor": {
@@ -30440,7 +30440,7 @@
                                                     }
                                                   },
                                                   "value": {
-                                                    "dataType": "Integer",
+                                                    "dataType": "Reference",
                                                     "optional": true
                                                   }
                                                 }
@@ -30584,7 +30584,7 @@
                                                     }
                                                   },
                                                   "value": {
-                                                    "dataType": "Integer",
+                                                    "dataType": "Reference",
                                                     "optional": true
                                                   }
                                                 }
@@ -30728,7 +30728,7 @@
                                                     }
                                                   },
                                                   "value": {
-                                                    "dataType": "Integer",
+                                                    "dataType": "Reference",
                                                     "optional": true
                                                   }
                                                 }
@@ -30872,7 +30872,7 @@
                                                     }
                                                   },
                                                   "value": {
-                                                    "dataType": "Integer",
+                                                    "dataType": "Reference",
                                                     "optional": true
                                                   }
                                                 }
@@ -31016,7 +31016,7 @@
                                                     }
                                                   },
                                                   "value": {
-                                                    "dataType": "Integer",
+                                                    "dataType": "Reference",
                                                     "optional": true
                                                   }
                                                 }
@@ -31160,7 +31160,7 @@
                                                     }
                                                   },
                                                   "value": {
-                                                    "dataType": "Integer",
+                                                    "dataType": "Reference",
                                                     "optional": true
                                                   }
                                                 }
@@ -31415,7 +31415,7 @@
                               "optional": true
                             },
                             "textStyleId": {
-                              "dataType": "Integer",
+                              "dataType": "Reference",
                               "optional": true
                             },
                             "contentColor": {
@@ -31780,7 +31780,7 @@
                                           }
                                         },
                                         "value": {
-                                          "dataType": "Integer",
+                                          "dataType": "Reference",
                                           "optional": true
                                         }
                                       }
@@ -31924,7 +31924,7 @@
                                           }
                                         },
                                         "value": {
-                                          "dataType": "Integer",
+                                          "dataType": "Reference",
                                           "optional": true
                                         }
                                       }
@@ -32068,7 +32068,7 @@
                                           }
                                         },
                                         "value": {
-                                          "dataType": "Integer",
+                                          "dataType": "Reference",
                                           "optional": true
                                         }
                                       }
@@ -32212,7 +32212,7 @@
                                           }
                                         },
                                         "value": {
-                                          "dataType": "Integer",
+                                          "dataType": "Reference",
                                           "optional": true
                                         }
                                       }
@@ -32356,7 +32356,7 @@
                                           }
                                         },
                                         "value": {
-                                          "dataType": "Integer",
+                                          "dataType": "Reference",
                                           "optional": true
                                         }
                                       }
@@ -32500,7 +32500,7 @@
                                           }
                                         },
                                         "value": {
-                                          "dataType": "Integer",
+                                          "dataType": "Reference",
                                           "optional": true
                                         }
                                       }
@@ -32643,7 +32643,7 @@
                     "optional": true
                   },
                   "textStyleId": {
-                    "dataType": "Integer",
+                    "dataType": "Reference",
                     "optional": true
                   },
                   "contentColor": {
@@ -33008,7 +33008,7 @@
                                 }
                               },
                               "value": {
-                                "dataType": "Integer",
+                                "dataType": "Reference",
                                 "optional": true
                               }
                             }
@@ -33152,7 +33152,7 @@
                                 }
                               },
                               "value": {
-                                "dataType": "Integer",
+                                "dataType": "Reference",
                                 "optional": true
                               }
                             }
@@ -33296,7 +33296,7 @@
                                 }
                               },
                               "value": {
-                                "dataType": "Integer",
+                                "dataType": "Reference",
                                 "optional": true
                               }
                             }
@@ -33440,7 +33440,7 @@
                                 }
                               },
                               "value": {
-                                "dataType": "Integer",
+                                "dataType": "Reference",
                                 "optional": true
                               }
                             }
@@ -33584,7 +33584,7 @@
                                 }
                               },
                               "value": {
-                                "dataType": "Integer",
+                                "dataType": "Reference",
                                 "optional": true
                               }
                             }
@@ -33728,7 +33728,7 @@
                                 }
                               },
                               "value": {
-                                "dataType": "Integer",
+                                "dataType": "Reference",
                                 "optional": true
                               }
                             }
@@ -33782,7 +33782,7 @@
               "optional": true
             },
             "styleId": {
-              "dataType": "Integer",
+              "dataType": "Reference",
               "optional": true
             },
             "dataLinks": {
@@ -33793,7 +33793,7 @@
                   "objectRestrictions": {
                     "values": {
                       "linkId": {
-                        "dataType": "Integer"
+                        "dataType": "Reference"
                       },
                       "range": {
                         "dataType": "Object",
@@ -34061,7 +34061,7 @@
                   "objectRestrictions": {
                     "values": {
                       "objectId": {
-                        "dataType": "Integer"
+                        "dataType": "Reference"
                       },
                       "value": {
                         "dataType": "String"
@@ -34366,7 +34366,7 @@
                               "optional": true
                             },
                             "textStyleId": {
-                              "dataType": "Integer",
+                              "dataType": "Reference",
                               "optional": true
                             },
                             "contentColor": {
@@ -34731,7 +34731,7 @@
                                           }
                                         },
                                         "value": {
-                                          "dataType": "Integer",
+                                          "dataType": "Reference",
                                           "optional": true
                                         }
                                       }
@@ -34875,7 +34875,7 @@
                                           }
                                         },
                                         "value": {
-                                          "dataType": "Integer",
+                                          "dataType": "Reference",
                                           "optional": true
                                         }
                                       }
@@ -35019,7 +35019,7 @@
                                           }
                                         },
                                         "value": {
-                                          "dataType": "Integer",
+                                          "dataType": "Reference",
                                           "optional": true
                                         }
                                       }
@@ -35163,7 +35163,7 @@
                                           }
                                         },
                                         "value": {
-                                          "dataType": "Integer",
+                                          "dataType": "Reference",
                                           "optional": true
                                         }
                                       }
@@ -35307,7 +35307,7 @@
                                           }
                                         },
                                         "value": {
-                                          "dataType": "Integer",
+                                          "dataType": "Reference",
                                           "optional": true
                                         }
                                       }
@@ -35451,7 +35451,7 @@
                                           }
                                         },
                                         "value": {
-                                          "dataType": "Integer",
+                                          "dataType": "Reference",
                                           "optional": true
                                         }
                                       }
@@ -35532,7 +35532,7 @@
                                     "optional": true
                                   },
                                   "textStyleId": {
-                                    "dataType": "Integer",
+                                    "dataType": "Reference",
                                     "optional": true
                                   },
                                   "contentColor": {
@@ -35897,7 +35897,7 @@
                                                 }
                                               },
                                               "value": {
-                                                "dataType": "Integer",
+                                                "dataType": "Reference",
                                                 "optional": true
                                               }
                                             }
@@ -36041,7 +36041,7 @@
                                                 }
                                               },
                                               "value": {
-                                                "dataType": "Integer",
+                                                "dataType": "Reference",
                                                 "optional": true
                                               }
                                             }
@@ -36185,7 +36185,7 @@
                                                 }
                                               },
                                               "value": {
-                                                "dataType": "Integer",
+                                                "dataType": "Reference",
                                                 "optional": true
                                               }
                                             }
@@ -36329,7 +36329,7 @@
                                                 }
                                               },
                                               "value": {
-                                                "dataType": "Integer",
+                                                "dataType": "Reference",
                                                 "optional": true
                                               }
                                             }
@@ -36473,7 +36473,7 @@
                                                 }
                                               },
                                               "value": {
-                                                "dataType": "Integer",
+                                                "dataType": "Reference",
                                                 "optional": true
                                               }
                                             }
@@ -36617,7 +36617,7 @@
                                                 }
                                               },
                                               "value": {
-                                                "dataType": "Integer",
+                                                "dataType": "Reference",
                                                 "optional": true
                                               }
                                             }
@@ -36796,7 +36796,7 @@
                                                         "optional": true
                                                       },
                                                       "textStyleId": {
-                                                        "dataType": "Integer",
+                                                        "dataType": "Reference",
                                                         "optional": true
                                                       },
                                                       "contentColor": {
@@ -37161,7 +37161,7 @@
                                                                     }
                                                                   },
                                                                   "value": {
-                                                                    "dataType": "Integer",
+                                                                    "dataType": "Reference",
                                                                     "optional": true
                                                                   }
                                                                 }
@@ -37305,7 +37305,7 @@
                                                                     }
                                                                   },
                                                                   "value": {
-                                                                    "dataType": "Integer",
+                                                                    "dataType": "Reference",
                                                                     "optional": true
                                                                   }
                                                                 }
@@ -37449,7 +37449,7 @@
                                                                     }
                                                                   },
                                                                   "value": {
-                                                                    "dataType": "Integer",
+                                                                    "dataType": "Reference",
                                                                     "optional": true
                                                                   }
                                                                 }
@@ -37593,7 +37593,7 @@
                                                                     }
                                                                   },
                                                                   "value": {
-                                                                    "dataType": "Integer",
+                                                                    "dataType": "Reference",
                                                                     "optional": true
                                                                   }
                                                                 }
@@ -37737,7 +37737,7 @@
                                                                     }
                                                                   },
                                                                   "value": {
-                                                                    "dataType": "Integer",
+                                                                    "dataType": "Reference",
                                                                     "optional": true
                                                                   }
                                                                 }
@@ -37881,7 +37881,7 @@
                                                                     }
                                                                   },
                                                                   "value": {
-                                                                    "dataType": "Integer",
+                                                                    "dataType": "Reference",
                                                                     "optional": true
                                                                   }
                                                                 }
@@ -37967,7 +37967,7 @@
                                                   "objectRestrictions": {
                                                     "values": {
                                                       "definitionId": {
-                                                        "dataType": "Integer"
+                                                        "dataType": "Reference"
                                                       },
                                                       "attributes": {
                                                         "dataType": "Array",
@@ -37977,7 +37977,7 @@
                                                             "objectRestrictions": {
                                                               "values": {
                                                                 "definitionId": {
-                                                                  "dataType": "Integer"
+                                                                  "dataType": "Reference"
                                                                 },
                                                                 "value": {
                                                                   "dataType": "String"
@@ -38050,7 +38050,7 @@
                                                                   "dataType": "Array",
                                                                   "arrayRestrictions": {
                                                                     "value": {
-                                                                      "dataType": "Integer"
+                                                                      "dataType": "Reference"
                                                                     }
                                                                   }
                                                                 },
@@ -38235,7 +38235,7 @@
                                               "optional": true
                                             },
                                             "textStyleId": {
-                                              "dataType": "Integer",
+                                              "dataType": "Reference",
                                               "optional": true
                                             },
                                             "contentColor": {
@@ -38600,7 +38600,7 @@
                                                           }
                                                         },
                                                         "value": {
-                                                          "dataType": "Integer",
+                                                          "dataType": "Reference",
                                                           "optional": true
                                                         }
                                                       }
@@ -38744,7 +38744,7 @@
                                                           }
                                                         },
                                                         "value": {
-                                                          "dataType": "Integer",
+                                                          "dataType": "Reference",
                                                           "optional": true
                                                         }
                                                       }
@@ -38888,7 +38888,7 @@
                                                           }
                                                         },
                                                         "value": {
-                                                          "dataType": "Integer",
+                                                          "dataType": "Reference",
                                                           "optional": true
                                                         }
                                                       }
@@ -39032,7 +39032,7 @@
                                                           }
                                                         },
                                                         "value": {
-                                                          "dataType": "Integer",
+                                                          "dataType": "Reference",
                                                           "optional": true
                                                         }
                                                       }
@@ -39176,7 +39176,7 @@
                                                           }
                                                         },
                                                         "value": {
-                                                          "dataType": "Integer",
+                                                          "dataType": "Reference",
                                                           "optional": true
                                                         }
                                                       }
@@ -39320,7 +39320,7 @@
                                                           }
                                                         },
                                                         "value": {
-                                                          "dataType": "Integer",
+                                                          "dataType": "Reference",
                                                           "optional": true
                                                         }
                                                       }
@@ -39575,7 +39575,7 @@
                                     "optional": true
                                   },
                                   "textStyleId": {
-                                    "dataType": "Integer",
+                                    "dataType": "Reference",
                                     "optional": true
                                   },
                                   "contentColor": {
@@ -39940,7 +39940,7 @@
                                                 }
                                               },
                                               "value": {
-                                                "dataType": "Integer",
+                                                "dataType": "Reference",
                                                 "optional": true
                                               }
                                             }
@@ -40084,7 +40084,7 @@
                                                 }
                                               },
                                               "value": {
-                                                "dataType": "Integer",
+                                                "dataType": "Reference",
                                                 "optional": true
                                               }
                                             }
@@ -40228,7 +40228,7 @@
                                                 }
                                               },
                                               "value": {
-                                                "dataType": "Integer",
+                                                "dataType": "Reference",
                                                 "optional": true
                                               }
                                             }
@@ -40372,7 +40372,7 @@
                                                 }
                                               },
                                               "value": {
-                                                "dataType": "Integer",
+                                                "dataType": "Reference",
                                                 "optional": true
                                               }
                                             }
@@ -40516,7 +40516,7 @@
                                                 }
                                               },
                                               "value": {
-                                                "dataType": "Integer",
+                                                "dataType": "Reference",
                                                 "optional": true
                                               }
                                             }
@@ -40660,7 +40660,7 @@
                                                 }
                                               },
                                               "value": {
-                                                "dataType": "Integer",
+                                                "dataType": "Reference",
                                                 "optional": true
                                               }
                                             }
@@ -40803,7 +40803,7 @@
                           "optional": true
                         },
                         "textStyleId": {
-                          "dataType": "Integer",
+                          "dataType": "Reference",
                           "optional": true
                         },
                         "contentColor": {
@@ -41168,7 +41168,7 @@
                                       }
                                     },
                                     "value": {
-                                      "dataType": "Integer",
+                                      "dataType": "Reference",
                                       "optional": true
                                     }
                                   }
@@ -41312,7 +41312,7 @@
                                       }
                                     },
                                     "value": {
-                                      "dataType": "Integer",
+                                      "dataType": "Reference",
                                       "optional": true
                                     }
                                   }
@@ -41456,7 +41456,7 @@
                                       }
                                     },
                                     "value": {
-                                      "dataType": "Integer",
+                                      "dataType": "Reference",
                                       "optional": true
                                     }
                                   }
@@ -41600,7 +41600,7 @@
                                       }
                                     },
                                     "value": {
-                                      "dataType": "Integer",
+                                      "dataType": "Reference",
                                       "optional": true
                                     }
                                   }
@@ -41744,7 +41744,7 @@
                                       }
                                     },
                                     "value": {
-                                      "dataType": "Integer",
+                                      "dataType": "Reference",
                                       "optional": true
                                     }
                                   }
@@ -41888,7 +41888,7 @@
                                       }
                                     },
                                     "value": {
-                                      "dataType": "Integer",
+                                      "dataType": "Reference",
                                       "optional": true
                                     }
                                   }
@@ -41942,7 +41942,7 @@
                     "optional": true
                   },
                   "styleId": {
-                    "dataType": "Integer",
+                    "dataType": "Reference",
                     "optional": true
                   },
                   "dataLinks": {
@@ -41953,7 +41953,7 @@
                         "objectRestrictions": {
                           "values": {
                             "linkId": {
-                              "dataType": "Integer"
+                              "dataType": "Reference"
                             },
                             "range": {
                               "dataType": "Object",
@@ -42124,7 +42124,7 @@
                           "optional": true
                         },
                         "textStyleId": {
-                          "dataType": "Integer",
+                          "dataType": "Reference",
                           "optional": true
                         },
                         "contentColor": {
@@ -42489,7 +42489,7 @@
                                       }
                                     },
                                     "value": {
-                                      "dataType": "Integer",
+                                      "dataType": "Reference",
                                       "optional": true
                                     }
                                   }
@@ -42633,7 +42633,7 @@
                                       }
                                     },
                                     "value": {
-                                      "dataType": "Integer",
+                                      "dataType": "Reference",
                                       "optional": true
                                     }
                                   }
@@ -42777,7 +42777,7 @@
                                       }
                                     },
                                     "value": {
-                                      "dataType": "Integer",
+                                      "dataType": "Reference",
                                       "optional": true
                                     }
                                   }
@@ -42921,7 +42921,7 @@
                                       }
                                     },
                                     "value": {
-                                      "dataType": "Integer",
+                                      "dataType": "Reference",
                                       "optional": true
                                     }
                                   }
@@ -43065,7 +43065,7 @@
                                       }
                                     },
                                     "value": {
-                                      "dataType": "Integer",
+                                      "dataType": "Reference",
                                       "optional": true
                                     }
                                   }
@@ -43209,7 +43209,7 @@
                                       }
                                     },
                                     "value": {
-                                      "dataType": "Integer",
+                                      "dataType": "Reference",
                                       "optional": true
                                     }
                                   }

@@ -21,6 +21,9 @@ Alleen de import vervangen is geen conversie.
   en `ifccad::blockAttribute` verandert. Tekstinhoud, opmaak en kenmerken van
   blockattributen krijgen afzonderlijke definities. De tekeningen in de
   release laten de nieuwe vorm zien.
+- Gebruik in tabellen, tabelstijlen, gegevenskoppelingen en gegevenstabellen
+  UUID-verwijzingen naar andere tekenobjecten. De nummers voor lokale
+  celstijlen en veldrecords blijven integers.
 - Nieuw zijn `ifccad::geom::mesh`, `ifccad::image` en externe bronnen van
   het type `image`. Ondersteuning in de lezers volgt per toepassing.
 

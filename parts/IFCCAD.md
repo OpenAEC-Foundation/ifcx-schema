@@ -46,6 +46,31 @@ geen waarden om te raden welke eigenschappen de definitie moeten volgen.
 attribuut. Zolang het attribuut gekoppeld blijft, geldt het overgeërfde
 adres. Een zelfstandig attribuut heeft een eigen koppeling in `children`.
 
+## Verwijzingen in tabellen
+
+Een verwijzing naar een ander tekenobject bevat het UUID-pad van dat object.
+De volgende velden hebben daarom het type `Reference`, ook in een sjabloon.
+
+| Veld | Doel |
+| --- | --- |
+| `styleId` op het tabelraster | Tabelstijl |
+| `textStyleId` in een opmaak | Tekststijl |
+| `linePattern.value` bij een expliciet randpatroon | Lijnpatroon |
+| `block.definitionId` in een cel | Blockdefinitie |
+| `attributes[].definitionId` in de celinhoud van een block | Attribuutdefinitie |
+| `dataLinks[].linkId` | Gegevenskoppeling |
+| `customTargets[].objectId`, `owner.entityId`, `objectTargets[]` | Entiteit |
+
+Bij getypeerde celwaarden en veldcodes bepaalt `kind` het type van `value`.
+Bij `object` is dat een UUID-pad. Bij `cells` verwijst een eventueel
+`value.tableId` met een UUID naar de andere tabel. Controleer het doel
+en het type bij het inlezen. Een gewone tekst of integer blijft een celwaarde.
+
+Binnen een tabelstijl blijven de nummers voor celstijlen lokaal. Zo is
+`styleId` op een rij, kolom of cel een integer. Ook de interne nummers
+van een veld en zijn kinderen blijven integers. Die nummers verwijzen
+niet naar zelfstandige nodes.
+
 ## Plaatsing en nauwkeurigheid
 
 `usd::xformop.transform` is een affiene 4×4-matrix voor rijvectoren met de
