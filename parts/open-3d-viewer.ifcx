@@ -1561,7 +1561,8 @@
               "dataType": "Object"
             },
             "fitted": {
-              "dataType": "Boolean"
+              "dataType": "Object",
+              "optional": true
             }
           }
         }

@@ -86,7 +86,7 @@ Te doen in Open BIM Suite. Blijf de oude vorm lezen.
 | `openaec::links` in een bibliotheek | `o3v::libraryLinks` |
 | `openaec::material` zonder `name` | `name` erbij |
 | laag in `openaec::materialLayers` met de sleutel van het materiaal en `thickness` | verwijzing naar het materiaal en `thicknessM` |
-| `openaec::document::<id>` op een element | `openaec::links` naar het document |
+| een document zonder relaties | `openaec::links` met `concerns` naar de elementen, op het document; `openaec::document::<id>` op een element blijft, zodat meer documenten over één element te stapelen zijn |
 | `bsi::ifc::class` zonder `uri` | `uri` erbij |
 | `Height`, `Length` en `Volume` als tekst met eenheid | getal in m of m³ |
 | `null` bij een leeg veld, zoals `crop` | veld weglaten |
