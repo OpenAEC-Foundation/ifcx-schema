@@ -8,7 +8,7 @@
   },
   "imports": [],
   "schemas": {
-    "ocss::belasting": {
+    "openaec::calcsheet::belasting": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -41,7 +41,7 @@
         }
       }
     },
-    "ocss::bestek": {
+    "openaec::calcsheet::bestek": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -96,12 +96,12 @@
         }
       }
     },
-    "ocss::bestek::bron": {
+    "openaec::calcsheet::bestek::bron": {
       "value": {
         "dataType": "String"
       }
     },
-    "ocss::blad": {
+    "openaec::calcsheet::blad": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -158,7 +158,7 @@
         }
       }
     },
-    "ocss::blad::aanzichten": {
+    "openaec::calcsheet::blad::aanzichten": {
       "value": {
         "dataType": "Array",
         "arrayRestrictions": {
@@ -168,7 +168,7 @@
         }
       }
     },
-    "ocss::blad::bbl": {
+    "openaec::calcsheet::blad::bbl": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -208,7 +208,7 @@
         }
       }
     },
-    "ocss::blad::beelden": {
+    "openaec::calcsheet::blad::beelden": {
       "value": {
         "dataType": "Array",
         "arrayRestrictions": {
@@ -261,7 +261,7 @@
         }
       }
     },
-    "ocss::blad::controle": {
+    "openaec::calcsheet::blad::controle": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -326,7 +326,7 @@
         }
       }
     },
-    "ocss::blad::eisen": {
+    "openaec::calcsheet::blad::eisen": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -382,7 +382,7 @@
         }
       }
     },
-    "ocss::blad::elementen": {
+    "openaec::calcsheet::blad::elementen": {
       "value": {
         "dataType": "Array",
         "arrayRestrictions": {
@@ -403,7 +403,7 @@
         }
       }
     },
-    "ocss::blad::energie": {
+    "openaec::calcsheet::blad::energie": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -421,7 +421,7 @@
         }
       }
     },
-    "ocss::blad::graaf": {
+    "openaec::calcsheet::blad::graaf": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -592,7 +592,7 @@
         }
       }
     },
-    "ocss::blad::includes": {
+    "openaec::calcsheet::blad::includes": {
       "value": {
         "dataType": "Array",
         "arrayRestrictions": {
@@ -621,7 +621,7 @@
         }
       }
     },
-    "ocss::blad::invoer": {
+    "openaec::calcsheet::blad::invoer": {
       "value": {
         "dataType": "Array",
         "arrayRestrictions": {
@@ -641,23 +641,11 @@
         }
       }
     },
-    "ocss::blad::jupyter": {
+    "openaec::calcsheet::blad::jupyter": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
           "values": {
-            "bestandsnaam": {
-              "dataType": "String"
-            },
-            "mediaType": {
-              "dataType": "String"
-            },
-            "grootte": {
-              "dataType": "Integer"
-            },
-            "data": {
-              "dataType": "String"
-            },
             "metCode": {
               "dataType": "Boolean"
             },
@@ -669,7 +657,7 @@
         }
       }
     },
-    "ocss::blad::marimo": {
+    "openaec::calcsheet::blad::marimo": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -690,7 +678,7 @@
         }
       }
     },
-    "ocss::blad::markdown": {
+    "openaec::calcsheet::blad::markdown": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -753,7 +741,7 @@
         }
       }
     },
-    "ocss::blad::oplevering": {
+    "openaec::calcsheet::blad::oplevering": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -803,7 +791,7 @@
         }
       }
     },
-    "ocss::blad::oppervlakte": {
+    "openaec::calcsheet::blad::oppervlakte": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -847,23 +835,11 @@
         }
       }
     },
-    "ocss::blad::pdf": {
+    "openaec::calcsheet::blad::pdf": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
           "values": {
-            "bestandsnaam": {
-              "dataType": "String"
-            },
-            "mediaType": {
-              "dataType": "String"
-            },
-            "grootte": {
-              "dataType": "Integer"
-            },
-            "data": {
-              "dataType": "String"
-            },
             "aantekeningen": {
               "dataType": "Array",
               "arrayRestrictions": {
@@ -956,7 +932,7 @@
         }
       }
     },
-    "ocss::blad::plan": {
+    "openaec::calcsheet::blad::plan": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -1006,7 +982,7 @@
         }
       }
     },
-    "ocss::blad::pve": {
+    "openaec::calcsheet::blad::pve": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -1061,7 +1037,7 @@
         }
       }
     },
-    "ocss::blad::quickscan": {
+    "openaec::calcsheet::blad::quickscan": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -1141,12 +1117,12 @@
         }
       }
     },
-    "ocss::blad::rekentekst": {
+    "openaec::calcsheet::blad::rekentekst": {
       "value": {
         "dataType": "String"
       }
     },
-    "ocss::blad::tekenvel": {
+    "openaec::calcsheet::blad::tekenvel": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -1221,7 +1197,7 @@
         }
       }
     },
-    "ocss::blad::toetsing": {
+    "openaec::calcsheet::blad::toetsing": {
       "value": {
         "dataType": "Array",
         "arrayRestrictions": {
@@ -1262,7 +1238,7 @@
         }
       }
     },
-    "ocss::blad::uitkomst": {
+    "openaec::calcsheet::blad::uitkomst": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -1412,7 +1388,7 @@
         }
       }
     },
-    "ocss::blad::varianten": {
+    "openaec::calcsheet::blad::varianten": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -1502,28 +1478,7 @@
         }
       }
     },
-    "ocss::blad::xlsx": {
-      "value": {
-        "dataType": "Object",
-        "objectRestrictions": {
-          "values": {
-            "bestandsnaam": {
-              "dataType": "String"
-            },
-            "mediaType": {
-              "dataType": "String"
-            },
-            "grootte": {
-              "dataType": "Integer"
-            },
-            "data": {
-              "dataType": "String"
-            }
-          }
-        }
-      }
-    },
-    "ocss::bouwplaats": {
+    "openaec::calcsheet::bouwplaats": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -1592,7 +1547,7 @@
         }
       }
     },
-    "ocss::bouwplaats::object": {
+    "openaec::calcsheet::bouwplaats::object": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -1604,13 +1559,16 @@
               "dataType": "String"
             },
             "x": {
-              "dataType": "Real"
+              "dataType": "Real",
+              "quantityKind": "Length"
             },
             "y": {
-              "dataType": "Real"
+              "dataType": "Real",
+              "quantityKind": "Length"
             },
             "z": {
-              "dataType": "Real"
+              "dataType": "Real",
+              "quantityKind": "Length"
             },
             "rotatie": {
               "dataType": "Real"
@@ -1653,72 +1611,72 @@
         }
       }
     },
-    "ocss::calc::aantalBalken": {
+    "openaec::calcsheet::calc::aantalBalken": {
       "value": {
         "dataType": "Integer"
       }
     },
-    "ocss::calc::aantalGetoond": {
+    "openaec::calcsheet::calc::aantalGetoond": {
       "value": {
         "dataType": "Integer"
       }
     },
-    "ocss::calc::aantalStaven": {
+    "openaec::calcsheet::calc::aantalStaven": {
       "value": {
         "dataType": "Integer"
       }
     },
-    "ocss::calc::diameter": {
+    "openaec::calcsheet::calc::diameter": {
       "value": {
         "dataType": "Real",
         "quantityKind": "Length"
       }
     },
-    "ocss::calc::diameterDwars": {
+    "openaec::calcsheet::calc::diameterDwars": {
       "value": {
         "dataType": "Real",
         "quantityKind": "Length"
       }
     },
-    "ocss::calc::hartOpHart": {
+    "openaec::calcsheet::calc::hartOpHart": {
       "value": {
         "dataType": "Real",
         "quantityKind": "Length"
       }
     },
-    "ocss::calc::hartOpHartDwars": {
+    "openaec::calcsheet::calc::hartOpHartDwars": {
       "value": {
         "dataType": "Real",
         "quantityKind": "Length"
       }
     },
-    "ocss::calc::merk": {
+    "openaec::calcsheet::calc::merk": {
       "value": {
         "dataType": "Integer"
       }
     },
-    "ocss::calc::opmerking": {
+    "openaec::calcsheet::calc::opmerking": {
       "value": {
         "dataType": "String"
       }
     },
-    "ocss::calc::overspanning": {
+    "openaec::calcsheet::calc::overspanning": {
       "value": {
         "dataType": "Real",
         "quantityKind": "Length"
       }
     },
-    "ocss::calc::toetsen": {
+    "openaec::calcsheet::calc::toetsen": {
       "value": {
         "dataType": "Object"
       }
     },
-    "ocss::calc::unityCheck": {
+    "openaec::calcsheet::calc::unityCheck": {
       "value": {
         "dataType": "Real"
       }
     },
-    "ocss::element": {
+    "openaec::calcsheet::element": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -1789,7 +1747,7 @@
         }
       }
     },
-    "ocss::figuur": {
+    "openaec::calcsheet::figuur": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -1839,7 +1797,7 @@
         }
       }
     },
-    "ocss::gegeven": {
+    "openaec::calcsheet::gegeven": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -1879,7 +1837,7 @@
         }
       }
     },
-    "ocss::kosten": {
+    "openaec::calcsheet::kosten": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -1912,7 +1870,7 @@
         }
       }
     },
-    "ocss::kostenpost": {
+    "openaec::calcsheet::kostenpost": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -1935,18 +1893,6 @@
                 ]
               }
             },
-            "hoeveelheid": {
-              "dataType": "Real"
-            },
-            "eenheid": {
-              "dataType": "String"
-            },
-            "prijs": {
-              "dataType": "Real"
-            },
-            "bedrag": {
-              "dataType": "Real"
-            },
             "artikel": {
               "dataType": "String",
               "optional": true
@@ -1955,7 +1901,7 @@
         }
       }
     },
-    "ocss::normpakketten": {
+    "openaec::calcsheet::normpakketten": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -1975,7 +1921,7 @@
         }
       }
     },
-    "ocss::object": {
+    "openaec::calcsheet::object": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -2018,37 +1964,37 @@
         }
       }
     },
-    "ocss::paal::id": {
+    "openaec::calcsheet::paal::id": {
       "value": {
         "dataType": "String"
       }
     },
-    "ocss::poer::M_Edx": {
+    "openaec::calcsheet::poer::M_EdxKnm": {
       "value": {
         "dataType": "Real"
       }
     },
-    "ocss::poer::M_Edy": {
+    "openaec::calcsheet::poer::M_EdyKnm": {
       "value": {
         "dataType": "Real"
       }
     },
-    "ocss::poer::N_Ed": {
+    "openaec::calcsheet::poer::N_EdKn": {
       "value": {
         "dataType": "Real"
       }
     },
-    "ocss::poer::N_fr": {
+    "openaec::calcsheet::poer::N_frKn": {
       "value": {
         "dataType": "Real"
       }
     },
-    "ocss::poer::id": {
+    "openaec::calcsheet::poer::id": {
       "value": {
         "dataType": "String"
       }
     },
-    "ocss::project": {
+    "openaec::calcsheet::project": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -2131,7 +2077,7 @@
         }
       }
     },
-    "ocss::rapport": {
+    "openaec::calcsheet::rapport": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -2872,37 +2818,37 @@
         }
       }
     },
-    "ocss::revisie": {
+    "openaec::calcsheet::revisie": {
       "value": {
         "dataType": "Integer"
       }
     },
-    "ocss::set::Belastingen": {
+    "openaec::calcsheet::set::Belastingen": {
       "value": {
         "dataType": "Object"
       }
     },
-    "ocss::set::Krachtsverdeling": {
+    "openaec::calcsheet::set::Krachtsverdeling": {
       "value": {
         "dataType": "Object"
       }
     },
-    "ocss::set::Paal": {
+    "openaec::calcsheet::set::Paal": {
       "value": {
         "dataType": "Object"
       }
     },
-    "ocss::set::Paalreacties": {
+    "openaec::calcsheet::set::Paalreacties": {
       "value": {
         "dataType": "Object"
       }
     },
-    "ocss::set::Toetsen": {
+    "openaec::calcsheet::set::Toetsen": {
       "value": {
         "dataType": "Object"
       }
     },
-    "ocss::set::Wapening": {
+    "openaec::calcsheet::set::Wapening": {
       "value": {
         "dataType": "Object"
       }
