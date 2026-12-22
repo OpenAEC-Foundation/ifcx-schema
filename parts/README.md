@@ -12,6 +12,13 @@ Heeft een object een `GlobalId` uit IFC, dan is zijn pad de UUID die daarin zit:
 model naar hetzelfde object, ook als ze het uit een IFC-bestand halen. Een object dat uit een
 IFCX-bestand komt, houdt het pad uit dat bestand.
 
+## Definities in een bestand
+
+Een bestand noemt de release van het schema in `imports`. Voor elke naam uit die release geldt
+de definitie van de release. Neem die definities bij voorkeur niet ook op in `schemas`. Staat er
+toch een afwijkende, dan gaat een lezer uit van de release en weigert hij het bestand niet. In
+`schemas` horen alleen de namen die de release nog niet heeft.
+
 ## Sparing (`openaec::opening`)
 
 - `host` is het element waar de sparing in zit, `fills` wat erin komt. `fills` mag leeg
