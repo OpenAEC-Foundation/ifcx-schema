@@ -31,6 +31,9 @@ toch een afwijkende, dan gaat een lezer uit van de release en weigert hij het be
   `usd::xformop`: `Width` langs de X-as, `Depth` langs de Y-as en `Height` langs de Z-as,
   alle drie in positieve richting. In een wand ligt het nulpunt dus in een onderhoek op
   een van de wandvlakken. De Y-as loopt altijd door de dikte van `host`, ook in een vloer.
+- In een scheve wand blijven onder- en bovenkant van de sparing vlak en helt alleen de Z-as
+  mee. De plaatsing is dan geen zuivere draaiing. Pas als lezer de hele matrix toe, of sla de
+  sparing over met een melding.
 - `exteriorDirection` is de richting naar buiten: een vector met lengte 1 in het
   assenstelsel van `host`. Laat het veld weg als geen van beide kanten buiten is.
 - De draairichting van een deur of raam staat op de deur of het raam zelf, in
