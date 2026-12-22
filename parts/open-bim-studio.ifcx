@@ -1,0 +1,212 @@
+{
+  "header": {
+    "id": "urn:openaec:schema:open-bim-studio",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-22T08:46:12Z"
+  },
+  "imports": [],
+  "schemas": {
+    "bsi::ifc::prop::GrossFloorArea": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Area"
+      }
+    },
+    "bsi::ifc::prop::LongName": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "bsi::ifc::prop::NetFloorArea": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Area"
+      }
+    },
+    "bsi::ifc::prop::NumberOfRiser": {
+      "value": {
+        "dataType": "Integer"
+      }
+    },
+    "bsi::ifc::prop::PredefinedType": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "bsi::ifc::prop::RiserHeight": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "bsi::ifc::prop::TreadLength": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "openaec::open-bim-studio::component": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::curtain": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::dimension": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::drawingType": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::fastenerCSG": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::grid": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::group": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::instance": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::level": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::linear": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::lineartype": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::mesh": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::opening": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::openingtype": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::phase": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::phasing": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::project": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::properties": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::railing": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::ramp": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::settings": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::sheet": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::sheetview": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::sketch": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::slab": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::spaceObject": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::stair": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::system": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::tag": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::view": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::wall": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::open-bim-studio::walltype": {
+      "value": {
+        "dataType": "Object"
+      }
+    }
+  },
+  "data": []
+}
