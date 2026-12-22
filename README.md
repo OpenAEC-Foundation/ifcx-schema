@@ -35,17 +35,17 @@ in [parts/README.md](parts/README.md).
 | [ifc](parts/ifc.ifcx) | IFC-namen die in `upstream/` nog ontbreken, gegevens uit IFC4 | Open BIM Studio, Open Stair Studio |
 | [material](parts/material.ifcx) | materiaal en laagopbouw | Open BIM Studio |
 | [opening](parts/opening.ifcx) | sparing | Open BIM Studio, Open Frame Studio |
-| [quantity](parts/quantity.ifcx) | hoeveelheid | Open Calc Studio |
-| [cost](parts/cost.ifcx) | begrotingspost | Open Calc Studio |
+| [quantity](parts/quantity.ifcx) | hoeveelheid | Open Calc Studio, Open PDF Studio |
+| [cost](parts/cost.ifcx) | begrotingspost | Open Calc Studio, Open PDF Studio |
 | [planning](parts/planning.ifcx) | taak, relatie, kalender, resource | Open Planner Studio |
 | [work](parts/work.ifcx) | werkzaamheid waar planning en begroting naar verwijzen | Open Planner Studio, Open Calc Studio |
 | [foundation](parts/foundation.ifcx) | paal, belasting, sondering, draagkracht | Pile Plan Studio |
 | [project](parts/project.ifcx) | projectgegevens | alle tools |
-| [source](parts/source.ifcx) | bronbestand en ingesloten bestand | Open Office Studio, Pile Plan Studio |
+| [source](parts/source.ifcx) | bronbestand en ingesloten bestand | Open Office Studio, Pile Plan Studio, Open PDF Studio |
 | [drawing](parts/drawing.ifcx) | tekenstandaard, pennen, lijnen, arceringen, tekeningsjabloon en huisstijl | Open BIM Suite |
 | [classification](parts/classification.ifcx) | NL-SfB en andere classificatie | Open BIM Suite |
-| [document](parts/document.ifcx) | document met revisies, rapport | Open BIM Suite, Open Geotechniek Studio |
-| [issue](parts/issue.ifcx) | opmerking met reacties, zoals een onderwerp in BCF | Open BIM Suite |
+| [document](parts/document.ifcx) | document met revisies, rapport | Open BIM Suite, Open Geotechniek Studio, Open PDF Studio |
+| [issue](parts/issue.ifcx) | opmerking met reacties, zoals een onderwerp in BCF | Open BIM Suite, Open PDF Studio |
 
 **Eigen gegevens** staan in `parts/<reponaam>.ifcx`: alles wat alleen die tool nodig
 heeft om een project te heropenen, zoals weergave en instellingen.

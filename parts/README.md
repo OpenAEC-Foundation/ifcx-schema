@@ -206,3 +206,87 @@ in meters. `epsg4326` is WGS84, in graden.
 Staat iets meer keren in een model, zoals een trap, dan is er een knoop met de definitie.
 Elke plaatsing is een eigen knoop die met `inherits` naar de definitie wijst en een eigen
 `usd::xformop` heeft. Een los begrip voor plaatsing is niet nodig.
+
+## Open PDF Studio (`openaec::pdf`)
+
+Open PDF Studio schrijft een PDF als bladen met hun inhoud en markeringen. Maten op papier
+zijn in meters, hoeken in radialen. Het nulpunt van een blad ligt linksonder, x naar rechts en
+y omhoog. Wat al een gedeeld begrip heeft, staat daar:
+
+| Gegeven | Gedeeld begrip |
+| --- | --- |
+| bronbestand | `openaec::document` op de wortel (`kind` `pdf`) |
+| de PDF zelf, en de data van een afbeelding | `openaec::source::embeddedFile` |
+| gemeten en getelde hoeveelheid | een knoop `openaec::quantity`, in m, m2, m3, rad of st, met `element` naar de markering, de telgroep of de begrotingsregel |
+| geprijsde begrotingsregel | `openaec::cost::estimateItem` |
+| opmerking, reviewstatus en antwoorden | `openaec::issue` op de knoop van de markering, met `openaec::links` (`remarks`) naar de wortel. `at` is in PDF-punten vanaf linksonder, `status` is de status uit de app of `open`, `source.markup` de `id` van de markering |
+| naam van een groep, post of regel | `openaec::label` |
+
+De eigen begrippen:
+
+**`openaec::pdf::document`** (wortel): `generator` (naam van het programma), `createdAt`,
+`pageCount` (bladzijden van de PDF), `exportedPages` (welke erin zitten), `beta`, en
+`classCounts` (aantal markeringen per IFC-klasse: `class`, `count`).
+
+**`openaec::pdf::sheet`** (blad): `pageNumber`, `label` (paginalabel), `widthPt` en `heightPt`
+(getoonde maat in punten), `rotationDeg` (`/Rotate`), `cropBoxPt`, `scaleDenominator` (N van
+1:N), `scale` (dezelfde schaal als tekst), `origin` (plaats van het blad in het model), `counts`
+(`paths`, `texts`, `images`, `annotations`), `truncated` (totalen als een grens is bereikt) en
+`skipped` (wat niet is meegenomen: `inlineImages`, `shadings`, `invisibleText`,
+`undecodableText`, `nestedForms`).
+
+**`openaec::pdf::layer`** (laag of groep): `kind` (`drawing`, `text`, `raster`, `annotations`),
+`name`, `source` (`pdf-content`, `pdf-ocg`, `app-annotations`, `annotation-layer`).
+
+**`openaec::pdf::style`** (stijlknoop): `stroke` en `fill` (RGB, 0 tot 1), `lineWidth`,
+`dashed`, `fillRule`.
+
+**`openaec::pdf::text`** (tekstregel): `value`, `fontSize`, `font`, `rotation`.
+
+**`openaec::pdf::image`** (beeldknoop): `widthPx`, `heightPx`, en `omitted` als de beelddata
+ontbreekt (de reden).
+
+**`openaec::pdf::placement`** (gebruik van een afbeelding): `matrix` `[a,b,c,d,e,f]`, van het
+eenheidsvierkant naar het blad.
+
+**`openaec::pdf::annotation`** (markering): `id`, `type` (soort markering in de app), `name`,
+`subject`, `author`, `text`, `layer`, `createdAt`, `modifiedAt`, `color`, `fillColor`, `opacity`,
+`lineWidth`, `lineStyle`, `fontFamily`, `fontSize`, `rotation`, `holes` (gaten in een vlak),
+`areas` (de vlakken van een tekstmarkering), `hatchPattern`, `systemType` (systeemtype),
+`dimensionType` (maatlijntype) en `properties` (eigenschappen voor de IFC-klasse, zoals
+wanddikte of profiel). De vorm staat in `usd::usdgeom::basiscurves` of `usd::xformop` op
+dezelfde knoop, de IFC-klasse in `bsi::ifc::class`.
+
+**`openaec::pdf::leaders`** (aanhaallijnen): per lijn `knee` (knik), `tip` (punt) en `endStyle`.
+
+**`openaec::pdf::statusHistory`** (verloop van de review): per stap `status`, `by`, `at`, en
+`model` en `label` zoals de status in de PDF stond.
+
+**`openaec::pdf::measurement`** (meting): `kind` (`length`, `perimeter`, `area`, `angle`),
+`value` en `unit` zoals op de tekening, `text` (de getoonde tekst), `precision`, `depth` (diepte
+of dikte) en `scaleDenominator` (de schaal waarmee is gemeten). De hoeveelheid in SI-eenheden
+staat in een `openaec::quantity` onder de markering.
+
+**`openaec::pdf::scale`** (schaalgebied of schaalstok): `kind` (`region`, `bar`),
+`denominator`, `text`, `unit`.
+
+**`openaec::pdf::countGroup`** (telgroep): `id`, `name`, `color`, `markerStyle`, `symbol`. Het
+aantal staat in een `openaec::quantity` onder de groep.
+
+**`openaec::pdf::countMark`** (telmarkering): `group` (verwijzing naar de telgroep) en `number`.
+
+**`openaec::pdf::itemList`** (postenlijst van het document): `version`, `currency` en `columns`
+(eigen kolommen: `key`, `name`, `type`, `choices`, `decimals`, `total`, `confidential`,
+`formula`). De posten en de begrotingsregels zijn de kinderen.
+
+**`openaec::pdf::item`** (post): `id`, `code`, `description`, `unit`, `quantityFrom` (waar de
+hoeveelheid vandaan komt), `formula`, `price`, `fields` (waarden van eigen kolommen: `key` met
+`text`, `number` of `boolean`) en `components` (`item` met `formula`).
+
+**`openaec::pdf::itemAssignment`** (post van een markering): `item` en `overrides` (alleen wat
+afwijkt: `code`, `description`, `unit`, `price`, `fields`).
+
+Een begrotingsregel is een eigen knoop met `openaec::links` (`item`) naar haar post, een
+`openaec::quantity` eronder en, als de post een prijs heeft, `openaec::cost::estimateItem`. De
+definitie van een post staat los van de regel, omdat `estimateItem` een prijs en een
+hoeveelheid vraagt.

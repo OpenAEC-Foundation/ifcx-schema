@@ -6,6 +6,14 @@ lezen.
 
 ## Volgende weekrelease
 
+### Open PDF Studio
+
+- Nieuw: de definities van Open PDF Studio onder `openaec::pdf`, in
+  `parts/open-pdf-studio.ifcx`, voor bladen, tekst, afbeeldingen, markeringen, metingen,
+  telgroepen en de postenlijst. Ze vervangen de namen onder `opds::pdf`, die nooit in een
+  release stonden. Geen wijziging aan gedeelde begrippen. Zie
+  [parts/README.md](parts/README.md#open-pdf-studio-openaecpdf).
+
 ### IFCCAD
 
 Deze versie verandert de opbouw van CAD-tekeningen. Gebruik voor oudere
