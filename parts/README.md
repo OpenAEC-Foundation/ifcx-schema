@@ -20,10 +20,18 @@ IFCX-bestand komt, houdt het pad uit dat bestand.
 - De maat staat op dezelfde knoop in `bsi::ifc::prop::Width`, `Height` en `Depth`, in
   meters. Geef die altijd mee, ook bij een lege sparing. Is de vorm niet rechthoekig,
   voeg dan een `usd::usdgeom::mesh` toe.
+- Zonder eigen vorm is de sparing een blok vanaf het nulpunt van zijn eigen
+  `usd::xformop`: `Width` langs de X-as, `Depth` langs de Y-as en `Height` langs de Z-as,
+  alle drie in positieve richting. In een wand ligt het nulpunt dus in een onderhoek op
+  een van de wandvlakken. De Y-as loopt altijd door de dikte van `host`, ook in een vloer.
 - `exteriorDirection` is de richting naar buiten: een vector met lengte 1 in het
   assenstelsel van `host`. Laat het veld weg als geen van beide kanten buiten is.
 - De draairichting van een deur of raam staat op de deur of het raam zelf, in
   `bsi::ifc::prop::OperationType`, met de waarden uit IFC 4.3, zoals `SINGLE_SWING_LEFT`.
+  Zoals in IFC draait de deur of het raam open naar de positieve Y-as van zijn eigen
+  plaatsing, en zijn links en rechts gezien in die richting. Een deur die naar buiten
+  draait, heeft dus een plaatsing met de Y-as naar buiten. Wijst de Y-as de andere kant op,
+  laat `OperationType` dan weg.
 
 ## Hoeveelheid (`openaec::quantity`)
 
