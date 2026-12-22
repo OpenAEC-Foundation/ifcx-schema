@@ -1,9 +1,18 @@
 # IFCX-schema van OpenAEC
 
-Eén gedeeld IFCX-schema voor alle OpenAEC-tools. Gedeelde begrippen staan per
-domein, eigen gegevens per tool. Samen vormen die delen het superschema `openaec.ifcx`. Elke vrijdag
-komt daar een release van. Het schema is in ontwikkeling: definities kunnen per
-week veranderen.
+Hier beheren we de IFCX-definities voor OpenAEC. Het script
+[`harmonize.py`](scripts/harmonize.py) voegt de definities uit [parts](parts/)
+en [upstream](upstream/) samen in [`openaec.ifcx`](schemas/openaec.ifcx).
+
+## IFCX binnen OpenAEC
+
+| Repository | Verantwoordelijkheid |
+| --- | --- |
+| [ifcx](https://github.com/OpenAEC-Foundation/ifcx) | De [architectuur](https://github.com/OpenAEC-Foundation/ifcx/tree/main/architecture) en de Rust-bibliotheek `ifcx-core` voor lezen, schrijven en laagcompositie. |
+| **ifcx-schema** (deze repository) | Gedeelde domeinbegrippen en applicatiespecifieke definities, samen uitgegeven als [`openaec.ifcx`](https://github.com/OpenAEC-Foundation/ifcx-schema/releases). |
+| [ifcx-explorer](https://github.com/OpenAEC-Foundation/ifcx-explorer) | Het referentiegebouw, de viewer en de koppelingen met Studio’s waarmee we de afspraken in de praktijk toetsen. |
+
+## Opbouw van het schema
 
 | Map | Inhoud |
 | --- | --- |
@@ -12,9 +21,8 @@ week veranderen.
 | [upstream](upstream/) | De schema's van buitenaf waar we op bouwen: IFC en USD. |
 | [examples](examples/) | `voorbeeld.ifcx` (wand, hoeveelheid en planning), `heiwerk.ifcx` (planning en begroting op hetzelfde werk) en `ifccad-huis.ifcx` (tekening). |
 
-Wat er per release verandert en wat jouw tool daarvoor moet doen, staat in
-[WIJZIGINGEN.md](WIJZIGINGEN.md). Het grote voorbeeldgebouw staat in de
-[IFCX Explorer](https://github.com/OpenAEC-Foundation/ifcx-explorer).
+De definities kunnen per week veranderen. In [WIJZIGINGEN.md](WIJZIGINGEN.md)
+lees je wat er per release verandert en wat jouw tool daarvoor moet doen.
 
 ## Gedeeld of eigen
 
