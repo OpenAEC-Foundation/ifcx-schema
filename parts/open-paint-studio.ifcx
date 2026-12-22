@@ -1,0 +1,45 @@
+{
+  "header": {
+    "id": "urn:openaec:schema:open-paint-studio",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "1.0.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-22T00:00:00Z"
+  },
+  "imports": [],
+  "schemas": {
+    "openaec::paint::rasterImage": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "version": {
+              "dataType": "Integer"
+            },
+            "name": {
+              "dataType": "String"
+            },
+            "width": {
+              "dataType": "Integer"
+            },
+            "height": {
+              "dataType": "Integer"
+            },
+            "mimeType": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "image/png"
+                ]
+              }
+            },
+            "uri": {
+              "dataType": "String"
+            }
+          }
+        }
+      }
+    }
+  },
+  "data": []
+}
