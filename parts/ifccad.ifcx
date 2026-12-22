@@ -1,10 +1,10 @@
 {
   "header": {
-    "id": "urn:example:ifccad:0.15.0",
+    "id": "urn:openaec:schema:ifccad",
     "ifcxVersion": "ifcx_alpha",
-    "dataVersion": "0.10.0",
+    "dataVersion": "ontwikkeling",
     "author": "OpenAEC",
-    "timestamp": "2026-09-29T00:00:00Z"
+    "timestamp": "2026-12-22T00:00:00Z"
   },
   "imports": [],
   "schemas": {
@@ -13,24 +13,6 @@
         "dataType": "Object",
         "objectRestrictions": {
           "values": {
-            "nextEntityId": {
-              "dataType": "Integer"
-            },
-            "nextLayerId": {
-              "dataType": "Integer"
-            },
-            "nextLayoutId": {
-              "dataType": "Integer"
-            },
-            "nextBlockId": {
-              "dataType": "Integer"
-            },
-            "nextLinePatternId": {
-              "dataType": "Integer"
-            },
-            "profileVersion": {
-              "dataType": "String"
-            },
             "lengthUnit": {
               "dataType": "String"
             },
@@ -46,22 +28,6 @@
                   "named"
                 ]
               },
-              "optional": true
-            },
-            "nextPreservationRecordId": {
-              "dataType": "Integer",
-              "optional": true
-            },
-            "nextTextStyleId": {
-              "dataType": "Integer",
-              "optional": true
-            },
-            "nextUcsId": {
-              "dataType": "Integer",
-              "optional": true
-            },
-            "nextModelWindowId": {
-              "dataType": "Integer",
               "optional": true
             },
             "modelWindows": {
@@ -128,17 +94,6 @@
                 }
               }
             },
-            "nextDimensionStyleId": {
-              "dataType": "Integer",
-              "optional": true
-            },
-            "nextAnnotationScaleId": {
-              "dataType": "Integer"
-            },
-            "nextAnnotationViewId": {
-              "dataType": "Integer",
-              "optional": true
-            },
             "annotationSettings": {
               "dataType": "Object",
               "optional": true,
@@ -165,26 +120,6 @@
               "dataType": "String",
               "optional": true
             },
-            "nextTableDataLinkId": {
-              "dataType": "Integer",
-              "optional": true
-            },
-            "nextDataTableId": {
-              "dataType": "Integer",
-              "optional": true
-            },
-            "nextTableStyleId": {
-              "dataType": "Integer",
-              "optional": true
-            },
-            "nextMultiLeaderStyleId": {
-              "dataType": "Integer",
-              "optional": true
-            },
-            "nextExternalSourceId": {
-              "dataType": "Integer",
-              "optional": true
-            },
             "instanceClipFrame": {
               "dataType": "Enum",
               "optional": true,
@@ -195,14 +130,6 @@
                   "displayOnly"
                 ]
               }
-            },
-            "nextIfcViewId": {
-              "dataType": "Integer",
-              "optional": true
-            },
-            "nextIfcXrefDefinitionId": {
-              "dataType": "Integer",
-              "optional": true
             }
           }
         }
@@ -614,135 +541,6 @@
         }
       }
     },
-    "ifccad::layer": {
-      "value": {
-        "dataType": "Object",
-        "objectRestrictions": {
-          "values": {
-            "name": {
-              "dataType": "String"
-            },
-            "appearance": {
-              "dataType": "Object",
-              "objectRestrictions": {
-                "values": {
-                  "color": {
-                    "dataType": "Object",
-                    "objectRestrictions": {
-                      "values": {
-                        "rgb": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "value": {
-                              "dataType": "Integer"
-                            },
-                            "min": 3,
-                            "max": 3
-                          },
-                          "optional": true
-                        },
-                        "indexedColor": {
-                          "dataType": "Object",
-                          "objectRestrictions": {
-                            "values": {
-                              "system": {
-                                "dataType": "String"
-                              },
-                              "index": {
-                                "dataType": "Integer"
-                              }
-                            }
-                          },
-                          "optional": true
-                        },
-                        "namedColor": {
-                          "dataType": "Object",
-                          "objectRestrictions": {
-                            "values": {
-                              "catalog": {
-                                "dataType": "String"
-                              },
-                              "name": {
-                                "dataType": "String"
-                              }
-                            }
-                          },
-                          "optional": true
-                        },
-                        "kind": {
-                          "dataType": "Enum",
-                          "enumRestrictions": {
-                            "options": [
-                              "Foreground"
-                            ]
-                          },
-                          "optional": true
-                        }
-                      }
-                    }
-                  },
-                  "opacity": {
-                    "dataType": "Real",
-                    "optional": true
-                  },
-                  "linePattern": {
-                    "dataType": "String"
-                  },
-                  "lineWeight": {
-                    "dataType": "Real"
-                  }
-                }
-              }
-            },
-            "visible": {
-              "dataType": "Boolean",
-              "optional": true
-            },
-            "frozen": {
-              "dataType": "Boolean",
-              "optional": true
-            },
-            "locked": {
-              "dataType": "Boolean",
-              "optional": true
-            },
-            "plottable": {
-              "dataType": "Boolean",
-              "optional": true
-            },
-            "frozenInNewViewports": {
-              "dataType": "Boolean",
-              "optional": true
-            },
-            "description": {
-              "dataType": "String",
-              "optional": true
-            },
-            "plotStyle": {
-              "dataType": "Object",
-              "optional": true,
-              "objectRestrictions": {
-                "values": {
-                  "kind": {
-                    "dataType": "Enum",
-                    "enumRestrictions": {
-                      "options": [
-                        "Normal",
-                        "Named"
-                      ]
-                    }
-                  },
-                  "name": {
-                    "dataType": "String",
-                    "optional": true
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "ifccad::blockDefinition": {
       "value": {
         "dataType": "Object",
@@ -836,197 +634,6 @@
                         "matchLayout"
                       ]
                     }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "ifccad::entity": {
-      "value": {
-        "dataType": "Object",
-        "objectRestrictions": {
-          "values": {
-            "layer": {
-              "dataType": "Reference"
-            },
-            "appearance": {
-              "dataType": "Object",
-              "objectRestrictions": {
-                "values": {
-                  "color": {
-                    "dataType": "Object",
-                    "objectRestrictions": {
-                      "values": {
-                        "mode": {
-                          "dataType": "Enum",
-                          "enumRestrictions": {
-                            "options": [
-                              "ByLayer",
-                              "ByBlock",
-                              "Explicit"
-                            ]
-                          }
-                        },
-                        "value": {
-                          "dataType": "Object",
-                          "objectRestrictions": {
-                            "values": {
-                              "rgb": {
-                                "dataType": "Array",
-                                "arrayRestrictions": {
-                                  "value": {
-                                    "dataType": "Integer"
-                                  },
-                                  "min": 3,
-                                  "max": 3
-                                },
-                                "optional": true
-                              },
-                              "indexedColor": {
-                                "dataType": "Object",
-                                "objectRestrictions": {
-                                  "values": {
-                                    "system": {
-                                      "dataType": "String"
-                                    },
-                                    "index": {
-                                      "dataType": "Integer"
-                                    }
-                                  }
-                                },
-                                "optional": true
-                              },
-                              "namedColor": {
-                                "dataType": "Object",
-                                "objectRestrictions": {
-                                  "values": {
-                                    "catalog": {
-                                      "dataType": "String"
-                                    },
-                                    "name": {
-                                      "dataType": "String"
-                                    }
-                                  }
-                                },
-                                "optional": true
-                              },
-                              "kind": {
-                                "dataType": "Enum",
-                                "enumRestrictions": {
-                                  "options": [
-                                    "Foreground"
-                                  ]
-                                },
-                                "optional": true
-                              }
-                            }
-                          },
-                          "optional": true
-                        }
-                      }
-                    },
-                    "optional": true
-                  },
-                  "opacity": {
-                    "dataType": "Object",
-                    "objectRestrictions": {
-                      "values": {
-                        "mode": {
-                          "dataType": "Enum",
-                          "enumRestrictions": {
-                            "options": [
-                              "ByLayer",
-                              "ByBlock",
-                              "Explicit"
-                            ]
-                          }
-                        },
-                        "value": {
-                          "dataType": "Real",
-                          "optional": true
-                        }
-                      }
-                    },
-                    "optional": true
-                  },
-                  "linePattern": {
-                    "dataType": "Object",
-                    "objectRestrictions": {
-                      "values": {
-                        "mode": {
-                          "dataType": "Enum",
-                          "enumRestrictions": {
-                            "options": [
-                              "ByLayer",
-                              "ByBlock",
-                              "Explicit"
-                            ]
-                          }
-                        },
-                        "value": {
-                          "dataType": "String",
-                          "optional": true
-                        }
-                      }
-                    },
-                    "optional": true
-                  },
-                  "lineWeight": {
-                    "dataType": "Object",
-                    "objectRestrictions": {
-                      "values": {
-                        "mode": {
-                          "dataType": "Enum",
-                          "enumRestrictions": {
-                            "options": [
-                              "ByLayer",
-                              "ByBlock",
-                              "Explicit"
-                            ]
-                          }
-                        },
-                        "value": {
-                          "dataType": "Real",
-                          "optional": true
-                        }
-                      }
-                    },
-                    "optional": true
-                  }
-                }
-              },
-              "optional": true
-            },
-            "linePatternScale": {
-              "dataType": "Real",
-              "optional": true
-            },
-            "visible": {
-              "dataType": "Boolean",
-              "optional": true
-            },
-            "plotStyle": {
-              "dataType": "Object",
-              "optional": true,
-              "objectRestrictions": {
-                "values": {
-                  "kind": {
-                    "dataType": "Enum",
-                    "enumRestrictions": {
-                      "options": [
-                        "ByLayer",
-                        "ByBlock",
-                        "Normal",
-                        "Named"
-                      ]
-                    }
-                  },
-                  "name": {
-                    "dataType": "String",
-                    "optional": true
                   }
                 }
               }
@@ -1481,82 +1088,6 @@
             "thickness": {
               "dataType": "Real",
               "optional": true
-            }
-          }
-        }
-      }
-    },
-    "ifccad::geom::placement": {
-      "value": {
-        "dataType": "Object",
-        "objectRestrictions": {
-          "values": {
-            "origin": {
-              "dataType": "Array",
-              "arrayRestrictions": {
-                "min": 3,
-                "max": 3,
-                "value": {
-                  "dataType": "Real"
-                }
-              }
-            },
-            "xAxis": {
-              "dataType": "Array",
-              "arrayRestrictions": {
-                "min": 3,
-                "max": 3,
-                "value": {
-                  "dataType": "Real"
-                }
-              }
-            },
-            "yAxis": {
-              "dataType": "Array",
-              "arrayRestrictions": {
-                "min": 3,
-                "max": 3,
-                "value": {
-                  "dataType": "Real"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "ifccad::blockInstance": {
-      "value": {
-        "dataType": "Object",
-        "objectRestrictions": {
-          "values": {
-            "definition": {
-              "dataType": "Reference"
-            },
-            "transform": {
-              "dataType": "Object",
-              "objectRestrictions": {
-                "values": {
-                  "placement": {
-                    "dataType": "Object"
-                  },
-                  "rotation": {
-                    "dataType": "Real",
-                    "optional": true
-                  },
-                  "scale": {
-                    "dataType": "Array",
-                    "arrayRestrictions": {
-                      "min": 3,
-                      "max": 3,
-                      "value": {
-                        "dataType": "Real"
-                      }
-                    },
-                    "optional": true
-                  }
-                }
-              }
             }
           }
         }
@@ -2423,58 +1954,27 @@
         "dataType": "Object",
         "objectRestrictions": {
           "values": {
-            "style": {
-              "dataType": "String"
-            },
-            "rotation": {
-              "dataType": "Real",
-              "optional": true
-            },
-            "backward": {
-              "dataType": "Boolean",
-              "optional": true
-            },
-            "upsideDown": {
-              "dataType": "Boolean",
-              "optional": true
-            },
             "layout": {
-              "dataType": "Object"
-            },
-            "content": {
-              "dataType": "Array",
-              "arrayRestrictions": {
-                "value": {
-                  "dataType": "Object",
-                  "objectRestrictions": {
-                    "values": {
-                      "text": {
-                        "dataType": "String"
-                      },
-                      "underline": {
-                        "dataType": "Boolean",
-                        "optional": true
-                      },
-                      "overline": {
-                        "dataType": "Boolean",
-                        "optional": true
-                      },
-                      "strikeThrough": {
-                        "dataType": "Boolean",
-                        "optional": true
-                      }
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "kind": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "anchored",
+                        "wholeTextMiddle",
+                        "aligned",
+                        "fit"
+                      ]
                     }
+                  },
+                  "length": {
+                    "dataType": "Real",
+                    "optional": true
                   }
                 }
               }
-            },
-            "obliqueAngle": {
-              "dataType": "Real",
-              "optional": true
-            },
-            "thickness": {
-              "dataType": "Real",
-              "optional": true
             }
           }
         }
@@ -2485,210 +1985,6 @@
         "dataType": "Object",
         "objectRestrictions": {
           "values": {
-            "style": {
-              "dataType": "String"
-            },
-            "rotation": {
-              "dataType": "Real",
-              "optional": true
-            },
-            "backward": {
-              "dataType": "Boolean",
-              "optional": true
-            },
-            "upsideDown": {
-              "dataType": "Boolean",
-              "optional": true
-            },
-            "height": {
-              "dataType": "Real"
-            },
-            "content": {
-              "dataType": "Array",
-              "arrayRestrictions": {
-                "value": {
-                  "dataType": "Object",
-                  "objectRestrictions": {
-                    "values": {
-                      "inlines": {
-                        "dataType": "Array",
-                        "arrayRestrictions": {
-                          "value": {
-                            "dataType": "Object"
-                          }
-                        }
-                      },
-                      "characterFormat": {
-                        "dataType": "Object",
-                        "objectRestrictions": {
-                          "values": {
-                            "font": {
-                              "dataType": "Object",
-                              "objectRestrictions": {
-                                "values": {
-                                  "family": {
-                                    "dataType": "String",
-                                    "optional": true
-                                  },
-                                  "cadFontName": {
-                                    "dataType": "String",
-                                    "optional": true
-                                  },
-                                  "bigFontName": {
-                                    "dataType": "String",
-                                    "optional": true
-                                  },
-                                  "bold": {
-                                    "dataType": "Boolean",
-                                    "optional": true
-                                  },
-                                  "italic": {
-                                    "dataType": "Boolean",
-                                    "optional": true
-                                  },
-                                  "charset": {
-                                    "dataType": "Integer",
-                                    "optional": true
-                                  },
-                                  "pitch": {
-                                    "dataType": "Integer",
-                                    "optional": true
-                                  },
-                                  "primarySource": {
-                                    "dataType": "String",
-                                    "optional": true
-                                  },
-                                  "bigFontSource": {
-                                    "dataType": "String",
-                                    "optional": true
-                                  }
-                                }
-                              },
-                              "optional": true
-                            },
-                            "color": {
-                              "dataType": "Object",
-                              "optional": true
-                            },
-                            "height": {
-                              "dataType": "Object",
-                              "optional": true
-                            },
-                            "widthFactor": {
-                              "dataType": "Real",
-                              "optional": true
-                            },
-                            "tracking": {
-                              "dataType": "Real",
-                              "optional": true
-                            },
-                            "obliqueAngle": {
-                              "dataType": "Real",
-                              "optional": true
-                            },
-                            "underline": {
-                              "dataType": "Boolean",
-                              "optional": true
-                            },
-                            "overline": {
-                              "dataType": "Boolean",
-                              "optional": true
-                            },
-                            "strikeThrough": {
-                              "dataType": "Boolean",
-                              "optional": true
-                            },
-                            "position": {
-                              "dataType": "Enum",
-                              "enumRestrictions": {
-                                "options": [
-                                  "bottom",
-                                  "center",
-                                  "top"
-                                ]
-                              },
-                              "optional": true
-                            }
-                          }
-                        },
-                        "optional": true
-                      },
-                      "paragraphFormat": {
-                        "dataType": "Object",
-                        "objectRestrictions": {
-                          "values": {
-                            "alignment": {
-                              "dataType": "Enum",
-                              "enumRestrictions": {
-                                "options": [
-                                  "left",
-                                  "center",
-                                  "right",
-                                  "justified",
-                                  "distributed"
-                                ]
-                              },
-                              "optional": true
-                            },
-                            "leftIndentFactor": {
-                              "dataType": "Real",
-                              "optional": true
-                            },
-                            "rightIndentFactor": {
-                              "dataType": "Real",
-                              "optional": true
-                            },
-                            "firstLineIndentFactor": {
-                              "dataType": "Real",
-                              "optional": true
-                            },
-                            "spaceBefore": {
-                              "dataType": "Real",
-                              "optional": true
-                            },
-                            "spaceAfter": {
-                              "dataType": "Real",
-                              "optional": true
-                            },
-                            "lineSpacing": {
-                              "dataType": "Object",
-                              "optional": true
-                            },
-                            "tabStops": {
-                              "dataType": "Array",
-                              "arrayRestrictions": {
-                                "value": {
-                                  "dataType": "Object"
-                                }
-                              },
-                              "optional": true
-                            }
-                          }
-                        },
-                        "optional": true
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "attachment": {
-              "dataType": "Enum",
-              "enumRestrictions": {
-                "options": [
-                  "topLeft",
-                  "topCenter",
-                  "topRight",
-                  "middleLeft",
-                  "middleCenter",
-                  "middleRight",
-                  "bottomLeft",
-                  "bottomCenter",
-                  "bottomRight"
-                ]
-              },
-              "optional": true
-            },
             "flow": {
               "dataType": "Enum",
               "enumRestrictions": {
@@ -2698,10 +1994,6 @@
                   "byStyle"
                 ]
               },
-              "optional": true
-            },
-            "wrapWidth": {
-              "dataType": "Real",
               "optional": true
             },
             "columns": {
@@ -2897,35 +2189,26 @@
               "dataType": "Object",
               "objectRestrictions": {
                 "values": {
-                  "origin": {
-                    "dataType": "Array",
-                    "arrayRestrictions": {
-                      "min": 3,
-                      "max": 3,
-                      "value": {
-                        "dataType": "Real"
+                  "usd::xformop": {
+                    "dataType": "Object",
+                    "objectRestrictions": {
+                      "values": {
+                        "transform": {
+                          "dataType": "Array",
+                          "arrayRestrictions": {
+                            "value": {
+                              "dataType": "Array",
+                              "arrayRestrictions": {
+                                "value": {
+                                  "dataType": "Real"
+                                }
+                              }
+                            }
+                          }
+                        }
                       }
-                    }
-                  },
-                  "xAxis": {
-                    "dataType": "Array",
-                    "arrayRestrictions": {
-                      "min": 3,
-                      "max": 3,
-                      "value": {
-                        "dataType": "Real"
-                      }
-                    }
-                  },
-                  "yAxis": {
-                    "dataType": "Array",
-                    "arrayRestrictions": {
-                      "min": 3,
-                      "max": 3,
-                      "value": {
-                        "dataType": "Real"
-                      }
-                    }
+                    },
+                    "optional": true
                   }
                 }
               }
@@ -3060,35 +2343,26 @@
                     "dataType": "Object",
                     "objectRestrictions": {
                       "values": {
-                        "origin": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "min": 3,
-                            "max": 3,
-                            "value": {
-                              "dataType": "Real"
+                        "usd::xformop": {
+                          "dataType": "Object",
+                          "objectRestrictions": {
+                            "values": {
+                              "transform": {
+                                "dataType": "Array",
+                                "arrayRestrictions": {
+                                  "value": {
+                                    "dataType": "Array",
+                                    "arrayRestrictions": {
+                                      "value": {
+                                        "dataType": "Real"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
                             }
-                          }
-                        },
-                        "xAxis": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "min": 3,
-                            "max": 3,
-                            "value": {
-                              "dataType": "Real"
-                            }
-                          }
-                        },
-                        "yAxis": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "min": 3,
-                            "max": 3,
-                            "value": {
-                              "dataType": "Real"
-                            }
-                          }
+                          },
+                          "optional": true
                         }
                       }
                     },
@@ -3353,35 +2627,26 @@
                     "dataType": "Object",
                     "objectRestrictions": {
                       "values": {
-                        "origin": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "min": 3,
-                            "max": 3,
-                            "value": {
-                              "dataType": "Real"
+                        "usd::xformop": {
+                          "dataType": "Object",
+                          "objectRestrictions": {
+                            "values": {
+                              "transform": {
+                                "dataType": "Array",
+                                "arrayRestrictions": {
+                                  "value": {
+                                    "dataType": "Array",
+                                    "arrayRestrictions": {
+                                      "value": {
+                                        "dataType": "Real"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
                             }
-                          }
-                        },
-                        "xAxis": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "min": 3,
-                            "max": 3,
-                            "value": {
-                              "dataType": "Real"
-                            }
-                          }
-                        },
-                        "yAxis": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "min": 3,
-                            "max": 3,
-                            "value": {
-                              "dataType": "Real"
-                            }
-                          }
+                          },
+                          "optional": true
                         }
                       }
                     },
@@ -3538,35 +2803,26 @@
                     "dataType": "Object",
                     "objectRestrictions": {
                       "values": {
-                        "origin": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "min": 3,
-                            "max": 3,
-                            "value": {
-                              "dataType": "Real"
+                        "usd::xformop": {
+                          "dataType": "Object",
+                          "objectRestrictions": {
+                            "values": {
+                              "transform": {
+                                "dataType": "Array",
+                                "arrayRestrictions": {
+                                  "value": {
+                                    "dataType": "Array",
+                                    "arrayRestrictions": {
+                                      "value": {
+                                        "dataType": "Real"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
                             }
-                          }
-                        },
-                        "xAxis": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "min": 3,
-                            "max": 3,
-                            "value": {
-                              "dataType": "Real"
-                            }
-                          }
-                        },
-                        "yAxis": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "min": 3,
-                            "max": 3,
-                            "value": {
-                              "dataType": "Real"
-                            }
-                          }
+                          },
+                          "optional": true
                         }
                       }
                     },
@@ -3724,35 +2980,26 @@
                     "dataType": "Object",
                     "objectRestrictions": {
                       "values": {
-                        "origin": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "min": 3,
-                            "max": 3,
-                            "value": {
-                              "dataType": "Real"
+                        "usd::xformop": {
+                          "dataType": "Object",
+                          "objectRestrictions": {
+                            "values": {
+                              "transform": {
+                                "dataType": "Array",
+                                "arrayRestrictions": {
+                                  "value": {
+                                    "dataType": "Array",
+                                    "arrayRestrictions": {
+                                      "value": {
+                                        "dataType": "Real"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
                             }
-                          }
-                        },
-                        "xAxis": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "min": 3,
-                            "max": 3,
-                            "value": {
-                              "dataType": "Real"
-                            }
-                          }
-                        },
-                        "yAxis": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "min": 3,
-                            "max": 3,
-                            "value": {
-                              "dataType": "Real"
-                            }
-                          }
+                          },
+                          "optional": true
                         }
                       }
                     },
@@ -3813,35 +3060,26 @@
                     "dataType": "Object",
                     "objectRestrictions": {
                       "values": {
-                        "origin": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "min": 3,
-                            "max": 3,
-                            "value": {
-                              "dataType": "Real"
+                        "usd::xformop": {
+                          "dataType": "Object",
+                          "objectRestrictions": {
+                            "values": {
+                              "transform": {
+                                "dataType": "Array",
+                                "arrayRestrictions": {
+                                  "value": {
+                                    "dataType": "Array",
+                                    "arrayRestrictions": {
+                                      "value": {
+                                        "dataType": "Real"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
                             }
-                          }
-                        },
-                        "xAxis": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "min": 3,
-                            "max": 3,
-                            "value": {
-                              "dataType": "Real"
-                            }
-                          }
-                        },
-                        "yAxis": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "min": 3,
-                            "max": 3,
-                            "value": {
-                              "dataType": "Real"
-                            }
-                          }
+                          },
+                          "optional": true
                         }
                       }
                     },
@@ -19676,27 +18914,24 @@
         "dataType": "Object",
         "objectRestrictions": {
           "values": {
-            "tag": {
-              "dataType": "String"
-            },
             "flags": {
               "dataType": "Object",
-              "optional": true
-            },
-            "lockPosition": {
-              "dataType": "Boolean",
-              "optional": true
+              "objectRestrictions": {
+                "values": {
+                  "constant": {
+                    "dataType": "Boolean"
+                  },
+                  "preset": {
+                    "dataType": "Boolean"
+                  },
+                  "verify": {
+                    "dataType": "Boolean"
+                  }
+                }
+              }
             },
             "fieldLength": {
-              "dataType": "Integer",
-              "optional": true
-            },
-            "text": {
-              "dataType": "Object"
-            },
-            "mText": {
-              "dataType": "Object",
-              "optional": true
+              "dataType": "Integer"
             },
             "annotation": {
               "dataType": "Object",
@@ -19706,7 +18941,7 @@
               "dataType": "Array",
               "arrayRestrictions": {
                 "value": {
-                  "dataType": "String"
+                  "dataType": "Reference"
                 }
               },
               "optional": true
@@ -19727,27 +18962,24 @@
         "dataType": "Object",
         "objectRestrictions": {
           "values": {
-            "tag": {
-              "dataType": "String"
-            },
             "flags": {
               "dataType": "Object",
-              "optional": true
-            },
-            "lockPosition": {
-              "dataType": "Boolean",
-              "optional": true
+              "objectRestrictions": {
+                "values": {
+                  "constant": {
+                    "dataType": "Boolean"
+                  },
+                  "preset": {
+                    "dataType": "Boolean"
+                  },
+                  "verify": {
+                    "dataType": "Boolean"
+                  }
+                }
+              }
             },
             "fieldLength": {
-              "dataType": "Integer",
-              "optional": true
-            },
-            "text": {
-              "dataType": "Object"
-            },
-            "mText": {
-              "dataType": "Object",
-              "optional": true
+              "dataType": "Integer"
             },
             "annotation": {
               "dataType": "Object",
@@ -19757,7 +18989,7 @@
               "dataType": "Array",
               "arrayRestrictions": {
                 "value": {
-                  "dataType": "String"
+                  "dataType": "Reference"
                 }
               },
               "optional": true
@@ -19767,7 +18999,7 @@
               "optional": true
             },
             "definition": {
-              "dataType": "String",
+              "dataType": "Reference",
               "optional": true
             }
           }
@@ -21877,35 +21109,26 @@
                     "dataType": "Object",
                     "objectRestrictions": {
                       "values": {
-                        "origin": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "min": 3,
-                            "max": 3,
-                            "value": {
-                              "dataType": "Real"
+                        "usd::xformop": {
+                          "dataType": "Object",
+                          "objectRestrictions": {
+                            "values": {
+                              "transform": {
+                                "dataType": "Array",
+                                "arrayRestrictions": {
+                                  "value": {
+                                    "dataType": "Array",
+                                    "arrayRestrictions": {
+                                      "value": {
+                                        "dataType": "Real"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
                             }
-                          }
-                        },
-                        "xAxis": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "min": 3,
-                            "max": 3,
-                            "value": {
-                              "dataType": "Real"
-                            }
-                          }
-                        },
-                        "yAxis": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "min": 3,
-                            "max": 3,
-                            "value": {
-                              "dataType": "Real"
-                            }
-                          }
+                          },
+                          "optional": true
                         }
                       }
                     }
@@ -24710,35 +23933,26 @@
               "dataType": "Object",
               "objectRestrictions": {
                 "values": {
-                  "origin": {
-                    "dataType": "Array",
-                    "arrayRestrictions": {
-                      "min": 3,
-                      "max": 3,
-                      "value": {
-                        "dataType": "Real"
+                  "usd::xformop": {
+                    "dataType": "Object",
+                    "objectRestrictions": {
+                      "values": {
+                        "transform": {
+                          "dataType": "Array",
+                          "arrayRestrictions": {
+                            "value": {
+                              "dataType": "Array",
+                              "arrayRestrictions": {
+                                "value": {
+                                  "dataType": "Real"
+                                }
+                              }
+                            }
+                          }
+                        }
                       }
-                    }
-                  },
-                  "xAxis": {
-                    "dataType": "Array",
-                    "arrayRestrictions": {
-                      "min": 3,
-                      "max": 3,
-                      "value": {
-                        "dataType": "Real"
-                      }
-                    }
-                  },
-                  "yAxis": {
-                    "dataType": "Array",
-                    "arrayRestrictions": {
-                      "min": 3,
-                      "max": 3,
-                      "value": {
-                        "dataType": "Real"
-                      }
-                    }
+                    },
+                    "optional": true
                   }
                 }
               }
@@ -40827,35 +40041,26 @@
               "dataType": "Object",
               "objectRestrictions": {
                 "values": {
-                  "origin": {
-                    "dataType": "Array",
-                    "arrayRestrictions": {
-                      "min": 3,
-                      "max": 3,
-                      "value": {
-                        "dataType": "Real"
+                  "usd::xformop": {
+                    "dataType": "Object",
+                    "objectRestrictions": {
+                      "values": {
+                        "transform": {
+                          "dataType": "Array",
+                          "arrayRestrictions": {
+                            "value": {
+                              "dataType": "Array",
+                              "arrayRestrictions": {
+                                "value": {
+                                  "dataType": "Real"
+                                }
+                              }
+                            }
+                          }
+                        }
                       }
-                    }
-                  },
-                  "xAxis": {
-                    "dataType": "Array",
-                    "arrayRestrictions": {
-                      "min": 3,
-                      "max": 3,
-                      "value": {
-                        "dataType": "Real"
-                      }
-                    }
-                  },
-                  "yAxis": {
-                    "dataType": "Array",
-                    "arrayRestrictions": {
-                      "min": 3,
-                      "max": 3,
-                      "value": {
-                        "dataType": "Real"
-                      }
-                    }
+                    },
+                    "optional": true
                   }
                 }
               }
@@ -41727,35 +40932,26 @@
                     "dataType": "Object",
                     "objectRestrictions": {
                       "values": {
-                        "origin": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "min": 3,
-                            "max": 3,
-                            "value": {
-                              "dataType": "Real"
+                        "usd::xformop": {
+                          "dataType": "Object",
+                          "objectRestrictions": {
+                            "values": {
+                              "transform": {
+                                "dataType": "Array",
+                                "arrayRestrictions": {
+                                  "value": {
+                                    "dataType": "Array",
+                                    "arrayRestrictions": {
+                                      "value": {
+                                        "dataType": "Real"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
                             }
-                          }
-                        },
-                        "xAxis": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "min": 3,
-                            "max": 3,
-                            "value": {
-                              "dataType": "Real"
-                            }
-                          }
-                        },
-                        "yAxis": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "min": 3,
-                            "max": 3,
-                            "value": {
-                              "dataType": "Real"
-                            }
-                          }
+                          },
+                          "optional": true
                         }
                       }
                     }
@@ -43164,35 +42360,26 @@
                     "dataType": "Object",
                     "objectRestrictions": {
                       "values": {
-                        "origin": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "min": 3,
-                            "max": 3,
-                            "value": {
-                              "dataType": "Real"
+                        "usd::xformop": {
+                          "dataType": "Object",
+                          "objectRestrictions": {
+                            "values": {
+                              "transform": {
+                                "dataType": "Array",
+                                "arrayRestrictions": {
+                                  "value": {
+                                    "dataType": "Array",
+                                    "arrayRestrictions": {
+                                      "value": {
+                                        "dataType": "Real"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
                             }
-                          }
-                        },
-                        "xAxis": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "min": 3,
-                            "max": 3,
-                            "value": {
-                              "dataType": "Real"
-                            }
-                          }
-                        },
-                        "yAxis": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "min": 3,
-                            "max": 3,
-                            "value": {
-                              "dataType": "Real"
-                            }
-                          }
+                          },
+                          "optional": true
                         }
                       }
                     }
@@ -43321,35 +42508,26 @@
               "dataType": "Object",
               "objectRestrictions": {
                 "values": {
-                  "origin": {
-                    "dataType": "Array",
-                    "arrayRestrictions": {
-                      "min": 3,
-                      "max": 3,
-                      "value": {
-                        "dataType": "Real"
+                  "usd::xformop": {
+                    "dataType": "Object",
+                    "objectRestrictions": {
+                      "values": {
+                        "transform": {
+                          "dataType": "Array",
+                          "arrayRestrictions": {
+                            "value": {
+                              "dataType": "Array",
+                              "arrayRestrictions": {
+                                "value": {
+                                  "dataType": "Real"
+                                }
+                              }
+                            }
+                          }
+                        }
                       }
-                    }
-                  },
-                  "xAxis": {
-                    "dataType": "Array",
-                    "arrayRestrictions": {
-                      "min": 3,
-                      "max": 3,
-                      "value": {
-                        "dataType": "Real"
-                      }
-                    }
-                  },
-                  "yAxis": {
-                    "dataType": "Array",
-                    "arrayRestrictions": {
-                      "min": 3,
-                      "max": 3,
-                      "value": {
-                        "dataType": "Real"
-                      }
-                    }
+                    },
+                    "optional": true
                   }
                 }
               }
@@ -44772,7 +43950,8 @@
                         "ctb",
                         "stb",
                         "dataFile",
-                        "ifc"
+                        "ifc",
+                        "image"
                       ]
                     }
                   },
@@ -44826,9 +44005,6 @@
             "referenceType": {
               "dataType": "String",
               "optional": true
-            },
-            "transform": {
-              "dataType": "Object"
             },
             "ifcDefinition": {
               "dataType": "Reference",
@@ -44908,6 +44084,882 @@
             "continuity": {
               "dataType": "Object",
               "optional": true
+            }
+          }
+        }
+      }
+    },
+    "ifccad::geom::mesh": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "vertices": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "min": 3,
+                    "max": 3,
+                    "value": {
+                      "dataType": "Real"
+                    }
+                  }
+                }
+              }
+            },
+            "faces": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "min": 3,
+                    "value": {
+                      "dataType": "Integer"
+                    }
+                  }
+                }
+              }
+            },
+            "subdivisionLevel": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "creases": {
+              "dataType": "Array",
+              "optional": true,
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "edge": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "min": 2,
+                          "max": 2,
+                          "value": {
+                            "dataType": "Integer"
+                          }
+                        }
+                      },
+                      "sharpness": {
+                        "dataType": "Real",
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ifccad::image": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "source": {
+              "dataType": "Reference"
+            },
+            "origin": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 3,
+                "max": 3,
+                "value": {
+                  "dataType": "Real"
+                }
+              }
+            },
+            "pixelX": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 3,
+                "max": 3,
+                "value": {
+                  "dataType": "Real"
+                }
+              }
+            },
+            "pixelY": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 3,
+                "max": 3,
+                "value": {
+                  "dataType": "Real"
+                }
+              }
+            },
+            "size": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 2,
+                "max": 2,
+                "value": {
+                  "dataType": "Real"
+                }
+              }
+            },
+            "clip": {
+              "dataType": "Object",
+              "optional": true,
+              "objectRestrictions": {
+                "values": {
+                  "outline": {
+                    "dataType": "Object"
+                  },
+                  "inverted": {
+                    "dataType": "Boolean",
+                    "optional": true
+                  },
+                  "enabled": {
+                    "dataType": "Boolean",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "brightness": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "contrast": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "fade": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "shown": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "shownUnaligned": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "transparent": {
+              "dataType": "Boolean",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "ifccad::drawOrder": {
+      "value": {
+        "dataType": "Array",
+        "arrayRestrictions": {
+          "value": {
+            "dataType": "String"
+          }
+        }
+      }
+    },
+    "ifccad::attributeOrder": {
+      "value": {
+        "dataType": "Array",
+        "arrayRestrictions": {
+          "value": {
+            "dataType": "String"
+          }
+        }
+      }
+    },
+    "ifccad::text::content": {
+      "value": {
+        "dataType": "Array",
+        "arrayRestrictions": {
+          "value": {
+            "dataType": "Object",
+            "objectRestrictions": {
+              "values": {
+                "text": {
+                  "dataType": "String"
+                },
+                "underline": {
+                  "dataType": "Boolean",
+                  "optional": true
+                },
+                "overline": {
+                  "dataType": "Boolean",
+                  "optional": true
+                },
+                "strikeThrough": {
+                  "dataType": "Boolean",
+                  "optional": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ifccad::mText::content": {
+      "value": {
+        "dataType": "Array",
+        "arrayRestrictions": {
+          "value": {
+            "dataType": "Object",
+            "objectRestrictions": {
+              "values": {
+                "inlines": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "value": {
+                      "dataType": "Object"
+                    }
+                  }
+                },
+                "characterFormat": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "font": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "family": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "cadFontName": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "bigFontName": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "bold": {
+                              "dataType": "Boolean",
+                              "optional": true
+                            },
+                            "italic": {
+                              "dataType": "Boolean",
+                              "optional": true
+                            },
+                            "charset": {
+                              "dataType": "Integer",
+                              "optional": true
+                            },
+                            "pitch": {
+                              "dataType": "Integer",
+                              "optional": true
+                            },
+                            "primarySource": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "bigFontSource": {
+                              "dataType": "String",
+                              "optional": true
+                            }
+                          }
+                        },
+                        "optional": true
+                      },
+                      "color": {
+                        "dataType": "Object",
+                        "optional": true
+                      },
+                      "height": {
+                        "dataType": "Object",
+                        "optional": true
+                      },
+                      "widthFactor": {
+                        "dataType": "Real",
+                        "optional": true
+                      },
+                      "tracking": {
+                        "dataType": "Real",
+                        "optional": true
+                      },
+                      "obliqueAngle": {
+                        "dataType": "Real",
+                        "optional": true
+                      },
+                      "underline": {
+                        "dataType": "Boolean",
+                        "optional": true
+                      },
+                      "overline": {
+                        "dataType": "Boolean",
+                        "optional": true
+                      },
+                      "strikeThrough": {
+                        "dataType": "Boolean",
+                        "optional": true
+                      },
+                      "position": {
+                        "dataType": "Enum",
+                        "enumRestrictions": {
+                          "options": [
+                            "bottom",
+                            "center",
+                            "top"
+                          ]
+                        },
+                        "optional": true
+                      }
+                    }
+                  },
+                  "optional": true
+                },
+                "paragraphFormat": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "alignment": {
+                        "dataType": "Enum",
+                        "enumRestrictions": {
+                          "options": [
+                            "left",
+                            "center",
+                            "right",
+                            "justified",
+                            "distributed"
+                          ]
+                        },
+                        "optional": true
+                      },
+                      "leftIndentFactor": {
+                        "dataType": "Real",
+                        "optional": true
+                      },
+                      "rightIndentFactor": {
+                        "dataType": "Real",
+                        "optional": true
+                      },
+                      "firstLineIndentFactor": {
+                        "dataType": "Real",
+                        "optional": true
+                      },
+                      "spaceBefore": {
+                        "dataType": "Real",
+                        "optional": true
+                      },
+                      "spaceAfter": {
+                        "dataType": "Real",
+                        "optional": true
+                      },
+                      "lineSpacing": {
+                        "dataType": "Object",
+                        "optional": true
+                      },
+                      "tabStops": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Object"
+                          }
+                        },
+                        "optional": true
+                      }
+                    }
+                  },
+                  "optional": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ifccad::text::style": {
+      "value": {
+        "dataType": "Reference"
+      }
+    },
+    "ifccad::text::height": {
+      "value": {
+        "dataType": "Real"
+      }
+    },
+    "ifccad::text::horizontal": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "ifccad::text::vertical": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "ifccad::text::widthFactor": {
+      "value": {
+        "dataType": "Real"
+      }
+    },
+    "ifccad::text::rotation": {
+      "value": {
+        "dataType": "Real"
+      }
+    },
+    "ifccad::text::backward": {
+      "value": {
+        "dataType": "Boolean"
+      }
+    },
+    "ifccad::text::upsideDown": {
+      "value": {
+        "dataType": "Boolean"
+      }
+    },
+    "ifccad::text::obliqueAngle": {
+      "value": {
+        "dataType": "Real"
+      }
+    },
+    "ifccad::text::thickness": {
+      "value": {
+        "dataType": "Real"
+      }
+    },
+    "ifccad::mText::attachment": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "topLeft",
+            "topCenter",
+            "topRight",
+            "middleLeft",
+            "middleCenter",
+            "middleRight",
+            "bottomLeft",
+            "bottomCenter",
+            "bottomRight"
+          ]
+        },
+        "optional": true
+      }
+    },
+    "ifccad::mText::wrapping": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "wrapWidth": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "ifccad::attribute::tag": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "ifccad::attribute::lockPosition": {
+      "value": {
+        "dataType": "Boolean"
+      }
+    },
+    "ifccad::attribute::invisible": {
+      "value": {
+        "dataType": "Boolean"
+      }
+    },
+    "ifccad::entity::layer": {
+      "value": {
+        "dataType": "Reference"
+      }
+    },
+    "ifccad::entity::linePatternScale": {
+      "value": {
+        "dataType": "Real"
+      }
+    },
+    "ifccad::entity::visible": {
+      "value": {
+        "dataType": "Boolean"
+      }
+    },
+    "ifccad::entity::plotStyle": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "kind": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "ByLayer",
+                  "ByBlock",
+                  "Normal",
+                  "Named"
+                ]
+              }
+            },
+            "name": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "ifccad::entity::color": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "mode": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "ByLayer",
+                  "ByBlock",
+                  "Explicit"
+                ]
+              }
+            },
+            "value": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "rgb": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "min": 3,
+                      "max": 3,
+                      "value": {
+                        "dataType": "Integer"
+                      }
+                    },
+                    "optional": true
+                  },
+                  "indexedColor": {
+                    "dataType": "Object",
+                    "optional": true,
+                    "objectRestrictions": {
+                      "values": {
+                        "system": {
+                          "dataType": "String"
+                        },
+                        "index": {
+                          "dataType": "Integer"
+                        }
+                      }
+                    }
+                  },
+                  "namedColor": {
+                    "dataType": "Object",
+                    "optional": true,
+                    "objectRestrictions": {
+                      "values": {
+                        "catalog": {
+                          "dataType": "String"
+                        },
+                        "name": {
+                          "dataType": "String"
+                        }
+                      }
+                    }
+                  },
+                  "kind": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "Foreground"
+                      ]
+                    },
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "ifccad::entity::opacity": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "mode": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "ByLayer",
+                  "ByBlock",
+                  "Explicit"
+                ]
+              }
+            },
+            "value": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "ifccad::entity::linePattern": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "mode": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "ByLayer",
+                  "ByBlock",
+                  "Explicit"
+                ]
+              }
+            },
+            "value": {
+              "dataType": "Reference",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "ifccad::entity::lineWeight": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "mode": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "ByLayer",
+                  "ByBlock",
+                  "Explicit"
+                ]
+              }
+            },
+            "value": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "ifccad::layer::name": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "ifccad::layer::visible": {
+      "value": {
+        "dataType": "Boolean"
+      }
+    },
+    "ifccad::layer::frozen": {
+      "value": {
+        "dataType": "Boolean"
+      }
+    },
+    "ifccad::layer::locked": {
+      "value": {
+        "dataType": "Boolean"
+      }
+    },
+    "ifccad::layer::plottable": {
+      "value": {
+        "dataType": "Boolean"
+      }
+    },
+    "ifccad::layer::frozenInNewViewports": {
+      "value": {
+        "dataType": "Boolean"
+      }
+    },
+    "ifccad::layer::description": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "ifccad::layer::plotStyle": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "kind": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "Normal",
+                  "Named"
+                ]
+              }
+            },
+            "name": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "ifccad::layer::color": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "rgb": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 3,
+                "max": 3,
+                "value": {
+                  "dataType": "Integer"
+                }
+              },
+              "optional": true
+            },
+            "indexedColor": {
+              "dataType": "Object",
+              "optional": true,
+              "objectRestrictions": {
+                "values": {
+                  "system": {
+                    "dataType": "String"
+                  },
+                  "index": {
+                    "dataType": "Integer"
+                  }
+                }
+              }
+            },
+            "namedColor": {
+              "dataType": "Object",
+              "optional": true,
+              "objectRestrictions": {
+                "values": {
+                  "catalog": {
+                    "dataType": "String"
+                  },
+                  "name": {
+                    "dataType": "String"
+                  }
+                }
+              }
+            },
+            "kind": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "Foreground"
+                ]
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "ifccad::layer::opacity": {
+      "value": {
+        "dataType": "Real"
+      }
+    },
+    "ifccad::layer::linePattern": {
+      "value": {
+        "dataType": "Reference"
+      }
+    },
+    "ifccad::layer::lineWeight": {
+      "value": {
+        "dataType": "Real"
+      }
+    },
+    "ifccad::attribute::detachedIdentity": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "path": {
+              "dataType": "String"
+            },
+            "childKey": {
+              "dataType": "String"
+            }
+          }
+        }
+      }
+    },
+    "ifccad::transform::factors": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "xAxis": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 3,
+                "max": 3,
+                "value": {
+                  "dataType": "Real"
+                }
+              }
+            },
+            "yAxis": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 3,
+                "max": 3,
+                "value": {
+                  "dataType": "Real"
+                }
+              }
+            },
+            "rotation": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "scale": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 3,
+                "max": 3,
+                "value": {
+                  "dataType": "Real"
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "ifccad::transform::roundoff": {
+      "value": {
+        "dataType": "Array",
+        "arrayRestrictions": {
+          "min": 1,
+          "value": {
+            "dataType": "Object",
+            "objectRestrictions": {
+              "values": {
+                "index": {
+                  "dataType": "Integer"
+                },
+                "computed": {
+                  "dataType": "Real"
+                },
+                "original": {
+                  "dataType": "Real"
+                }
+              }
             }
           }
         }

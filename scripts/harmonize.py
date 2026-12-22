@@ -183,7 +183,7 @@ def main():
         schrijf(ROOT / "schemas/openaec.ifcx", superschema)
         return 0
     schrijf(ROOT / "dist/openaec.ifcx", superschema, compact=True)
-    for naam in ("voorbeeld", "heiwerk"):
+    for naam in ("voorbeeld", "heiwerk", "ifccad-huis", "ifccad-blokattributen"):
         voorbeeld = lees(ROOT / f"examples/{naam}.ifcx")
         voorbeeld["imports"] = [{"uri": RELEASE_URL.format(args.versie)}]
         schrijf(ROOT / f"dist/{naam}.ifcx", voorbeeld)

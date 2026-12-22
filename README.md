@@ -19,7 +19,7 @@ en [upstream](upstream/) samen in [`openaec.ifcx`](schemas/openaec.ifcx).
 | [parts](parts/) | De gedeelde begrippen per domein, en per tool een bestand `<reponaam>.ifcx`. Hier schrijf je. |
 | [schemas](schemas/) | Het superschema en het harmonisatierapport. Gegenereerd, niet met de hand aanpassen. |
 | [upstream](upstream/) | De schema's van buitenaf waar we op bouwen: IFC en USD. |
-| [examples](examples/) | `voorbeeld.ifcx` (wand, hoeveelheid en planning), `heiwerk.ifcx` (planning en begroting op hetzelfde werk) en `ifccad-huis.ifcx` (tekening). |
+| [examples](examples/) | `voorbeeld.ifcx` (wand, hoeveelheid en planning), `heiwerk.ifcx` (planning en begroting op hetzelfde werk) en de [twee IFCCAD-tekeningen](parts/IFCCAD.md#voorbeelden). |
 
 De definities kunnen per week veranderen. In [WIJZIGINGEN.md](WIJZIGINGEN.md)
 lees je wat er per release verandert en wat jouw tool daarvoor moet doen.
@@ -108,8 +108,12 @@ Elk IFCX-bestand dat een tool opslaat, legt de schemaversie vast in `imports`:
 Elke tool toont welke schemaversie hij gebruikt, en in de details van het
 openvenster de versie van het gekozen bestand.
 
+In de twee IFCCAD-voorbeelden in de broncode verwijst `imports` naar het
+ontwikkelschema van deze checkout. De weekrelease vervangt die verwijzing
+door de URL van het bijbehorende `openaec.ifcx`.
+
 ## Licentie
 
 [MPL-2.0](LICENSE). De bestanden in `upstream/` zijn van buildingSMART en
-OpenUSD en houden hun eigen licentie. `parts/ifccad.ifcx` en
-`examples/ifccad-huis.ifcx` komen uit [ifccad](https://github.com/OpenAEC-Foundation/ifccad).
+OpenUSD en houden hun eigen licentie. Het CAD-schema en de
+CAD-voorbeelden zijn gebaseerd op [IFCCAD](https://github.com/OpenAEC-Foundation/ifccad).

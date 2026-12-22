@@ -4,6 +4,28 @@ Een tool gebruikt een vaste schemaversie. Bestaande bestanden blijven dus geldig
 stappen hieronder horen bij het overstappen op de genoemde versie. Blijf de oude namen
 lezen.
 
+## Volgende weekrelease
+
+### IFCCAD
+
+Deze versie verandert de opbouw van CAD-tekeningen. Gebruik voor oudere
+bestanden het oorspronkelijk opgegeven schema en de bijbehorende lezer.
+Alleen de import vervangen is geen conversie.
+
+- Gebruik de schemarelease uit `imports` in plaats van `ifccad::drawing.profileVersion`.
+  Numerieke objectpaden en uitgiftetellers maken plaats voor UUID's.
+- Vervang `ifccad::entity` en `ifccad::layer` door afzonderlijke eigenschappen.
+  Gebruik `usd::xformop` voor de plaatsing en `inherits.block` voor een instantie.
+  Leg de volgorde afzonderlijk vast in `ifccad::drawOrder` en `ifccad::attributeOrder`.
+- De vorm van `ifccad::text`, `ifccad::mText`, `ifccad::attributeDefinition`
+  en `ifccad::blockAttribute` verandert. Tekstinhoud, opmaak en kenmerken van
+  blockattributen krijgen afzonderlijke definities. De tekeningen in de
+  release laten de nieuwe vorm zien.
+- Nieuw zijn `ifccad::geom::mesh`, `ifccad::image` en externe bronnen van
+  het type `image`. Ondersteuning in de lezers volgt per toepassing.
+
+Zie [de CAD-afspraken en voorbeelden](parts/IFCCAD.md) voor de omzetting.
+
 ## 2026.52.1
 
 - Gedeelde begrippen staan per domein. De namen zijn gelijk gebleven, behalve hieronder.

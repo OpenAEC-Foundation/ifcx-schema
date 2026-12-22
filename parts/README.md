@@ -19,6 +19,12 @@ de definitie van de release. Neem die definities bij voorkeur niet ook op in `sc
 toch een afwijkende, dan gaat een lezer uit van de release en weigert hij het bestand niet. In
 `schemas` horen alleen de namen die de release nog niet heeft.
 
+## CAD-tekeningen
+
+[IFCCAD](IFCCAD.md) beschrijft de afspraken over objectpaden, tekenvolgorde,
+lagen, blocks en tekst. De definities staan in [ifccad.ifcx](ifccad.ifcx).
+Voor een bestand met deze opbouw heeft een lezer de bijbehorende schemaversie nodig.
+
 ## Sparing (`openaec::opening`)
 
 - `host` is het element waar de sparing in zit, `fills` wat erin komt. `fills` mag leeg

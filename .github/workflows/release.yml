@@ -31,5 +31,6 @@ jobs:
           versie="$week.$patch"
           python3 scripts/harmonize.py --versie "$versie" | tee dist-rapport.md
           gh release create "v$versie" dist/openaec.ifcx dist/voorbeeld.ifcx dist/heiwerk.ifcx \
+            dist/ifccad-huis.ifcx dist/ifccad-blokattributen.ifcx \
             --target "$GITHUB_SHA" --title "IFCX-schema $versie" \
             --notes-file dist-rapport.md --generate-notes
