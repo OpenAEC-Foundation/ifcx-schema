@@ -44,6 +44,51 @@
             "client": {
               "dataType": "String",
               "optional": true
+            },
+            "contact": {
+              "dataType": "Object",
+              "optional": true,
+              "objectRestrictions": {
+                "values": {
+                  "addressLines": {
+                    "dataType": "Array",
+                    "optional": true,
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "String"
+                      }
+                    }
+                  },
+                  "postalCode": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "town": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "country": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "phone": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "email": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "website": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "logo": {
+              "dataType": "String",
+              "optional": true
             }
           }
         }

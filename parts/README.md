@@ -70,6 +70,32 @@ dat zien: twee taken van drie palen, en een post voor alle zes.
 `openaec::links` blijft bestaan voor bestaande bestanden. Gebruik het niet voor nieuwe
 koppelingen tussen tools.
 
+## Planning (`openaec::planning`)
+
+Een planning staat helemaal in deze begrippen. Een tool zet er alleen naast wat geen
+andere tool nodig heeft, in zijn eigen deel.
+
+- Een duur is een ISO 8601-duur in dagen (`P3D`) of in minuten (`PT90M`), met een
+  minteken als hij negatief is. Bij `WORKTIME` is het werktijd, bij `ELAPSEDTIME` gewone
+  tijd met dagen van 24 uur. Het type staat in `durationType` voor de duren van een taak,
+  in `lagDurationType` voor `timeLag` en in `levelingDelayType` voor `levelingDelay`.
+  Het werk van een toewijzing (`plannedWork`, `actualWork`, `remainingWork`) is een
+  hoeveelheid werk in minuten.
+- Een moment is lokale tijd van het project, zonder tijdzone: `2027-06-01` of
+  `2027-06-01T07:30`. Met alleen een datum gaat het over de hele dag. Een taak van 1 tot
+  en met 2 juni heeft dus `earlyStart` `2027-06-01` en `earlyFinish` `2027-06-02`.
+- `start` en `endExclusive` van een taak zijn hele dagen, voor wie alleen een balk tekent.
+  `endExclusive` is de dag na de laatste dag. Ze volgen uit de momenten. Moet een taak
+  later beginnen, zet dan `constraint` op `SNET` met die datum.
+- `timeLagRatio` is een lag als deel van de duur van de voorganger: `0.25` is 25 %. Een
+  relatie heeft `timeLag` of `timeLagRatio`, niet allebei.
+
+## Projectgegevens (`openaec::project::metadata`)
+
+`contact` en `logo` horen bij de organisatie in `organization`: haar adres en
+contactgegevens, en haar logo als data-URL (`data:image/png;base64,…` of
+`data:image/jpeg;base64,…`).
+
 ## Gegevens uit IFC4 (`openaec::ifc4::element`)
 
 Voor wie een element uit IFC4 zonder verlies wil meenemen. `propertySets` en

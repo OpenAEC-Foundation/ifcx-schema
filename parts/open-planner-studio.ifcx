@@ -16,19 +16,12 @@
             "formatVersion": {
               "dataType": "String"
             },
-            "name": {
-              "dataType": "String"
-            },
-            "description": {
-              "dataType": "String",
-              "optional": true
-            },
-            "calendar": {
-              "dataType": "Reference"
-            },
             "projectId": {
               "dataType": "String",
               "optional": true
+            },
+            "project": {
+              "dataType": "String"
             },
             "startDate": {
               "dataType": "String",
@@ -37,83 +30,6 @@
             "endDate": {
               "dataType": "String",
               "optional": true
-            },
-            "createdAt": {
-              "dataType": "String",
-              "optional": true
-            },
-            "modifiedAt": {
-              "dataType": "String",
-              "optional": true
-            },
-            "author": {
-              "dataType": "String",
-              "optional": true
-            },
-            "company": {
-              "dataType": "String",
-              "optional": true
-            },
-            "contact": {
-              "dataType": "Object",
-              "optional": true,
-              "objectRestrictions": {
-                "values": {
-                  "addressLines": {
-                    "dataType": "Array",
-                    "optional": true,
-                    "arrayRestrictions": {
-                      "value": {
-                        "dataType": "String"
-                      }
-                    }
-                  },
-                  "postalCode": {
-                    "dataType": "String",
-                    "optional": true
-                  },
-                  "town": {
-                    "dataType": "String",
-                    "optional": true
-                  },
-                  "country": {
-                    "dataType": "String",
-                    "optional": true
-                  },
-                  "phone": {
-                    "dataType": "String",
-                    "optional": true
-                  },
-                  "email": {
-                    "dataType": "String",
-                    "optional": true
-                  },
-                  "website": {
-                    "dataType": "String",
-                    "optional": true
-                  }
-                }
-              }
-            },
-            "logo": {
-              "dataType": "Object",
-              "optional": true,
-              "objectRestrictions": {
-                "values": {
-                  "mime": {
-                    "dataType": "Enum",
-                    "enumRestrictions": {
-                      "options": [
-                        "image/png",
-                        "image/jpeg"
-                      ]
-                    }
-                  },
-                  "data": {
-                    "dataType": "String"
-                  }
-                }
-              }
             },
             "ifcSchema": {
               "dataType": "Enum",
@@ -139,10 +55,6 @@
                   "hours"
                 ]
               }
-            },
-            "statusDate": {
-              "dataType": "String",
-              "optional": true
             },
             "timeModel": {
               "dataType": "String",
@@ -549,105 +461,6 @@
                 }
               }
             },
-            "activityCodeTypes": {
-              "dataType": "Array",
-              "optional": true,
-              "arrayRestrictions": {
-                "value": {
-                  "dataType": "Object",
-                  "objectRestrictions": {
-                    "values": {
-                      "id": {
-                        "dataType": "String"
-                      },
-                      "name": {
-                        "dataType": "String"
-                      },
-                      "values": {
-                        "dataType": "Array",
-                        "arrayRestrictions": {
-                          "value": {
-                            "dataType": "Object",
-                            "objectRestrictions": {
-                              "values": {
-                                "id": {
-                                  "dataType": "String"
-                                },
-                                "code": {
-                                  "dataType": "String"
-                                },
-                                "description": {
-                                  "dataType": "String",
-                                  "optional": true
-                                },
-                                "color": {
-                                  "dataType": "String",
-                                  "optional": true
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "customFieldDefs": {
-              "dataType": "Array",
-              "optional": true,
-              "arrayRestrictions": {
-                "value": {
-                  "dataType": "Object",
-                  "objectRestrictions": {
-                    "values": {
-                      "id": {
-                        "dataType": "String"
-                      },
-                      "name": {
-                        "dataType": "String"
-                      },
-                      "type": {
-                        "dataType": "Enum",
-                        "enumRestrictions": {
-                          "options": [
-                            "text",
-                            "number",
-                            "integer",
-                            "cost",
-                            "date",
-                            "boolean"
-                          ]
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "customTaskTypes": {
-              "dataType": "Array",
-              "optional": true,
-              "arrayRestrictions": {
-                "value": {
-                  "dataType": "Object",
-                  "objectRestrictions": {
-                    "values": {
-                      "id": {
-                        "dataType": "String"
-                      },
-                      "name": {
-                        "dataType": "String"
-                      },
-                      "color": {
-                        "dataType": "String"
-                      }
-                    }
-                  }
-                }
-              }
-            },
             "activeBaseline": {
               "dataType": "Reference",
               "optional": true
@@ -699,255 +512,6 @@
             "id": {
               "dataType": "String",
               "optional": true
-            },
-            "name": {
-              "dataType": "String"
-            },
-            "description": {
-              "dataType": "String",
-              "optional": true
-            },
-            "shift": {
-              "dataType": "Enum",
-              "optional": true,
-              "enumRestrictions": {
-                "options": [
-                  "FIRST",
-                  "SECOND",
-                  "THIRD",
-                  "USERDEFINED"
-                ]
-              }
-            },
-            "holidays": {
-              "dataType": "Array",
-              "optional": true,
-              "arrayRestrictions": {
-                "value": {
-                  "dataType": "Object",
-                  "objectRestrictions": {
-                    "values": {
-                      "name": {
-                        "dataType": "String"
-                      },
-                      "start": {
-                        "dataType": "DateTime"
-                      },
-                      "end": {
-                        "dataType": "DateTime",
-                        "optional": true
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "workDays": {
-              "dataType": "Array",
-              "arrayRestrictions": {
-                "value": {
-                  "dataType": "Integer"
-                }
-              }
-            },
-            "workStartHour": {
-              "dataType": "Real"
-            },
-            "workEndHour": {
-              "dataType": "Real"
-            },
-            "hoursPerDay": {
-              "dataType": "Real"
-            },
-            "simpleBreakStartMinute": {
-              "dataType": "Real",
-              "optional": true
-            },
-            "simpleBreakDurationMinutes": {
-              "dataType": "Real",
-              "optional": true
-            },
-            "workTime": {
-              "dataType": "Object",
-              "optional": true,
-              "objectRestrictions": {
-                "values": {
-                  "byWeekday": {
-                    "dataType": "Object",
-                    "objectRestrictions": {
-                      "values": {
-                        "1": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "value": {
-                              "dataType": "Object",
-                              "objectRestrictions": {
-                                "values": {
-                                  "start": {
-                                    "dataType": "Real"
-                                  },
-                                  "end": {
-                                    "dataType": "Real"
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        },
-                        "2": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "value": {
-                              "dataType": "Object",
-                              "objectRestrictions": {
-                                "values": {
-                                  "start": {
-                                    "dataType": "Real"
-                                  },
-                                  "end": {
-                                    "dataType": "Real"
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        },
-                        "3": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "value": {
-                              "dataType": "Object",
-                              "objectRestrictions": {
-                                "values": {
-                                  "start": {
-                                    "dataType": "Real"
-                                  },
-                                  "end": {
-                                    "dataType": "Real"
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        },
-                        "4": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "value": {
-                              "dataType": "Object",
-                              "objectRestrictions": {
-                                "values": {
-                                  "start": {
-                                    "dataType": "Real"
-                                  },
-                                  "end": {
-                                    "dataType": "Real"
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        },
-                        "5": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "value": {
-                              "dataType": "Object",
-                              "objectRestrictions": {
-                                "values": {
-                                  "start": {
-                                    "dataType": "Real"
-                                  },
-                                  "end": {
-                                    "dataType": "Real"
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        },
-                        "6": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "value": {
-                              "dataType": "Object",
-                              "objectRestrictions": {
-                                "values": {
-                                  "start": {
-                                    "dataType": "Real"
-                                  },
-                                  "end": {
-                                    "dataType": "Real"
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        },
-                        "7": {
-                          "dataType": "Array",
-                          "arrayRestrictions": {
-                            "value": {
-                              "dataType": "Object",
-                              "objectRestrictions": {
-                                "values": {
-                                  "start": {
-                                    "dataType": "Real"
-                                  },
-                                  "end": {
-                                    "dataType": "Real"
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "workingExceptions": {
-              "dataType": "Array",
-              "optional": true,
-              "arrayRestrictions": {
-                "value": {
-                  "dataType": "Object",
-                  "objectRestrictions": {
-                    "values": {
-                      "name": {
-                        "dataType": "String"
-                      },
-                      "startDate": {
-                        "dataType": "DateTime"
-                      },
-                      "endDate": {
-                        "dataType": "DateTime"
-                      },
-                      "bands": {
-                        "dataType": "Array",
-                        "optional": true,
-                        "arrayRestrictions": {
-                          "value": {
-                            "dataType": "Object",
-                            "objectRestrictions": {
-                              "values": {
-                                "start": {
-                                  "dataType": "Real"
-                                },
-                                "end": {
-                                  "dataType": "Real"
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
             },
             "generation": {
               "dataType": "Object",
@@ -1109,299 +673,39 @@
               "dataType": "String",
               "optional": true
             },
-            "name": {
-              "dataType": "String"
-            },
-            "description": {
-              "dataType": "String",
-              "optional": true
-            },
-            "wbsCode": {
-              "dataType": "String",
-              "optional": true
-            },
-            "taskType": {
-              "dataType": "Enum",
-              "enumRestrictions": {
-                "options": [
-                  "CONSTRUCTION",
-                  "INSTALLATION",
-                  "DEMOLITION",
-                  "LOGISTIC",
-                  "ATTENDANCE",
-                  "MOVE",
-                  "RENOVATION",
-                  "MAINTENANCE",
-                  "USERDEFINED"
-                ]
-              }
-            },
-            "isMilestone": {
-              "dataType": "Boolean",
-              "optional": true
-            },
-            "priority": {
-              "dataType": "Integer",
-              "optional": true
-            },
-            "parent": {
-              "dataType": "Reference",
-              "optional": true
-            },
-            "place": {
-              "dataType": "Integer",
-              "optional": true
-            },
-            "durationType": {
+            "durationUnit": {
               "dataType": "Enum",
               "optional": true,
               "enumRestrictions": {
                 "options": [
-                  "WORKTIME",
-                  "ELAPSEDTIME"
+                  "days",
+                  "hours"
                 ]
               }
             },
-            "completion": {
+            "scheduleDuration": {
               "dataType": "Real",
               "optional": true
             },
-            "time": {
-              "dataType": "Object",
-              "objectRestrictions": {
-                "values": {
-                  "durationUnit": {
-                    "dataType": "Enum",
-                    "enumRestrictions": {
-                      "options": [
-                        "days",
-                        "hours"
-                      ]
-                    }
-                  },
-                  "scheduleDuration": {
-                    "dataType": "Real",
-                    "optional": true
-                  },
-                  "durationMinutes": {
-                    "dataType": "Real",
-                    "optional": true
-                  },
-                  "scheduleStart": {
-                    "dataType": "String"
-                  },
-                  "scheduleFinish": {
-                    "dataType": "String"
-                  },
-                  "resume": {
-                    "dataType": "String",
-                    "optional": true
-                  },
-                  "stop": {
-                    "dataType": "String",
-                    "optional": true
-                  },
-                  "earlyStart": {
-                    "dataType": "String"
-                  },
-                  "earlyFinish": {
-                    "dataType": "String"
-                  },
-                  "lateStart": {
-                    "dataType": "String"
-                  },
-                  "lateFinish": {
-                    "dataType": "String"
-                  },
-                  "freeFloat": {
-                    "dataType": "Real"
-                  },
-                  "totalFloat": {
-                    "dataType": "Real"
-                  },
-                  "totalFloatMinutes": {
-                    "dataType": "Real",
-                    "optional": true
-                  },
-                  "freeFloatMinutes": {
-                    "dataType": "Real",
-                    "optional": true
-                  },
-                  "isCritical": {
-                    "dataType": "Boolean"
-                  },
-                  "actualStart": {
-                    "dataType": "String",
-                    "optional": true
-                  },
-                  "actualFinish": {
-                    "dataType": "String",
-                    "optional": true
-                  },
-                  "actualDuration": {
-                    "dataType": "Real",
-                    "optional": true
-                  },
-                  "remainingTime": {
-                    "dataType": "Real",
-                    "optional": true
-                  },
-                  "remainingMinutes": {
-                    "dataType": "Real",
-                    "optional": true
-                  }
-                }
-              }
-            },
-            "milestoneKind": {
-              "dataType": "Enum",
-              "optional": true,
-              "enumRestrictions": {
-                "options": [
-                  "START",
-                  "FINISH"
-                ]
-              }
-            },
-            "mandatory": {
-              "dataType": "Boolean",
+            "durationMinutes": {
+              "dataType": "Real",
               "optional": true
             },
-            "isSummary": {
-              "dataType": "Boolean",
+            "remainingTime": {
+              "dataType": "Real",
               "optional": true
             },
-            "manuallyScheduled": {
-              "dataType": "Boolean",
+            "remainingMinutes": {
+              "dataType": "Real",
               "optional": true
             },
-            "calendar": {
-              "dataType": "Reference",
+            "totalFloatMinutes": {
+              "dataType": "Real",
               "optional": true
             },
-            "timephasedContours": {
-              "dataType": "Array",
-              "optional": true,
-              "arrayRestrictions": {
-                "value": {
-                  "dataType": "Object",
-                  "objectRestrictions": {
-                    "values": {
-                      "resourceUid": {
-                        "dataType": "Real",
-                        "optional": true
-                      },
-                      "resourceId": {
-                        "dataType": "String",
-                        "optional": true
-                      },
-                      "periods": {
-                        "dataType": "Array",
-                        "arrayRestrictions": {
-                          "value": {
-                            "dataType": "Object",
-                            "objectRestrictions": {
-                              "values": {
-                                "afterMinutes": {
-                                  "dataType": "Real"
-                                },
-                                "minutes": {
-                                  "dataType": "Real"
-                                },
-                                "workMinutes": {
-                                  "dataType": "Real"
-                                },
-                                "kind": {
-                                  "dataType": "Enum",
-                                  "enumRestrictions": {
-                                    "options": [
-                                      "actual",
-                                      "remaining"
-                                    ]
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "unrecorded": {
-              "dataType": "Array",
-              "optional": true,
-              "arrayRestrictions": {
-                "value": {
-                  "dataType": "Enum",
-                  "enumRestrictions": {
-                    "options": [
-                      "earlyStart",
-                      "earlyFinish",
-                      "lateStart",
-                      "lateFinish",
-                      "freeFloat",
-                      "totalFloat",
-                      "isCritical",
-                      "scheduleStart",
-                      "scheduleFinish"
-                    ]
-                  }
-                }
-              }
-            },
-            "customTaskTypeId": {
-              "dataType": "String",
+            "freeFloatMinutes": {
+              "dataType": "Real",
               "optional": true
-            },
-            "activityCodes": {
-              "dataType": "Array",
-              "optional": true,
-              "arrayRestrictions": {
-                "value": {
-                  "dataType": "Object",
-                  "objectRestrictions": {
-                    "values": {
-                      "type": {
-                        "dataType": "String"
-                      },
-                      "value": {
-                        "dataType": "String"
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "customFields": {
-              "dataType": "Array",
-              "optional": true,
-              "arrayRestrictions": {
-                "value": {
-                  "dataType": "Object",
-                  "objectRestrictions": {
-                    "values": {
-                      "field": {
-                        "dataType": "String"
-                      },
-                      "text": {
-                        "dataType": "String",
-                        "optional": true
-                      },
-                      "number": {
-                        "dataType": "Real",
-                        "optional": true
-                      },
-                      "boolean": {
-                        "dataType": "Boolean",
-                        "optional": true
-                      }
-                    }
-                  }
-                }
-              }
             },
             "constraint": {
               "dataType": "Object",
@@ -1461,39 +765,11 @@
                 }
               }
             },
-            "deadline": {
-              "dataType": "String",
-              "optional": true
-            },
-            "isHammock": {
-              "dataType": "Boolean",
-              "optional": true
-            },
-            "workRule": {
-              "dataType": "Enum",
-              "optional": true,
-              "enumRestrictions": {
-                "options": [
-                  "FIXED_DURATION_RATE",
-                  "FIXED_DURATION_WORK",
-                  "FIXED_WORK",
-                  "FIXED_RATE"
-                ]
-              }
-            },
-            "levelingDelay": {
-              "dataType": "Integer",
-              "optional": true
-            },
             "levelingDelayMinutes": {
               "dataType": "Integer",
               "optional": true
             },
-            "levelingDelayElapsed": {
-              "dataType": "Boolean",
-              "optional": true
-            },
-            "splitGaps": {
+            "timephasedContours": {
               "dataType": "Array",
               "optional": true,
               "arrayRestrictions": {
@@ -1501,20 +777,42 @@
                   "dataType": "Object",
                   "objectRestrictions": {
                     "values": {
-                      "afterMinutes": {
-                        "dataType": "Real"
+                      "resourceUid": {
+                        "dataType": "Real",
+                        "optional": true
                       },
-                      "gapMinutes": {
-                        "dataType": "Real"
+                      "resourceId": {
+                        "dataType": "String",
+                        "optional": true
                       },
-                      "source": {
-                        "dataType": "Enum",
-                        "optional": true,
-                        "enumRestrictions": {
-                          "options": [
-                            "leveling",
-                            "user"
-                          ]
+                      "periods": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Object",
+                            "objectRestrictions": {
+                              "values": {
+                                "afterMinutes": {
+                                  "dataType": "Real"
+                                },
+                                "minutes": {
+                                  "dataType": "Real"
+                                },
+                                "workMinutes": {
+                                  "dataType": "Real"
+                                },
+                                "kind": {
+                                  "dataType": "Enum",
+                                  "enumRestrictions": {
+                                    "options": [
+                                      "actual",
+                                      "remaining"
+                                    ]
+                                  }
+                                }
+                              }
+                            }
+                          }
                         }
                       }
                     }
@@ -1553,24 +851,24 @@
                 }
               }
             },
-            "notes": {
+            "unrecorded": {
               "dataType": "Array",
               "optional": true,
               "arrayRestrictions": {
                 "value": {
-                  "dataType": "Object",
-                  "objectRestrictions": {
-                    "values": {
-                      "id": {
-                        "dataType": "String"
-                      },
-                      "text": {
-                        "dataType": "String"
-                      },
-                      "done": {
-                        "dataType": "Boolean"
-                      }
-                    }
+                  "dataType": "Enum",
+                  "enumRestrictions": {
+                    "options": [
+                      "earlyStart",
+                      "earlyFinish",
+                      "lateStart",
+                      "lateFinish",
+                      "freeFloat",
+                      "totalFloat",
+                      "isCritical",
+                      "scheduleStart",
+                      "scheduleFinish"
+                    ]
                   }
                 }
               }
@@ -1751,33 +1049,6 @@
               "dataType": "String",
               "optional": true
             },
-            "predecessor": {
-              "dataType": "Reference"
-            },
-            "successor": {
-              "dataType": "Reference"
-            },
-            "type": {
-              "dataType": "Enum",
-              "enumRestrictions": {
-                "options": [
-                  "FINISH_START",
-                  "START_START",
-                  "FINISH_FINISH",
-                  "START_FINISH"
-                ]
-              }
-            },
-            "lagUnit": {
-              "dataType": "Enum",
-              "optional": true,
-              "enumRestrictions": {
-                "options": [
-                  "WORKTIME",
-                  "ELAPSEDTIME"
-                ]
-              }
-            },
             "lag": {
               "dataType": "Object",
               "optional": true,
@@ -1816,38 +1087,6 @@
               "dataType": "String",
               "optional": true
             },
-            "name": {
-              "dataType": "String"
-            },
-            "type": {
-              "dataType": "Enum",
-              "enumRestrictions": {
-                "options": [
-                  "LABOR",
-                  "EQUIPMENT",
-                  "MATERIAL",
-                  "SUBCONTRACTOR",
-                  "CREW",
-                  "COST"
-                ]
-              }
-            },
-            "description": {
-              "dataType": "String",
-              "optional": true
-            },
-            "maxUnits": {
-              "dataType": "Real",
-              "optional": true
-            },
-            "costPerHour": {
-              "dataType": "Real",
-              "optional": true
-            },
-            "calendar": {
-              "dataType": "Reference",
-              "optional": true
-            },
             "availabilitySteps": {
               "dataType": "Array",
               "optional": true,
@@ -1866,14 +1105,6 @@
                   }
                 }
               }
-            },
-            "unitOfMeasure": {
-              "dataType": "String",
-              "optional": true
-            },
-            "parent": {
-              "dataType": "Reference",
-              "optional": true
             },
             "color": {
               "dataType": "String",
@@ -1913,67 +1144,12 @@
               "dataType": "String",
               "optional": true
             },
-            "task": {
-              "dataType": "Reference"
-            },
-            "resource": {
-              "dataType": "Reference"
-            },
-            "unitsPerDay": {
-              "dataType": "Real",
-              "optional": true
-            },
-            "plannedUnitsPerDay": {
-              "dataType": "Real",
-              "optional": true
-            },
-            "curve": {
-              "dataType": "Enum",
-              "optional": true,
-              "enumRestrictions": {
-                "options": [
-                  "UNIFORM",
-                  "FRONT_LOADED",
-                  "BACK_LOADED",
-                  "BELL",
-                  "EARLY_PEAK",
-                  "LATE_PEAK",
-                  "DOUBLE_PEAK",
-                  "TURTLE"
-                ]
-              }
-            },
-            "curveValues": {
-              "dataType": "Array",
-              "optional": true,
-              "arrayRestrictions": {
-                "value": {
-                  "dataType": "Real"
-                }
-              }
-            },
             "workWindowStart": {
               "dataType": "String",
               "optional": true
             },
             "workWindowFinish": {
               "dataType": "String",
-              "optional": true
-            },
-            "plannedWorkMinutes": {
-              "dataType": "Real",
-              "optional": true
-            },
-            "actualWorkMinutes": {
-              "dataType": "Real",
-              "optional": true
-            },
-            "remainingWorkMinutes": {
-              "dataType": "Real",
-              "optional": true
-            },
-            "costAmount": {
-              "dataType": "Real",
               "optional": true
             }
           }
@@ -1993,14 +1169,42 @@
               "dataType": "String",
               "optional": true
             },
-            "name": {
-              "dataType": "String"
+            "projectEnd": {
+              "dataType": "String",
+              "optional": true
             },
-            "createdAt": {
-              "dataType": "String"
+            "rowSources": {
+              "dataType": "Array",
+              "optional": true,
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "task": {
+                        "dataType": "Reference",
+                        "optional": true
+                      },
+                      "removedTask": {
+                        "dataType": "String",
+                        "optional": true
+                      },
+                      "sourceTaskId": {
+                        "dataType": "String",
+                        "optional": true
+                      },
+                      "sourceTaskCode": {
+                        "dataType": "String",
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              }
             },
             "tasks": {
               "dataType": "Array",
+              "optional": true,
               "arrayRestrictions": {
                 "value": {
                   "dataType": "Object",
@@ -2068,12 +1272,6 @@
                   }
                 }
               }
-            },
-            "projectEnd": {
-              "dataType": "String"
-            },
-            "projectDuration": {
-              "dataType": "Real"
             }
           }
         }
