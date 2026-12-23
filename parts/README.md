@@ -111,9 +111,10 @@ andere tool nodig heeft, in zijn eigen deel.
 - Een taak zonder `parent` noemt in `schedule` het werkschema waar ze bij hoort. Een taak
   met een ouder hoort bij het werkschema van haar ouder.
 - Een baseline noemt in `workplan` het werkplan waar ze bij hoort.
-- Heeft het bestand één werkschema, dan hoort een taak zonder `schedule` daarbij, en een
-  baseline zonder `workplan` bij dat werkplan. Zijn er meer, dan hoort ze bij geen
-  planning. Een lezer toont haar apart en kiest niet zelf een planning.
+- Heeft het bestand één werkschema, dan hoort een taak zonder ouder en zonder `schedule`
+  daarbij. Heeft het één werkplan, dan hoort een baseline zonder `workplan` daarbij. Zijn er
+  meer, dan hoort ze bij geen planning. Een lezer toont haar apart en kiest niet zelf een
+  planning.
 - Een `sequence` mag taken van verschillende planningen verbinden. Een tool die één
   planning opent, toont de taak van de andere planning met haar momenten en bewaart de
   relatie.
@@ -138,8 +139,8 @@ andere tool nodig heeft, in zijn eigen deel.
 - `start` en `endExclusive` zijn hele dagen, voor wie alleen een balk tekent.
   `endExclusive` is de dag na de laatste dag. Ze volgen uit de momenten. Moet een taak
   later beginnen, zet dan `constraint` op `SNET` met die datum.
-- `place` is de plaats van de taak onder haar ouder, geteld vanaf 0. Zonder `place` geldt
-  de volgorde in het bestand.
+- `place` is de plaats van de taak onder haar ouder, geteld vanaf 0. Bij een taak zonder
+  ouder telt elke planning apart. Zonder `place` geldt de volgorde in het bestand.
 - In `splits` is `after` de tijd vanaf het begin van de taak tot de onderbreking, met de
   onderbrekingen ervoor meegeteld. `gap` is hoe lang de onderbreking duurt. Beide zijn
   werktijd op de kalender van de taak.
