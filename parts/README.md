@@ -104,6 +104,22 @@ koppelingen tussen tools.
 Een planning staat helemaal in deze begrippen. Een tool zet er alleen naast wat geen
 andere tool nodig heeft, in zijn eigen deel.
 
+**Meer planningen in een bestand**
+
+- Een planning is een `workplan` met een `schedule` dat ernaar verwijst. Een bestand kan
+  meer planningen bevatten, bijvoorbeeld een per ploeg.
+- Een taak zonder `parent` noemt in `schedule` het werkschema waar ze bij hoort. Een taak
+  met een ouder hoort bij het werkschema van haar ouder.
+- Een baseline noemt in `workplan` het werkplan waar ze bij hoort.
+- Heeft het bestand één werkschema, dan hoort een taak zonder `schedule` daarbij, en een
+  baseline zonder `workplan` bij dat werkplan. Zijn er meer, dan hoort ze bij geen
+  planning. Een lezer toont haar apart en kiest niet zelf een planning.
+- Een `sequence` mag taken van verschillende planningen verbinden. Een tool die één
+  planning opent, toont de taak van de andere planning met haar momenten en bewaart de
+  relatie.
+- Een toewijzing hoort bij de planning van haar taak. Kalenders en resources horen bij
+  geen planning in het bijzonder: meer planningen kunnen dezelfde gebruiken.
+
 **Duur en moment**
 
 - Een duur is een ISO 8601-duur in dagen (`P3D`) of in minuten (`PT90M`), met een
