@@ -147,6 +147,10 @@ Te doen in Open BIM Suite. Blijf de oude vorm lezen.
 - Gedeelde begrippen staan per domein. De namen zijn gelijk gebleven, behalve hieronder.
 - De officiële IFC-eigenschappen (`prop@v5a`) staan in `upstream/`.
 - `openaec::planning::activity` is de definitie van Open Planner Studio.
+  De definitie uit 2026.52.0 past daar niet bij: `predecessor` en `status` zijn vervallen,
+  `name` en `predefinedType` zijn verplicht. Lees `predecessor` uit een bestand met 2026.52.0
+  als een `openaec::planning::sequence` van de voorganger naar de taak, met `FINISH_START` en
+  zonder `timeLag`. `status` heeft geen opvolger. Meld bij een omzetting wat vervalt.
 - Nieuw: `openaec::work`, `openaec::work::reference`, `openaec::ifc4::element` en
   `bsi::ifc::prop::OperationType`.
 - Nieuwe optionele velden bij `openaec::opening`, `openaec::quantity`,
