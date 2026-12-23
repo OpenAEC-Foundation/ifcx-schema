@@ -1,0 +1,64 @@
+{
+  "header": {
+    "id": "urn:openaec:voorbeeld:projectie-model",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-23T00:00:00Z"
+  },
+  "imports": [
+    {
+      "uri": "urn:openaec:schema:ontwikkeling"
+    }
+  ],
+  "schemas": {},
+  "data": [
+    {
+      "path": "44afe2ad-6176-519c-8533-d5266b2f6b68",
+      "children": {
+        "b88fcc83-dac6-5cac-bdae-ee194e5d3f98": "038edea2-eb09-5844-b76c-f92f43c9ff30"
+      },
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcProject",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcProject"
+        },
+        "openaec::label": "Gebouw"
+      }
+    },
+    {
+      "path": "038edea2-eb09-5844-b76c-f92f43c9ff30",
+      "children": {
+        "84c93fce-cca8-5033-bd8c-c6ff3bf4b661": "4ef5bff8-6b26-556d-83b2-d25cdb1cab32",
+        "44b4b949-88a6-51a2-8f2b-897fbc044f41": "94389949-e8a0-514b-a746-573f1f7d986e"
+      },
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcBuildingStorey",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuildingStorey"
+        },
+        "openaec::label": "Begane grond"
+      }
+    },
+    {
+      "path": "4ef5bff8-6b26-556d-83b2-d25cdb1cab32",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcWall",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWall"
+        },
+        "openaec::label": "Wand"
+      }
+    },
+    {
+      "path": "94389949-e8a0-514b-a746-573f1f7d986e",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcColumn",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcColumn"
+        },
+        "openaec::label": "Kolom"
+      }
+    }
+  ]
+}

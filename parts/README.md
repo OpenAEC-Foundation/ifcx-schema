@@ -25,6 +25,10 @@ toch een afwijkende, dan gaat een lezer uit van de release en weigert hij het be
 lagen, blocks en tekst. De definities staan in [ifccad.ifcx](ifccad.ifcx).
 Voor een bestand met deze opbouw heeft een lezer de bijbehorende schemaversie nodig.
 
+[Open BIM Drawing](Open-BIM-Drawing.md) legt onder `openaec::projection` vast
+uit welk aanzicht en welke modelobjecten een getekende lijn voortkomt.
+De [definities](open-bim-drawing.ifcx) gelden voor losse lijnen en gedeelde blocks.
+
 ## Sparing (`openaec::opening`)
 
 - `host` is het element waar de sparing in zit, `fills` wat erin komt. `fills` mag leeg

@@ -43,6 +43,7 @@ in [parts/README.md](parts/README.md).
 | [project](parts/project.ifcx) | projectgegevens | alle tools |
 | [source](parts/source.ifcx) | bronbestand en ingesloten bestand | Open Office Studio, Pile Plan Studio, Open PDF Studio |
 | [drawing](parts/drawing.ifcx) | tekenstandaard, pennen, lijnen, arceringen, tekeningsjabloon en huisstijl | Open BIM Suite |
+| [projection](parts/Open-BIM-Drawing.md) | aanzichten en herkomst van gegenereerde CAD-lijnen | Open BIM Drawing, IFCCAD |
 | [classification](parts/classification.ifcx) | NL-SfB en andere classificatie | Open BIM Suite |
 | [document](parts/document.ifcx) | document met revisies, rapport | Open BIM Suite, Open Geotechniek Studio, Open PDF Studio |
 | [issue](parts/issue.ifcx) | opmerking met reacties, zoals een onderwerp in BCF | Open BIM Suite, Open PDF Studio |

@@ -1,0 +1,110 @@
+{
+  "header": {
+    "id": "urn:openaec:schema:open-bim-drawing",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-23T00:00:00Z"
+  },
+  "imports": [],
+  "schemas": {
+    "openaec::projection::view": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "source": {
+              "dataType": "Reference"
+            },
+            "storey": {
+              "dataType": "Reference",
+              "optional": true
+            },
+            "kind": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "downwardPlan"
+                ]
+              }
+            },
+            "direction": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "negativeZ"
+                ]
+              }
+            },
+            "cutOffsetM": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "depthM": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "output": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "cut-only",
+                  "projected-only",
+                  "cut-and-projected"
+                ]
+              }
+            },
+            "generator": {
+              "dataType": "String",
+              "optional": true
+            },
+            "generatorVersion": {
+              "dataType": "String",
+              "optional": true
+            },
+            "sourceRevision": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::projection::source": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "view": {
+              "dataType": "Reference"
+            },
+            "role": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "Cut",
+                  "Projected"
+                ]
+              }
+            },
+            "elements": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 1,
+                "value": {
+                  "dataType": "Reference"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "openaec::projection::blockView": {
+      "value": {
+        "dataType": "Reference"
+      }
+    }
+  },
+  "data": []
+}

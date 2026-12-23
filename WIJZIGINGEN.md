@@ -6,6 +6,14 @@ lezen.
 
 ## Volgende weekrelease
 
+### Open BIM Drawing
+
+- [Projectieaanzichten](parts/Open-BIM-Drawing.md) krijgen een eigen UUID.
+  Gebruik `openaec::projection::view` voor de instellingen, `openaec::projection::source`
+  voor alle bijdragen per lijn en `openaec::projection::blockView` op een gedeelde
+  blockdefinitie. De bestaande externe IFC-verwijzingen van IFCCAD blijven ongewijzigd.
+  De [voorbeeldbestanden](examples/projectie.ifcx) gebruiken het ontwikkelschema.
+
 ### Open PDF Studio
 
 - Nieuw: de definities van Open PDF Studio onder `openaec::pdf`, in
