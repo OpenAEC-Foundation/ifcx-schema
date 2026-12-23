@@ -6,6 +6,14 @@ lezen.
 
 ## Volgende weekrelease
 
+### Alle tools: welke definitie geldt
+
+- De [afspraak over definities in een bestand](parts/README.md#definities-in-een-bestand) is
+  uitgebreid. De release blijft bepalen wat een gedeelde naam betekent. Nieuw is dat een optioneel
+  veld dat een bestand zelf toevoegt, meetelt.
+- Elk bronbestand houdt de release uit zijn eigen `imports`, ook in een project of pakket met
+  andere releases. Zet gegevens niet stilzwijgend om naar een nieuwere release.
+
 ### Open BIM Drawing
 
 - Een [doorsnede of gevel](parts/Open-BIM-Drawing.md#doorsnede-en-gevel) bewaart

@@ -1,0 +1,56 @@
+{
+  "header": {
+    "id": "urn:openaec:voorbeeld:definities:releases/2026.52.0",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-23T00:00:00Z"
+  },
+  "imports": [],
+  "schemas": {
+    "openaec::planning::activity": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "endExclusive": {
+              "dataType": "String"
+            },
+            "predecessor": {
+              "dataType": "Reference",
+              "optional": true
+            },
+            "start": {
+              "dataType": "String"
+            },
+            "status": {
+              "dataType": "String"
+            }
+          }
+        }
+      }
+    },
+    "openaec::quantity": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "formula": {
+              "dataType": "String"
+            },
+            "status": {
+              "dataType": "String"
+            },
+            "unit": {
+              "dataType": "String"
+            },
+            "value": {
+              "dataType": "Real"
+            }
+          }
+        }
+      }
+    }
+  },
+  "data": []
+}

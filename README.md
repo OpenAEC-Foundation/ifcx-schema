@@ -19,7 +19,7 @@ en [upstream](upstream/) samen in [`openaec.ifcx`](schemas/openaec.ifcx).
 | [parts](parts/) | De gedeelde begrippen per domein, en per tool een bestand `<reponaam>.ifcx`. Hier schrijf je. |
 | [schemas](schemas/) | Het superschema en het harmonisatierapport. Gegenereerd, niet met de hand aanpassen. |
 | [upstream](upstream/) | De schema's van buitenaf waar we op bouwen: IFC en USD. |
-| [examples](examples/) | `voorbeeld.ifcx` (wand, hoeveelheid en planning), `heiwerk.ifcx` (planning en begroting op hetzelfde werk), `bim-suite.ifcx` (wand, tekening, document en opmerking) en de [twee IFCCAD-tekeningen](parts/IFCCAD.md#voorbeelden). |
+| [examples](examples/) | `voorbeeld.ifcx` (wand, hoeveelheid en planning), `heiwerk.ifcx` (planning en begroting op hetzelfde werk), `bim-suite.ifcx` (wand, tekening, document en opmerking) en de [twee IFCCAD-tekeningen](parts/IFCCAD.md#voorbeelden). In `definities/` staan voorbeelden van [afwijkende definities en releases](parts/README.md#definities-in-een-bestand). |
 
 De definities kunnen per week veranderen. In [WIJZIGINGEN.md](WIJZIGINGEN.md)
 lees je wat er per release verandert en wat jouw tool daarvoor moet doen.

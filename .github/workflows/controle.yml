@@ -15,3 +15,5 @@ jobs:
         run: python3 scripts/harmonize.py --controle | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Aanzichten, bronverwijzingen en CAD-plaatsingen controleren
         run: python3 scripts/test_projection.py -v
+      - name: Afwijkende definities en releases controleren
+        run: python3 scripts/test_definities.py -v

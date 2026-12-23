@@ -1,0 +1,56 @@
+{
+  "header": {
+    "id": "urn:openaec:voorbeeld:definities:aangevuld",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-23T00:00:00Z"
+  },
+  "imports": [
+    {
+      "uri": "https://github.com/OpenAEC-Foundation/ifcx-schema/releases/download/v2026.52.1/openaec.ifcx"
+    }
+  ],
+  "schemas": {
+    "openaec::quantity": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "formula": {
+              "dataType": "String"
+            },
+            "status": {
+              "dataType": "String"
+            },
+            "unit": {
+              "dataType": "String"
+            },
+            "value": {
+              "dataType": "Real"
+            },
+            "margin": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "data": [
+    {
+      "path": "4ef5bff8-6b26-556d-83b2-d25cdb1cab32",
+      "attributes": {
+        "openaec::quantity": {
+          "value": 12.5,
+          "unit": "m3",
+          "formula": "lengte x breedte x hoogte",
+          "status": "example",
+          "name": "NetVolume",
+          "margin": 0.05
+        }
+      }
+    }
+  ]
+}

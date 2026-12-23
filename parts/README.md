@@ -14,10 +14,35 @@ IFCX-bestand komt, houdt het pad uit dat bestand.
 
 ## Definities in een bestand
 
-Een bestand noemt de release van het schema in `imports`. Voor elke naam uit die release geldt
-de definitie van de release. Neem die definities bij voorkeur niet ook op in `schemas`. Staat er
-toch een afwijkende, dan gaat een lezer uit van de release en weigert hij het bestand niet. In
-`schemas` horen alleen de namen die de release nog niet heeft.
+Een bestand noemt één release van het schema in `imports`. Neem de definities uit die release
+bij voorkeur niet ook op in `schemas`; daar horen alleen de namen die de release nog niet heeft.
+Staat er toch een definitie van een gedeelde naam, dan bepaalt de release de betekenis. De
+volgorde van de lagen telt alleen voor waarden.
+
+| Definitie in het bestand | Wat geldt | Melding |
+| --- | --- | --- |
+| gelijk aan de release | release | geen |
+| mist optionele velden of keuzes (oude kopie) | release | informatie |
+| voegt een optioneel veld toe | release, aangevuld met dat veld | informatie, met het bestand erbij |
+| wijzigt een type, eenheid of verplicht veld, of voegt een keuze toe | release | waarschuwing bij de definitie, fout bij elke waarde die niet past |
+| naam staat niet in de release | het bestand | geen; een fout als twee bestanden verschillen |
+
+Een lezer kan het bestand altijd openen en tonen, met beide definities en waar ze vandaan komen.
+Een waarde die niet past, verwerkt hij niet stilzwijgend.
+
+**Bestanden met verschillende releases**
+
+- Elk bronbestand wordt gelezen en gecontroleerd met de release uit zijn eigen `imports`. Een
+  begroting toevoegen aan een project verandert dus niets aan de geldigheid van de planning.
+- Bundelen en uitpakken veranderen de uitkomst per bron niet. Een pakket bewaart daarom per bron
+  de `imports`. Hoe een pakket dat doet, ligt nog niet vast.
+- Gebruikt een tool gegevens uit meer bronnen samen, dan kijkt hij per begrip of de definities bij
+  elkaar passen. Verschillen ze alleen in optionele velden, of mist de ene keuzes, dan kan dat
+  zonder meer. Anders is een omzetting nodig, en die doet een tool alleen als de gebruiker erom vraagt.
+
+De [voorbeelden](../examples/definities) laten dit zien: `aangevuld.ifcx`, `gewijzigd.ifcx`, en
+`planning.ifcx` met `begroting.ifcx`, elk met een eigen release. De verwachte uitkomsten staan in
+[test_definities.py](../scripts/test_definities.py).
 
 ## CAD-tekeningen
 

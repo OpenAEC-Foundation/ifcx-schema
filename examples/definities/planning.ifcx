@@ -1,0 +1,49 @@
+{
+  "header": {
+    "id": "urn:openaec:voorbeeld:definities:planning",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-23T00:00:00Z"
+  },
+  "imports": [
+    {
+      "uri": "https://github.com/OpenAEC-Foundation/ifcx-schema/releases/download/v2026.52.0/openaec.ifcx"
+    }
+  ],
+  "schemas": {},
+  "data": [
+    {
+      "path": "9fbf9795-f837-57b3-aa25-806146e7285a",
+      "attributes": {
+        "openaec::planning::activity": {
+          "start": "2027-01-08",
+          "endExclusive": "2027-01-09",
+          "status": "planned"
+        }
+      }
+    },
+    {
+      "path": "771a2752-df00-5687-95f5-44fd0fbdb607",
+      "attributes": {
+        "openaec::planning::activity": {
+          "start": "2027-01-11",
+          "endExclusive": "2027-01-12",
+          "status": "planned",
+          "predecessor": "9fbf9795-f837-57b3-aa25-806146e7285a"
+        }
+      }
+    },
+    {
+      "path": "e690a814-cc7f-5459-b982-aeab07cfe3b6",
+      "attributes": {
+        "openaec::quantity": {
+          "value": 6,
+          "unit": "st",
+          "formula": "aantal palen",
+          "status": "example"
+        }
+      }
+    }
+  ]
+}
