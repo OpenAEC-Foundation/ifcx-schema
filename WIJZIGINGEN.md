@@ -6,6 +6,20 @@ lezen.
 
 ## Volgende weekrelease
 
+### IFCCAD
+
+- Zet bij migratie van een rasterbeeld `pixelX`, `pixelY` en `origin` om naar
+  één [USD-plaatsing](parts/IFCCAD.md#mesh-en-raster). Verwijder daarna deze
+  drie velden uit `ifccad::image`. De mesh blijft ongewijzigd.
+- Gebruik voor verwijzingen in preservation UUID's met het type `Reference`.
+  Ook maatstijlen en tabelstijlen kunnen doel zijn. De nieuwe
+  [DWG-module](parts/ifccad-preservation-dwg.ifcx) bewaart gestructureerde
+  brongegevens op een preservationrecord. Plaats XDATA en reactors in
+  afzonderlijke attributen. Leg de bronhandle vast op de CAD-node.
+  Verwijs vanuit een DWG-aanvulling met de binding `nativeSubject` naar
+  het CAD-object. Controleer de
+  [regels na compositie](parts/IFCCAD.md#dwg--en-dxf-brongegevens).
+
 ### Open BIM Drawing
 
 - Een [doorsnede of gevel](parts/Open-BIM-Drawing.md#doorsnede-en-gevel) bewaart

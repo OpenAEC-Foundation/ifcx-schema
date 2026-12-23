@@ -1429,13 +1429,13 @@
         "objectRestrictions": {
           "values": {
             "preservationRecord": {
-              "dataType": "String"
+              "dataType": "Reference"
             },
             "visible": {
               "dataType": "Boolean"
             },
             "nativeLayer": {
-              "dataType": "String",
+              "dataType": "Reference",
               "optional": true
             },
             "nativeAppearance": {
@@ -1555,7 +1555,7 @@
                                 }
                               },
                               "value": {
-                                "dataType": "String",
+                                "dataType": "Reference",
                                 "optional": true
                               }
                             }
@@ -1700,12 +1700,14 @@
                         "linePattern",
                         "layout",
                         "blockDefinition",
-                        "record"
+                        "record",
+                        "dimensionStyle",
+                        "tableStyle"
                       ]
                     }
                   },
                   "path": {
-                    "dataType": "String"
+                    "dataType": "Reference"
                   }
                 }
               },
@@ -1748,12 +1750,14 @@
                                   "linePattern",
                                   "layout",
                                   "blockDefinition",
-                                  "record"
+                                  "record",
+                                  "dimensionStyle",
+                                  "tableStyle"
                                 ]
                               }
                             },
                             "path": {
-                              "dataType": "String"
+                              "dataType": "Reference"
                             }
                           }
                         }
@@ -1784,12 +1788,14 @@
                                   "linePattern",
                                   "layout",
                                   "blockDefinition",
-                                  "record"
+                                  "record",
+                                  "dimensionStyle",
+                                  "tableStyle"
                                 ]
                               }
                             },
                             "path": {
-                              "dataType": "String"
+                              "dataType": "Reference"
                             }
                           }
                         }
@@ -1809,7 +1815,7 @@
               }
             },
             "storageBacking": {
-              "dataType": "String",
+              "dataType": "Reference",
               "optional": true
             },
             "payload": {
@@ -44165,36 +44171,6 @@
           "values": {
             "source": {
               "dataType": "Reference"
-            },
-            "origin": {
-              "dataType": "Array",
-              "arrayRestrictions": {
-                "min": 3,
-                "max": 3,
-                "value": {
-                  "dataType": "Real"
-                }
-              }
-            },
-            "pixelX": {
-              "dataType": "Array",
-              "arrayRestrictions": {
-                "min": 3,
-                "max": 3,
-                "value": {
-                  "dataType": "Real"
-                }
-              }
-            },
-            "pixelY": {
-              "dataType": "Array",
-              "arrayRestrictions": {
-                "min": 3,
-                "max": 3,
-                "value": {
-                  "dataType": "Real"
-                }
-              }
             },
             "size": {
               "dataType": "Array",

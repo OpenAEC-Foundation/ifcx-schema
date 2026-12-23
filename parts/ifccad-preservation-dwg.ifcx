@@ -1,0 +1,217 @@
+{
+  "header": {
+    "id": "urn:openaec:schema:ifccad-preservation-dwg",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "ontwikkeling",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-23T00:00:00Z"
+  },
+  "imports": [],
+  "data": [],
+  "schemas": {
+    "ifccad::preservation::dwg": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "version": {
+              "dataType": "Integer"
+            },
+            "type": {
+              "dataType": "String",
+              "optional": true
+            },
+            "entry": {
+              "dataType": "String",
+              "optional": true
+            },
+            "body": {
+              "dataType": "String",
+              "optional": true
+            },
+            "position": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "values": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              },
+              "optional": true
+            },
+            "header": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              },
+              "optional": true
+            },
+            "handles": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              },
+              "optional": true
+            },
+            "insteadOf": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              },
+              "optional": true
+            },
+            "properties": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              },
+              "optional": true
+            },
+            "dimensionVariables": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              },
+              "optional": true
+            },
+            "shape": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              },
+              "optional": true
+            },
+            "fileDependencies": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              },
+              "optional": true
+            },
+            "record": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "version": {
+                    "dataType": "String"
+                  },
+                  "data": {
+                    "dataType": "String"
+                  },
+                  "handleBits": {
+                    "dataType": "Integer"
+                  }
+                }
+              },
+              "optional": true
+            },
+            "classes": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "name": {
+                        "dataType": "String"
+                      },
+                      "className": {
+                        "dataType": "String"
+                      },
+                      "application": {
+                        "dataType": "String"
+                      },
+                      "number": {
+                        "dataType": "Integer"
+                      },
+                      "itemClass": {
+                        "dataType": "Integer"
+                      },
+                      "proxyFlags": {
+                        "dataType": "Integer"
+                      },
+                      "instances": {
+                        "dataType": "Integer"
+                      },
+                      "dwgVersion": {
+                        "dataType": "Integer"
+                      },
+                      "maintenanceVersion": {
+                        "dataType": "Integer"
+                      },
+                      "reserved1": {
+                        "dataType": "Integer"
+                      },
+                      "reserved2": {
+                        "dataType": "Integer"
+                      },
+                      "isEntity": {
+                        "dataType": "Boolean"
+                      },
+                      "wasProxy": {
+                        "dataType": "Boolean"
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "ifccad::preservation::dwg::xdata": {
+      "value": {
+        "dataType": "Array",
+        "arrayRestrictions": {
+          "value": {
+            "dataType": "String"
+          }
+        }
+      }
+    },
+    "ifccad::preservation::dwg::reactors": {
+      "value": {
+        "dataType": "Array",
+        "arrayRestrictions": {
+          "value": {
+            "dataType": "String"
+          }
+        }
+      }
+    },
+    "ifccad::preservation::dwg::handle": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "sourceId": {
+              "dataType": "String"
+            },
+            "value": {
+              "dataType": "String"
+            }
+          }
+        }
+      }
+    }
+  }
+}
