@@ -17,6 +17,9 @@ CUT = "2fe347ff-6d30-527f-b1e1-6ed192e9cf28"
 SEEN = "4214b75a-2b69-55eb-ae53-b02c61c12116"
 KEYS = ["7d779724-bfbf-5d1a-9f27-0ffa357fb6f9", "f3015d50-0c56-5c81-8098-12346f376375"]
 BLOCK = "e623b7fd-7b67-8a8b-8389-ccff00000010"
+SECTION, ELEVATION, EDGE, BEHIND, FACADE = [
+    f"5b0023da-d63e-4e60-82e5-bc92c50431{n:02}" for n in range(4, 9)
+]
 ORDER = "ifccad::drawOrder"
 LINE = "ifccad::geom::lineSegment"
 
@@ -35,6 +38,13 @@ def reopen(*layers):
         return files
 
 
+def vertical_coordinates(view, point):
+    """Lees een opgeslagen vlak volgens de assenafspraak van ViewFrame::vertical."""
+    x, y, z = [p - o for p, o in zip(point, view["originM"])]
+    a, b = view["rightXY"]
+    return a * x + b * y, z, -b * x + a * y
+
+
 class ProjectionTests(unittest.TestCase):
     def test_reference_types_and_units(self):
         def fields(key):
@@ -44,6 +54,9 @@ class ProjectionTests(unittest.TestCase):
             self.assertEqual(fields(VIEW)[field]["dataType"], "Reference")
         for field in ("cutOffsetM", "depthM"):
             self.assertEqual(fields(VIEW)[field]["quantityKind"], "Length")
+        origin = fields(VIEW)["originM"]["arrayRestrictions"]
+        self.assertEqual(origin["value"]["quantityKind"], "Length")
+        self.assertNotIn("quantityKind", fields(VIEW)["rightXY"]["arrayRestrictions"]["value"])
         self.assertEqual(DEFINITIONS[BLOCK_VIEW]["value"]["dataType"], "Reference")
         self.assertEqual(fields(SOURCE)["view"]["dataType"], "Reference")
         array = fields(SOURCE)["elements"]["arrayRestrictions"]
@@ -143,6 +156,83 @@ class ProjectionTests(unittest.TestCase):
         del offline[BLOCK]["attributes"][BLOCK_VIEW]
         with self.assertRaises(ValueError):
             inspect_projection(offline)
+
+    def test_vertical_views_after_reopen(self):
+        cad, model = example("projectie-verticaal"), example("projectie-model")
+        self.assertEqual(inspect_projection(compose(cad))[1], {PROJECT, WALL, COLUMN})
+        saved = reopen(cad, model)
+        self.assertEqual(saved, [cad, model])
+        nodes = compose(*saved)
+        self.assertEqual(inspect_projection(nodes),
+                         ({WALL: {EDGE, BEHIND, FACADE}, COLUMN: {EDGE}}, set()))
+        for line, target, role in [(EDGE, SECTION, "Cut"), (BEHIND, SECTION, "Projected"),
+                                   (FACADE, ELEVATION, "Projected")]:
+            link = nodes[line]["attributes"][SOURCE]
+            self.assertEqual((link["view"], link["role"]), (target, role))
+        section = nodes[SECTION]["attributes"][VIEW]
+        elevation = nodes[ELEVATION]["attributes"][VIEW]
+        self.assertEqual((section["kind"], section["depthM"]), ("section", 3))
+        self.assertEqual((elevation["kind"], elevation["depthM"]), ("elevation", 12))
+
+        # Controlepunten in projectmeters, lijnbegin in mm en diepte in meters.
+        def check(view, point, line, expected_depth):
+            u, v, depth = vertical_coordinates(view, point)
+            x, y = nodes[line]["attributes"][LINE]["start"]
+            self.assertAlmostEqual(u * 1000, x)
+            self.assertAlmostEqual(v * 1000, y)
+            self.assertAlmostEqual(depth, expected_depth)
+
+        check(section, [11.2, 21.6, 1.5], EDGE, 0)
+        check(section, [8.8, 23.4, 1.5], BEHIND, 3)
+        check(elevation, [10, 20, 1], FACADE, 10)
+
+    def test_reversed_section_and_projected_only_section(self):
+        cad = example("projectie-verticaal")
+        view = next(n for n in cad["data"] if n["path"] == SECTION)["attributes"][VIEW]
+        view["rightXY"] = [-0.6, -0.8]
+        nodes = compose(*reopen(cad))
+        inspect_projection(nodes)
+        section = nodes[SECTION]["attributes"][VIEW]
+        self.assertEqual(section["originM"], [10, 20, 1])
+        self.assertEqual(section["rightXY"], [-0.6, -0.8])
+        u, v, depth = vertical_coordinates(section, [8.8, 23.4, 1.5])
+        self.assertAlmostEqual(u, -2)
+        self.assertAlmostEqual(v, 0.5)
+        self.assertAlmostEqual(depth, -3)
+        self.assertEqual(nodes[ELEVATION]["attributes"][VIEW]["rightXY"], [-1, 0])
+        # Een doorsnede met alleen zichtlijnen blijft een doorsnede.
+        section["output"] = "projected-only"
+        nodes[EDGE]["attributes"][SOURCE]["role"] = "Projected"
+        inspect_projection(nodes)
+        self.assertEqual(section["kind"], "section")
+
+    def test_invalid_vertical_combinations(self):
+        for path, key, value in [
+            (SECTION, "direction", "negativeZ"), (SECTION, "cutOffsetM", 0),
+            (SECTION, "originM", [0, 0]), (SECTION, "originM", [0, 0, float("inf")]),
+            (SECTION, "rightXY", [1]), (SECTION, "rightXY", [1, 0, 0]),
+            (SECTION, "rightXY", [0, 0]), (SECTION, "rightXY", [1, 1]),
+            (SECTION, "rightXY", [float("nan"), 0]), (SECTION, "depthM", 0),
+            (ELEVATION, "output", "cut-and-projected"), (ELEVATION, "output", "cut-only"),
+            (ELEVATION, "kind", "vertical"), (SECTION, "output", "projected-only"),
+        ]:
+            with self.subTest(path=path, key=key, value=value):
+                nodes = compose(example("projectie-verticaal"))
+                nodes[path]["attributes"][VIEW][key] = value
+                with self.assertRaises(ValueError):
+                    inspect_projection(nodes)
+        for field in ("originM", "rightXY"):
+            nodes = compose(example("projectie-verticaal"))
+            plan = compose(example())
+            plan[PLAN]["attributes"][VIEW][field] = nodes[SECTION]["attributes"][VIEW].pop(field)
+            with self.assertRaises(ValueError):
+                inspect_projection(plan)
+            with self.assertRaises(ValueError):
+                inspect_projection(nodes)
+        nodes = compose(example("projectie-verticaal"))
+        nodes[FACADE]["attributes"][SOURCE]["role"] = "Cut"
+        with self.assertRaises(ValueError):
+            inspect_projection(nodes)
 
     def test_wrong_order_and_unknown_view(self):
         nodes = compose(example())

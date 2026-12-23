@@ -24,7 +24,9 @@
               "dataType": "Enum",
               "enumRestrictions": {
                 "options": [
-                  "downwardPlan"
+                  "downwardPlan",
+                  "section",
+                  "elevation"
                 ]
               }
             },
@@ -32,13 +34,38 @@
               "dataType": "Enum",
               "enumRestrictions": {
                 "options": [
-                  "negativeZ"
+                  "negativeZ",
+                  "horizontal"
                 ]
               }
             },
             "cutOffsetM": {
               "dataType": "Real",
-              "quantityKind": "Length"
+              "quantityKind": "Length",
+              "optional": true
+            },
+            "originM": {
+              "dataType": "Array",
+              "optional": true,
+              "arrayRestrictions": {
+                "min": 3,
+                "max": 3,
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            },
+            "rightXY": {
+              "dataType": "Array",
+              "optional": true,
+              "arrayRestrictions": {
+                "min": 2,
+                "max": 2,
+                "value": {
+                  "dataType": "Real"
+                }
+              }
             },
             "depthM": {
               "dataType": "Real",

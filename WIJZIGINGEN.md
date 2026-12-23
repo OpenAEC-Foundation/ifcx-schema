@@ -8,6 +8,10 @@ lezen.
 
 ### Open BIM Drawing
 
+- Een [doorsnede of gevel](parts/Open-BIM-Drawing.md#doorsnede-en-gevel) bewaart
+  het verticale vlak met `originM` en `rightXY`. Alleen plattegronden gebruiken
+  de verplichte snijhoogte `cutOffsetM`. Een gevel laat uitsluitend zichtlijnen toe.
+
 - [Projectieaanzichten](parts/Open-BIM-Drawing.md) krijgen een eigen UUID.
   Gebruik `openaec::projection::view` voor de instellingen, `openaec::projection::source`
   voor alle bijdragen per lijn en `openaec::projection::blockView` op een gedeelde

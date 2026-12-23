@@ -33,20 +33,52 @@ los van het project, de layout, de lijnen en de blockdefinitie. Een
 | Veld | Verplicht | Betekenis |
 | --- | --- | --- |
 | `source` | ja | Verwijzing naar het bronproject met `bsi::ifc::class.code` gelijk aan `IfcProject`. |
-| `storey` | nee | Verwijzing naar de `IfcBuildingStorey` in dit project die het referentiepeil levert. Ook objecten van andere verdiepingen kunnen bijdragen. |
-| `kind`, `direction` | ja | Voor deze versie uitsluitend `downwardPlan` en `negativeZ`. In het projectstelsel ligt rechts langs +X, boven langs +Y en de kijkrichting langs −Z. |
-| `cutOffsetM` | ja | Eindige afstand met teken in meters boven het referentiepeil. Zonder bouwlaag is het referentiepeil Z = 0 van het project. |
-| `depthM` | ja | Eindige afstand in meters, strikt groter dan nul, vanaf de snede in de kijkrichting. |
+| `storey` | nee | Verwijzing naar een `IfcBuildingStorey` in dit project. Levert het referentiepeil van de plattegrond. Bij verticale aanzichten alleen context. Objecten van andere verdiepingen kunnen bijdragen. |
+| `kind`, `direction` | ja | Aanzicht en kijkrichting volgens de tabel hieronder. |
+| `cutOffsetM` | alleen plattegrond | Eindige afstand met teken in meters boven het referentiepeil. Zonder bouwlaag is het referentiepeil Z = 0 van het project. |
+| `originM` | alleen doorsnede en gevel | Drie eindige coördinaten [X, Y, Z] in projectmeters van de oorsprong op het verticale vlak. |
+| `rightXY` | alleen doorsnede en gevel | Twee dimensieloze componenten [a, b] van de eenheidsvector naar rechts in beeld. |
+| `depthM` | ja | Eindige afstand in meters, strikt groter dan nul, vanaf het vlak in de kijkrichting. |
 | `output` | ja | Welke rollen uit de projectie zijn opgeslagen, zie onderstaande tabel. |
 | `generator`, `generatorVersion` | nee | Naam en versie of commit van de generator in afzonderlijke velden. |
 | `sourceRevision` | nee | Versie van de gebruikte brongegevens. Het bronpad blijft gelijk bij een andere revisie of bestandsnaam. |
 
+| `kind` | `direction` | Vereist | Verboden | `output` |
+| --- | --- | --- | --- | --- |
+| `downwardPlan` | `negativeZ` | `cutOffsetM` | `originM`, `rightXY` | alle drie |
+| `section` | `horizontal` | `originM`, `rightXY` | `cutOffsetM` | alle drie |
+| `elevation` | `horizontal` | `originM`, `rightXY` | `cutOffsetM` | uitsluitend `projected-only` |
+
+De drie velden die afhangen van het aanzicht zijn in IFCX afzonderlijk optioneel.
+Controleer hun combinatie na samenstelling met de regels hierboven. Bij een
+plattegrond ligt rechts langs +X, boven langs +Y en de kijkrichting langs −Z.
 Bij een peil van 0 m, een offset van 1,20 m en een diepte van 1,30 m ligt de
 snede op +1,20 m en de ondergrens op −0,10 m. De opgeslagen CAD-lijnen staan
 hier in millimeters. De instelling van de aanzichten blijft in meters.
 Als een opgegeven bouwlaag ontbreekt, blijft haar peil onbekend.
-Voor andere kijkrichtingen en verticale aanzichten is een aparte definitie
-van het assenstelsel nodig, zie [#15](https://github.com/OpenAEC-Foundation/open-bim-drawing/issues/15).
+
+#### Doorsnede en gevel
+
+Een doorsnede kan het gebouw snijden. Een gevel begint aan de buitenzijde
+en toont alleen zichtlijnen. Bewaar het gekozen type ook bij een doorsnede
+met alleen zichtlijnen. De opgeslagen oorsprong beschrijft het werkelijk gebruikte
+vlak. Het automatisch verplaatsen van een gevel bij een latere modelwijziging
+valt buiten deze definitie. Openen mag het vlak niet opnieuw bepalen.
+
+Volg [ViewFrame::vertical](https://github.com/OpenAEC-Foundation/open-bim-drawing/blob/841851f55eeaba3d8bb0aa11f55c00ba58e85189/crates/bim-drawing/src/input.rs#L170-L209).
+De lengte van `rightXY` mag maximaal 10⁻¹² van 1 afwijken. Boven is +Z en de
+kijkrichting is [−b, a, 0]. Trek van een projectpunt de oorsprong af. Voor
+het verschil [x, y, z] zijn de beeldcoördinaten [a·x + b·y, z] en de diepte
+−b·x + a·y. Het kijkbereik loopt van 0 tot en met `depthM`. De definitie
+bevat geen begrenzing in breedte of hoogte. Een bloktransformatie werkt pas
+op de CAD-geometrie.
+
+In het [voorbeeld](../examples/projectie-verticaal.ifcx) heeft de doorsnede
+oorsprong [10, 20, 1] en `rightXY` [0.6, 0.8]. Punt [8.8, 23.4, 1.5] ligt
+2 m naar rechts, 0,5 m omhoog en 3 m diep. Keer beide componenten van
+`rightXY` om met dezelfde oorsprong. Het punt ligt nu 2 m naar links en
+even hoog, op diepte −3 m en dus buiten beeld. Voor een gevel vanaf de
+andere kant moet de auteur ook het vlak aan die kant plaatsen.
 
 ### `openaec::projection::source`
 
@@ -110,7 +142,12 @@ deze route in dezelfde `ProjectedView`.
    leveren één verwijzing op. Twee verschillende objecten die een lijn delen
    blijven beide aanwezig. Handhaaf de gesplitste intervallen wanneer de verzameling
    bijdragen verandert. Neem `ProjectionRole` over en pas de uitvoerkeuze toe.
-4. Zet de eindpunten op het aanzichtvlak van meters om naar tekeneenheden.
+4. Gebruik bij verticale aanzichten het opgeloste vlak in projectmeters.
+   Herstel bij lokaal verschoven modelcoördinaten de projectoorsprong één keer.
+   Trek bij invoer in de lokale projectiekern dezelfde verschuiving weer af.
+   Gebruik voor een gevel `prepare_vertical` zonder snijlijnen. Filter bij een
+   doorsnede de rollen volgens `output`. Een bouwlaag voegt hier geen Z-offset toe.
+5. Zet de eindpunten op het aanzichtvlak van meters om naar tekeneenheden.
    Schrijf de CAD-geometrie en de bronrelatie op hetzelfde pad. Generatorversie,
    uitvoercontract en bronrevisie hebben ieder een eigen betekenis. Deze
    bronrelaties voorspellen geen lijnidentiteit bij een latere modelwijziging.
@@ -122,8 +159,11 @@ deze route in dezelfde `ProjectedView`.
 | Alles in één bestand | [Aanzicht, model en losse lijnen](../examples/projectie.ifcx) |
 | Losse lijnen met afzonderlijke laag | [Tekening](../examples/projectie-lijnen.ifcx), [projectielaag](../examples/projectie-laag.ifcx) en [model](../examples/projectie-model.ifcx) |
 | Gedeeld blok met twee plaatsingen | [Bloktekening](../examples/projectie-blok.ifcx), dezelfde [projectielaag](../examples/projectie-laag.ifcx) en hetzelfde [model](../examples/projectie-model.ifcx) |
+| Gedraaide doorsnede en gevel naast elkaar | [Verticale aanzichten](../examples/projectie-verticaal.ifcx) met het [model](../examples/projectie-model.ifcx) |
 
-De tekeningen zijn alternatieven met dezelfde lijnpaden. Laad er één per proef.
+De plattegrondvoorbeelden zijn alternatieven met dezelfde lijnpaden. Laad er één per proef.
+De verticale aanzichten hebben eigen lijnpaden. De wand levert er drie lijnen,
+de kolom alleen de snijlijn. Alle voorbeelden bevatten handmatig gekozen testgeometrie.
 Laat het model weg voor de offlineproef. In de bloktekening staat de instantie
 op (5000, 1000) mm met 90° rotatie en schaal 2 als eerste in de tekenvolgorde.
 De andere staat op (1000, 500) mm. De volgorde in `children` is bewust anders.
@@ -160,6 +200,12 @@ plaatsing bij CAD. Neem een absolute hoogte uit `originM` niet nogmaals als
 offset boven het peil op. Zet `ifccad::projectedGeometry` over naar
 `openaec::projection::source` op dezelfde entiteit. Voeg voor het gedeelde blok
 de definitieverwijzing toe. Behoud niet-ondersteunde proefgegevens afzonderlijk.
+
+Bij `kind: vertical` uit de proef van #47 moet de auteur aangeven of het
+een `section` of `elevation` is. Alleen `projected-only` geeft daarover geen
+uitsluitsel. Controleer het coördinatenstelsel van `originM`, neem `rightXY`
+over en gebruik `direction: horizontal`. Bewaar bij twijfel de oorspronkelijke
+beschrijving totdat het type en de oorsprong bekend zijn.
 
 Bestaande **externe IFC-XREF’s** houden `ifccad::ifcView` met verwijzing naar de
 externe bron, optionele `storeyGlobalId` en `ifccad::ifcXrefDefinition`. Migreer

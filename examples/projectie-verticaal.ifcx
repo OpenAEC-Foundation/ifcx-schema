@@ -1,0 +1,168 @@
+{
+  "header": {
+    "id": "urn:openaec:voorbeeld:projectie-verticaal",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-23T00:00:00Z"
+  },
+  "imports": [
+    {
+      "uri": "urn:openaec:schema:ontwikkeling"
+    }
+  ],
+  "schemas": {},
+  "data": [
+    {
+      "path": "5b0023da-d63e-4e60-82e5-bc92c5043101",
+      "children": {
+        "5b0023da-d63e-4e60-82e5-bc92c5043111": "5b0023da-d63e-4e60-82e5-bc92c5043102",
+        "5b0023da-d63e-4e60-82e5-bc92c5043112": "5b0023da-d63e-4e60-82e5-bc92c5043103"
+      },
+      "attributes": {
+        "ifccad::drawing": {
+          "lengthUnit": "mm"
+        }
+      }
+    },
+    {
+      "path": "5b0023da-d63e-4e60-82e5-bc92c5043102",
+      "children": {
+        "5b0023da-d63e-4e60-82e5-bc92c5043113": "5b0023da-d63e-4e60-82e5-bc92c5043106",
+        "5b0023da-d63e-4e60-82e5-bc92c5043114": "5b0023da-d63e-4e60-82e5-bc92c5043107",
+        "5b0023da-d63e-4e60-82e5-bc92c5043115": "5b0023da-d63e-4e60-82e5-bc92c5043108"
+      },
+      "attributes": {
+        "ifccad::layout": {
+          "kind": "Model",
+          "tabIndex": 0
+        },
+        "ifccad::drawOrder": [
+          "5b0023da-d63e-4e60-82e5-bc92c5043114",
+          "5b0023da-d63e-4e60-82e5-bc92c5043113",
+          "5b0023da-d63e-4e60-82e5-bc92c5043115"
+        ]
+      }
+    },
+    {
+      "path": "5b0023da-d63e-4e60-82e5-bc92c5043103",
+      "attributes": {
+        "ifccad::layer::name": "Bouwkundig"
+      }
+    },
+    {
+      "path": "5b0023da-d63e-4e60-82e5-bc92c5043104",
+      "attributes": {
+        "openaec::projection::view": {
+          "source": "44afe2ad-6176-519c-8533-d5266b2f6b68",
+          "kind": "section",
+          "direction": "horizontal",
+          "originM": [
+            10,
+            20,
+            1
+          ],
+          "rightXY": [
+            0.6,
+            0.8
+          ],
+          "depthM": 3,
+          "output": "cut-and-projected",
+          "sourceRevision": "r1"
+        }
+      }
+    },
+    {
+      "path": "5b0023da-d63e-4e60-82e5-bc92c5043105",
+      "attributes": {
+        "openaec::projection::view": {
+          "source": "44afe2ad-6176-519c-8533-d5266b2f6b68",
+          "kind": "elevation",
+          "direction": "horizontal",
+          "originM": [
+            14,
+            30,
+            0
+          ],
+          "rightXY": [
+            -1,
+            0
+          ],
+          "depthM": 12,
+          "output": "projected-only",
+          "sourceRevision": "r1"
+        }
+      }
+    },
+    {
+      "path": "5b0023da-d63e-4e60-82e5-bc92c5043106",
+      "attributes": {
+        "ifccad::entity::layer": "5b0023da-d63e-4e60-82e5-bc92c5043103",
+        "ifccad::geom::lineSegment": {
+          "start": [
+            2000,
+            500
+          ],
+          "end": [
+            2000,
+            3500
+          ]
+        },
+        "openaec::projection::source": {
+          "view": "5b0023da-d63e-4e60-82e5-bc92c5043104",
+          "role": "Cut",
+          "elements": [
+            "4ef5bff8-6b26-556d-83b2-d25cdb1cab32",
+            "94389949-e8a0-514b-a746-573f1f7d986e"
+          ]
+        }
+      }
+    },
+    {
+      "path": "5b0023da-d63e-4e60-82e5-bc92c5043107",
+      "attributes": {
+        "ifccad::entity::layer": "5b0023da-d63e-4e60-82e5-bc92c5043103",
+        "ifccad::geom::lineSegment": {
+          "start": [
+            2000,
+            500
+          ],
+          "end": [
+            3200,
+            500
+          ]
+        },
+        "openaec::projection::source": {
+          "view": "5b0023da-d63e-4e60-82e5-bc92c5043104",
+          "role": "Projected",
+          "elements": [
+            "4ef5bff8-6b26-556d-83b2-d25cdb1cab32"
+          ]
+        }
+      }
+    },
+    {
+      "path": "5b0023da-d63e-4e60-82e5-bc92c5043108",
+      "attributes": {
+        "ifccad::entity::layer": "5b0023da-d63e-4e60-82e5-bc92c5043103",
+        "ifccad::geom::lineSegment": {
+          "start": [
+            4000,
+            1000
+          ],
+          "end": [
+            4000,
+            4000
+          ]
+        },
+        "openaec::projection::source": {
+          "view": "5b0023da-d63e-4e60-82e5-bc92c5043105",
+          "role": "Projected",
+          "elements": [
+            "4ef5bff8-6b26-556d-83b2-d25cdb1cab32"
+          ]
+        }
+      }
+    }
+  ]
+}

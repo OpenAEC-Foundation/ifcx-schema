@@ -1,6 +1,6 @@
 """Semantische controle voor de projectievoorbeelden, geen algemene IFCX-lezer."""
 from copy import deepcopy
-from math import isfinite
+from math import hypot, isclose, isfinite
 from uuid import UUID
 
 from harmonize import ROOT, lees, waardefouten
@@ -33,6 +33,27 @@ def compose(*layers):
                     raise ValueError(f"{path}: overlappende waarden in {key}")
                 dest.update(deepcopy(fields))
     return nodes
+
+
+def check_view(path, view):
+    """Controleer de samenhang na validatie van de afzonderlijke IFCX-velden."""
+    if not isfinite(view["depthM"]) or view["depthM"] <= 0:
+        raise ValueError(f"{path}: ongeldige kijkdiepte")
+    if view["kind"] == "downwardPlan":
+        if view["direction"] != "negativeZ" or "originM" in view or "rightXY" in view:
+            raise ValueError(f"{path}: ongeldig plattegrondvlak")
+        if "cutOffsetM" not in view or not isfinite(view["cutOffsetM"]):
+            raise ValueError(f"{path}: ontbrekende of ongeldige snijhoogte")
+        return
+
+    if view["direction"] != "horizontal" or "cutOffsetM" in view:
+        raise ValueError(f"{path}: ongeldig verticaal vlak")
+    if "originM" not in view or not all(map(isfinite, view["originM"])):
+        raise ValueError(f"{path}: ontbrekende of ongeldige oorsprong")
+    if "rightXY" not in view or not isclose(hypot(*view["rightXY"]), 1, rel_tol=0, abs_tol=1e-12):
+        raise ValueError(f"{path}: rightXY moet een horizontale eenheidsvector zijn")
+    if view["kind"] == "elevation" and view["output"] != "projected-only":
+        raise ValueError(f"{path}: een gevel bevat alleen zichtlijnen")
 
 
 def inspect_projection(nodes, product_classes=("IfcWall", "IfcColumn")):
@@ -74,8 +95,7 @@ def inspect_projection(nodes, product_classes=("IfcWall", "IfcColumn")):
             model_target(view["source"], {"IfcProject"})
             if "storey" in view:
                 model_target(view["storey"], {"IfcBuildingStorey"})
-            if not isfinite(view["cutOffsetM"]) or not isfinite(view["depthM"]) or view["depthM"] <= 0:
-                raise ValueError(f"{path}: ongeldige snijhoogte of kijkdiepte")
+            check_view(path, view)
 
         if SOURCE in attrs:
             if "ifccad::geom::lineSegment" not in attrs:
