@@ -18,6 +18,23 @@ lezen.
   blockdefinitie. De bestaande externe IFC-verwijzingen van IFCCAD blijven ongewijzigd.
   De [voorbeeldbestanden](examples/projectie.ifcx) gebruiken het ontwikkelschema.
 
+### Open Infra Studio
+
+- Nieuw: de eigenschappen van alle 38 soorten objecten van Open Infra Studio, onder
+  `openaec::infra::<soort>::<eigenschap>`. Ze komen uit de soortbestanden van
+  Open Infra Studio, met `scripts/schema_part.py` in die repository. De definities die er
+  al waren, zijn gelijk gebleven.
+- Een keuzelijst bevat de waarden van alle versies van een soort. Bestanden van een
+  oudere versie blijven dus geldig.
+- Lengtes, hoogtes, oppervlakten, hoeken en vermogens staan in SI en hebben een
+  `quantityKind`. `road_centreline::lanes` (aantal) en `road_centreline::level` (niveau
+  boven of onder andere wegen) zijn getallen zonder eenheid.
+- Nieuw is `openaec::infra::revision`: hoe vaak het object is gewijzigd. Nieuw en optioneel
+  bij `openaec::infra::origin` zijn `form`, `layer` en `row`: het formulier, de laag en de
+  rij waar het object uit komt.
+- Nieuw is `openaec::drawing::subject`, in `parts/drawing.ifcx`: een getekend object wijst
+  daarmee naar het ding dat het voorstelt.
+
 ### Open PDF Studio
 
 - Nieuw: de definities van Open PDF Studio onder `openaec::pdf`, in
