@@ -88,6 +88,10 @@ De gedeelde begrippen krijgen alleen nieuwe optionele velden.
   `assignment` en `baseline`. Daarin staat alleen wat van Open Planner Studio zelf is. De
   definities met dezelfde naam zonder `v2` blijven zoals ze waren, voor planningen van
   profiel 1.x.
+- Nieuw zijn `schedule` bij `activity` en `workplan` bij `baseline`. Daarmee legt een
+  bestand met meer planningen vast bij welke planning een taak of baseline hoort. Een
+  `sequence` mag taken van verschillende planningen verbinden. Zie
+  [parts/README.md](parts/README.md#planning-openaecplanning).
 
 ### Geotechniek
 
