@@ -92,6 +92,12 @@ Te doen in Open BIM Suite. Blijf de oude vorm lezen.
 | `null` bij een leeg veld, zoals `crop` | veld weglaten |
 | lege `imports` | de release van het schema |
 
+### Open Calc Studio
+
+- Nieuw en optioneel: `openaec::calc::execution`, het afrekenen tijdens de uitvoering: termijnen,
+  mijlpalen, de vastgelegde aanneemsom en meer- en minderwerk. Bij het contract komen de
+  ondertekenaars, de plaats en de keuze voor ondertekenvakken. Bestaande bestanden blijven geldig.
+
 ### Open Requirements Studio
 
 - Nieuw: `openaec::requirements::project`, de moduleboom met de invoer per module. Het
