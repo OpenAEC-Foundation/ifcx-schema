@@ -340,6 +340,199 @@
         }
       }
     },
+    "openaec::infra::bridge_line::carries": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "road",
+            "foot",
+            "rail",
+            "water",
+            "pipes"
+          ]
+        }
+      }
+    },
+    "openaec::infra::bridge_line::clearance": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "openaec::infra::bridge_line::deck_level": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::bridge_line::material": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "concrete",
+            "steel",
+            "timber",
+            "masonry",
+            "natural_stone",
+            "plastic",
+            "aluminium",
+            "cast_iron",
+            "granite",
+            "wire_mesh"
+          ]
+        }
+      }
+    },
+    "openaec::infra::bridge_line::name": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "openaec::infra::bridge_line::shape": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "edited"
+          ]
+        }
+      }
+    },
+    "openaec::infra::bridge_line::width": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "openaec::infra::bridge_point::carries": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "road",
+            "foot",
+            "rail",
+            "water",
+            "pipes"
+          ]
+        }
+      }
+    },
+    "openaec::infra::bridge_point::clearance": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "openaec::infra::bridge_point::deck_level": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::bridge_point::length": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "openaec::infra::bridge_point::material": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "concrete",
+            "steel",
+            "timber",
+            "masonry",
+            "natural_stone",
+            "plastic",
+            "aluminium",
+            "cast_iron",
+            "granite",
+            "wire_mesh"
+          ]
+        }
+      }
+    },
+    "openaec::infra::bridge_point::name": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "openaec::infra::bridge_point::shape": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "edited"
+          ]
+        }
+      }
+    },
+    "openaec::infra::bridge_point::width": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "openaec::infra::building::eaves_height": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "openaec::infra::building::eaves_level": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::building::floors_above": {
+      "value": {
+        "dataType": "Real"
+      }
+    },
+    "openaec::infra::building::floors_below": {
+      "value": {
+        "dataType": "Real"
+      }
+    },
     "openaec::infra::building::ground_level": {
       "value": {
         "dataType": "Object",
@@ -471,7 +664,8 @@
             "round",
             "box",
             "arch",
-            "egg"
+            "egg",
+            "ellipse"
           ]
         }
       }
@@ -480,6 +674,23 @@
       "value": {
         "dataType": "Real",
         "quantityKind": "Length"
+      }
+    },
+    "openaec::infra::culvert::invert_downstream": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
       }
     },
     "openaec::infra::culvert::invert_end": {
@@ -500,6 +711,23 @@
       }
     },
     "openaec::infra::culvert::invert_start": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::culvert::invert_upstream": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -546,6 +774,88 @@
       }
     },
     "openaec::infra::culvert::width": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "openaec::infra::culvert_point::culvert_shape": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "round",
+            "box",
+            "arch",
+            "egg"
+          ]
+        }
+      }
+    },
+    "openaec::infra::culvert_point::height": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "openaec::infra::culvert_point::invert_level": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::culvert_point::length": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "openaec::infra::culvert_point::material": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "concrete",
+            "steel",
+            "timber",
+            "masonry",
+            "natural_stone",
+            "plastic",
+            "aluminium",
+            "cast_iron",
+            "granite",
+            "wire_mesh"
+          ]
+        }
+      }
+    },
+    "openaec::infra::culvert_point::number": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "openaec::infra::culvert_point::shape": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "edited"
+          ]
+        }
+      }
+    },
+    "openaec::infra::culvert_point::width": {
       "value": {
         "dataType": "Real",
         "quantityKind": "Length"
@@ -645,6 +955,91 @@
               "optional": true
             }
           }
+        }
+      }
+    },
+    "openaec::infra::drain::diameter": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "openaec::infra::drain::drain_type": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "subsoil",
+            "infiltration",
+            "combined"
+          ]
+        }
+      }
+    },
+    "openaec::infra::drain::invert_end": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::drain::invert_start": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::drain::material": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "concrete",
+            "reinforced_concrete",
+            "vitrified_clay",
+            "pvc",
+            "pe",
+            "pp",
+            "grp",
+            "cast_iron",
+            "ductile_iron",
+            "steel",
+            "asbestos_cement",
+            "pitch_fibre",
+            "resin_aggregate",
+            "masonry"
+          ]
+        }
+      }
+    },
+    "openaec::infra::drain::shape": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "edited"
+          ]
         }
       }
     },
@@ -964,6 +1359,23 @@
         }
       }
     },
+    "openaec::infra::gully::ground_level": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
     "openaec::infra::gully::gully_type": {
       "value": {
         "dataType": "Enum",
@@ -1240,6 +1652,23 @@
         "quantityKind": "Length"
       }
     },
+    "openaec::infra::manhole::ground_level": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
     "openaec::infra::manhole::invert_level": {
       "value": {
         "dataType": "Object",
@@ -1271,7 +1700,10 @@
             "inspection",
             "pumping",
             "overflow",
-            "blind"
+            "blind",
+            "hidden",
+            "discharge",
+            "siphon"
           ]
         }
       }
@@ -1477,6 +1909,85 @@
         }
       }
     },
+    "openaec::infra::outfall::crest_level": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::outfall::diameter": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "openaec::infra::outfall::invert_level": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::outfall::number": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "openaec::infra::outfall::outfall_type": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "outlet",
+            "overflow",
+            "inlet"
+          ]
+        }
+      }
+    },
+    "openaec::infra::outfall::shape": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "edited"
+          ]
+        }
+      }
+    },
+    "openaec::infra::outfall::system": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "combined",
+            "foul",
+            "storm"
+          ]
+        }
+      }
+    },
     "openaec::infra::parcel::district": {
       "value": {
         "dataType": "String"
@@ -1494,6 +2005,45 @@
       }
     },
     "openaec::infra::parcel::shape": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "edited"
+          ]
+        }
+      }
+    },
+    "openaec::infra::parcel_boundary::accuracy": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "openaec::infra::parcel_boundary::boundary_type": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "fixed",
+            "provisional",
+            "administrative",
+            "disputed"
+          ]
+        }
+      }
+    },
+    "openaec::infra::parcel_boundary::parcel_left": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "openaec::infra::parcel_boundary::parcel_right": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "openaec::infra::parcel_boundary::shape": {
       "value": {
         "dataType": "Enum",
         "enumRestrictions": {
@@ -1551,6 +2101,58 @@
         }
       }
     },
+    "openaec::infra::pumping_station::capacity": {
+      "value": {
+        "dataType": "Real"
+      }
+    },
+    "openaec::infra::pumping_station::ground_level": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::pumping_station::name": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "openaec::infra::pumping_station::shape": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "edited"
+          ]
+        }
+      }
+    },
+    "openaec::infra::pumping_station::station_type": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "foul",
+            "storm",
+            "combined",
+            "polder",
+            "drinking",
+            "irrigation"
+          ]
+        }
+      }
+    },
     "openaec::infra::rail_track::gauge": {
       "value": {
         "dataType": "Real",
@@ -1586,6 +2188,11 @@
             "edited"
           ]
         }
+      }
+    },
+    "openaec::infra::rail_track::tracks": {
+      "value": {
+        "dataType": "Real"
       }
     },
     "openaec::infra::revision": {
@@ -1864,15 +2471,39 @@
           "options": [
             "gravity",
             "pressure",
-            "vacuum"
+            "vacuum",
+            "siphon"
           ]
         }
+      }
+    },
+    "openaec::infra::sewer_pipe::height": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
       }
     },
     "openaec::infra::sewer_pipe::inside_diameter": {
       "value": {
         "dataType": "Real",
         "quantityKind": "Length"
+      }
+    },
+    "openaec::infra::sewer_pipe::invert_downstream": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
       }
     },
     "openaec::infra::sewer_pipe::invert_end": {
@@ -1893,6 +2524,23 @@
       }
     },
     "openaec::infra::sewer_pipe::invert_start": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::sewer_pipe::invert_upstream": {
       "value": {
         "dataType": "Object",
         "objectRestrictions": {
@@ -1932,6 +2580,20 @@
         }
       }
     },
+    "openaec::infra::sewer_pipe::pipe_shape": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "round",
+            "egg",
+            "box",
+            "arch",
+            "ellipse"
+          ]
+        }
+      }
+    },
     "openaec::infra::sewer_pipe::shape": {
       "value": {
         "dataType": "Enum",
@@ -1952,6 +2614,12 @@
             "storm"
           ]
         }
+      }
+    },
+    "openaec::infra::sewer_pipe::width": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
       }
     },
     "openaec::infra::sign::code": {
@@ -2202,6 +2870,74 @@
         }
       }
     },
+    "openaec::infra::survey_mark::ground_level": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::survey_mark::mark_level": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::survey_mark::mark_type": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "benchmark",
+            "control_point",
+            "triangulation",
+            "reference_station",
+            "boundary_mark"
+          ]
+        }
+      }
+    },
+    "openaec::infra::survey_mark::number": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "openaec::infra::survey_mark::order": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "openaec::infra::survey_mark::shape": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "edited"
+          ]
+        }
+      }
+    },
     "openaec::infra::telecom_cable::cable_type": {
       "value": {
         "dataType": "Enum",
@@ -2283,6 +3019,18 @@
       }
     },
     "openaec::infra::tree::height": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "openaec::infra::tree::height_least": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "openaec::infra::tree::height_most": {
       "value": {
         "dataType": "Real",
         "quantityKind": "Length"
@@ -2693,6 +3441,73 @@
         "enumRestrictions": {
           "options": [
             "edited"
+          ]
+        }
+      }
+    },
+    "openaec::infra::weir::crest_level": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::weir::crest_level_highest": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::weir::crest_width": {
+      "value": {
+        "dataType": "Real",
+        "quantityKind": "Length"
+      }
+    },
+    "openaec::infra::weir::name": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "openaec::infra::weir::shape": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "edited"
+          ]
+        }
+      }
+    },
+    "openaec::infra::weir::weir_type": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "fixed",
+            "adjustable",
+            "automatic"
           ]
         }
       }
