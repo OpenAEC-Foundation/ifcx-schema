@@ -1,0 +1,102 @@
+{
+  "header": {
+    "id": "urn:openaec:schema:open-ecoscore-studio",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-24T00:00:00Z"
+  },
+  "imports": [],
+  "schemas": {
+    "openaec::ecoscore::assessment": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "country": {
+              "dataType": "String"
+            },
+            "buildingFunction": {
+              "dataType": "String"
+            },
+            "usableFloorArea": {
+              "dataType": "Real",
+              "quantityKind": "Area"
+            },
+            "lossArea": {
+              "dataType": "Real",
+              "quantityKind": "Area",
+              "optional": true
+            },
+            "lifespanYears": {
+              "dataType": "Real"
+            }
+          }
+        }
+      }
+    },
+    "openaec::ecoscore::location": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "address": {
+              "dataType": "String",
+              "optional": true
+            },
+            "city": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::ecoscore::permit": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "applicationNumber": {
+              "dataType": "String",
+              "optional": true
+            },
+            "cadastralNumber": {
+              "dataType": "String",
+              "optional": true
+            },
+            "advisor": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::ecoscore::element": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "category": {
+              "dataType": "String"
+            },
+            "material": {
+              "dataType": "String"
+            },
+            "lifespanYears": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::ecoscore::other": {
+      "value": {
+        "dataType": "Object"
+      }
+    }
+  },
+  "data": []
+}
