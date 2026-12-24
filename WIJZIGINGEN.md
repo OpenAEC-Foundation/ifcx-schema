@@ -42,6 +42,11 @@ lezen.
 - Nieuw is `openaec::infra::revision`: hoe vaak het object is gewijzigd. Nieuw en optioneel
   bij `openaec::infra::origin` zijn `form`, `layer` en `row`: het formulier, de laag en de
   rij waar het object uit komt.
+- Nieuw is `openaec::infra::vertical_position`: of het object op, boven of onder het
+  maaiveld ligt, met de waarden van INSPIRE. Staat het attribuut er niet, dan is het niet
+  opgegeven. Nieuw en optioneel bij `openaec::infra::origin` is `heightOrder`: het
+  volgnummer in de hoogte zoals de leverancier het geeft, bijvoorbeeld de relatieve
+  hoogteligging van de BGT.
 - Nieuw is `openaec::drawing::subject`, in `parts/drawing.ifcx`: een getekend object wijst
   daarmee naar het ding dat het voorstelt.
 

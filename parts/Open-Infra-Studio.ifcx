@@ -1904,6 +1904,10 @@
             "content": {
               "dataType": "String",
               "optional": true
+            },
+            "heightOrder": {
+              "dataType": "String",
+              "optional": true
             }
           }
         }
@@ -3116,6 +3120,18 @@
             "ball",
             "hydrant",
             "service"
+          ]
+        }
+      }
+    },
+    "openaec::infra::vertical_position": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "on_ground_surface",
+            "suspended_or_elevated",
+            "underground"
           ]
         }
       }
