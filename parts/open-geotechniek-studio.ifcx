@@ -2,12 +2,159 @@
   "header": {
     "id": "urn:openaec:schema:open-geotechniek-studio",
     "ifcxVersion": "ifcx_alpha",
-    "dataVersion": "0.1.0",
+    "dataVersion": "0.2.0",
     "author": "OpenAEC Foundation",
-    "timestamp": "2026-12-22T00:00:00Z"
+    "timestamp": "2026-12-24T00:00:00Z"
   },
   "imports": [],
   "schemas": {
+    "openaec::geotechniek::advice": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "calculation": {
+              "dataType": "Reference"
+            },
+            "pileTypeId": {
+              "dataType": "String"
+            },
+            "pileType": {
+              "dataType": "String"
+            },
+            "standard": {
+              "dataType": "String",
+              "optional": true
+            },
+            "compression": {
+              "dataType": "String"
+            },
+            "verticalDatum": {
+              "dataType": "String"
+            },
+            "coordinateSystem": {
+              "dataType": "String"
+            },
+            "tension": {
+              "dataType": "String",
+              "optional": true
+            },
+            "tensionCalculation": {
+              "dataType": "Reference",
+              "optional": true
+            },
+            "tensionPileType": {
+              "dataType": "String",
+              "optional": true
+            },
+            "pileGroup": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "spacingXM": {
+                    "dataType": "Real"
+                  },
+                  "spacingYM": {
+                    "dataType": "Real"
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::geotechniek::bore": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "String"
+            },
+            "layers": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object"
+                }
+              }
+            },
+            "metadata": {
+              "dataType": "Object"
+            },
+            "position": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "final_depth": {
+              "dataType": "Real",
+              "quantityKind": "Length",
+              "optional": true
+            },
+            "groundwater_depth": {
+              "dataType": "Real",
+              "quantityKind": "Length",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::geotechniek::calculation": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "String"
+            },
+            "module_id": {
+              "dataType": "String"
+            },
+            "name": {
+              "dataType": "String"
+            },
+            "input": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "created_at": {
+              "dataType": "String",
+              "optional": true
+            },
+            "updated_at": {
+              "dataType": "String",
+              "optional": true
+            },
+            "cpt_refs": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              },
+              "optional": true
+            },
+            "bore_refs": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::geotechniek::carriedOver": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
     "openaec::geotechniek::cpt": {
       "value": {
         "dataType": "Object",
@@ -40,6 +187,65 @@
         }
       }
     },
+    "openaec::geotechniek::cpt::depth": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "unit": {
+              "dataType": "String"
+            },
+            "value": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "openaec::geotechniek::cpt::depthNap": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "unit": {
+              "dataType": "String"
+            },
+            "depth": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            },
+            "value": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Real"
+                }
+              }
+            },
+            "index": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Integer"
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
     "openaec::geotechniek::cpt::fs": {
       "value": {
         "dataType": "Object",
@@ -62,6 +268,73 @@
               "arrayRestrictions": {
                 "value": {
                   "dataType": "Real"
+                }
+              }
+            },
+            "index": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Integer"
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::geotechniek::cpt::inclination": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "unit": {
+              "dataType": "String"
+            },
+            "depth": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            },
+            "value": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Real"
+                }
+              }
+            },
+            "index": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Integer"
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::geotechniek::cpt::points": {
+      "value": {
+        "dataType": "Array",
+        "arrayRestrictions": {
+          "value": {
+            "dataType": "Object",
+            "objectRestrictions": {
+              "values": {
+                "index": {
+                  "dataType": "Integer"
+                },
+                "fields": {
+                  "dataType": "Object"
                 }
               }
             }
@@ -93,6 +366,43 @@
                   "dataType": "Real"
                 }
               }
+            },
+            "index": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Integer"
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::geotechniek::cpt::record": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "String"
+            },
+            "metadata": {
+              "dataType": "Object"
+            },
+            "position": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "dissipation_tests": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object"
+                }
+              },
+              "optional": true
             }
           }
         }
@@ -122,6 +432,15 @@
                   "dataType": "Real"
                 }
               }
+            },
+            "index": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Integer"
+                }
+              },
+              "optional": true
             }
           }
         }
@@ -151,6 +470,69 @@
                   "dataType": "Real"
                 }
               }
+            },
+            "index": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Integer"
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::geotechniek::drawing": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "paper_size": {
+              "dataType": "String",
+              "optional": true
+            },
+            "scale": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "logo": {
+              "dataType": "String",
+              "optional": true
+            },
+            "center": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "lat": {
+                    "dataType": "Real"
+                  },
+                  "lon": {
+                    "dataType": "Real"
+                  },
+                  "zoom": {
+                    "dataType": "Real"
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::geotechniek::drawingObject": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "objectType": {
+              "dataType": "String"
+            },
+            "id": {
+              "dataType": "String",
+              "optional": true
             }
           }
         }
@@ -185,6 +567,36 @@
             },
             "indicative": {
               "dataType": "Boolean"
+            }
+          }
+        }
+      }
+    },
+    "openaec::geotechniek::map": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "epsg": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "name": {
+              "dataType": "String",
+              "optional": true
+            },
+            "center": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "layers": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object"
+                }
+              },
+              "optional": true
             }
           }
         }
@@ -230,6 +642,18 @@
               "optional": true
             },
             "date": {
+              "dataType": "String",
+              "optional": true
+            },
+            "introduction": {
+              "dataType": "String",
+              "optional": true
+            },
+            "levelling": {
+              "dataType": "String",
+              "optional": true
+            },
+            "groundwater": {
               "dataType": "String",
               "optional": true
             }
@@ -339,6 +763,95 @@
             },
             "lithoClass": {
               "dataType": "Integer",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::geotechniek::subsurface": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "schema": {
+              "dataType": "String"
+            },
+            "area": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "groundwater": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "fetched": {
+              "dataType": "Object",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::geotechniek::subsurface::geotop": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::geotechniek::subsurface::regis": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::geotechniek::subsurface::wells": {
+      "value": {
+        "dataType": "Array",
+        "arrayRestrictions": {
+          "value": {
+            "dataType": "Object"
+          }
+        }
+      }
+    },
+    "openaec::geotechniek::titleBlock": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "project": {
+              "dataType": "String",
+              "optional": true
+            },
+            "project_number": {
+              "dataType": "String",
+              "optional": true
+            },
+            "address": {
+              "dataType": "String",
+              "optional": true
+            },
+            "drawing_number": {
+              "dataType": "String",
+              "optional": true
+            },
+            "scale": {
+              "dataType": "String",
+              "optional": true
+            },
+            "date": {
+              "dataType": "String",
+              "optional": true
+            },
+            "drawn_by": {
+              "dataType": "String",
+              "optional": true
+            },
+            "checked_by": {
+              "dataType": "String",
+              "optional": true
+            },
+            "version": {
+              "dataType": "String",
               "optional": true
             }
           }
