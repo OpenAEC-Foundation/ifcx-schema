@@ -6,6 +6,10 @@ lezen.
 
 ## Volgende weekrelease
 
+Nog geen wijzigingen.
+
+## 2026.52.2
+
 ### Alle tools: welke definitie geldt
 
 - De [afspraak over definities in een bestand](parts/README.md#definities-in-een-bestand) is
