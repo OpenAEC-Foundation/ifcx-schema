@@ -6,7 +6,11 @@ lezen.
 
 ## Volgende weekrelease
 
-Nog geen wijzigingen.
+### Open Planner Studio
+
+- Nieuw en optioneel: `library` bij `openaec::ops::v2::document`. Daarin staat uit welke
+  resourcebibliotheek van het bedrijf een planning komt: het bedrijf, de versie van de
+  bibliotheek en welke kalenders en resources eruit komen.
 
 ## 2026.52.2
 
