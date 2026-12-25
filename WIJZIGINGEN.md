@@ -144,6 +144,11 @@ Te doen in Open BIM Suite. Blijf de oude vorm lezen.
 | `null` bij een leeg veld, zoals `crop` | veld weglaten |
 | lege `imports` | de release van het schema |
 
+### Open Calc Studio
+
+- Nieuwe optionele velden bij `openaec::calc::company`: `registrationNumber`, `vatNumber` en
+  `iban`. Bestaande bestanden blijven geldig.
+
 ### Open Requirements Studio
 
 - Nieuw: `openaec::requirements::project`, de moduleboom met de invoer per module. Het
