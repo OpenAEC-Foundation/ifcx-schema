@@ -6,7 +6,11 @@ lezen.
 
 ## Volgende weekrelease
 
-Nog geen wijzigingen.
+### Open Infra Studio
+
+- Nieuw: de eigenschappen van de grondwaterpeilbuis, onder
+  `openaec::infra::groundwater_tube::<eigenschap>`. Dat is de 48e soort. Bestaande
+  definities zijn gelijk gebleven.
 
 ## 2026.52.2
 

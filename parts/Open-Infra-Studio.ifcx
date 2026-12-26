@@ -1336,6 +1336,202 @@
         }
       }
     },
+    "openaec::infra::groundwater_tube::above_range": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::groundwater_tube::below_range": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::groundwater_tube::filter_bottom": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::groundwater_tube::filter_top": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::groundwater_tube::first_measured": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "openaec::infra::groundwater_tube::ground_level": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::groundwater_tube::highest_level": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::groundwater_tube::highest_measured": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "openaec::infra::groundwater_tube::last_level": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::groundwater_tube::last_level_status": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "approved",
+            "not_assessed",
+            "undecided",
+            "unknown",
+            "below_range",
+            "above_range"
+          ]
+        }
+      }
+    },
+    "openaec::infra::groundwater_tube::last_measured": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "openaec::infra::groundwater_tube::lowest_level": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "value": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "datum": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::infra::groundwater_tube::lowest_measured": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "openaec::infra::groundwater_tube::measurements": {
+      "value": {
+        "dataType": "Real"
+      }
+    },
+    "openaec::infra::groundwater_tube::number": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "openaec::infra::groundwater_tube::shape": {
+      "value": {
+        "dataType": "Enum",
+        "enumRestrictions": {
+          "options": [
+            "edited"
+          ]
+        }
+      }
+    },
+    "openaec::infra::groundwater_tube::tube": {
+      "value": {
+        "dataType": "String"
+      }
+    },
     "openaec::infra::gully::depth": {
       "value": {
         "dataType": "Real",
