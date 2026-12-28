@@ -145,6 +145,10 @@
                 }
               },
               "optional": true
+            },
+            "placement": {
+              "dataType": "Object",
+              "optional": true
             }
           }
         }
@@ -627,6 +631,29 @@
             "netDesignResistanceKn": {
               "dataType": "Real",
               "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::geotechniek::placement": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "calculationId": {
+              "dataType": "String"
+            },
+            "module": {
+              "dataType": "String"
+            },
+            "topLevel": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "bottomLevel": {
+              "dataType": "Real",
+              "quantityKind": "Length"
             }
           }
         }

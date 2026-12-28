@@ -6,6 +6,13 @@ lezen.
 
 ## Volgende weekrelease
 
+### Open Geotechniek Studio
+
+- Nieuw: `openaec::geotechniek::placement` op een element (paal, damwand, fundering op
+  staal) dat uit een geplaatste berekening komt, met de berekening, de module en de
+  peilen van boven- en onderkant. `openaec::geotechniek::calculation` krijgt het
+  optionele veld `placement`. Bestaande bestanden blijven geldig.
+
 ### Open Infra Studio
 
 - Nieuw: de eigenschappen van de grondwaterpeilbuis, onder
