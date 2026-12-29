@@ -6,6 +6,19 @@ lezen.
 
 ## Volgende weekrelease
 
+### Open Calc Studio
+
+Alleen nieuwe, optionele gegevens. Bestaande bestanden blijven geldig.
+
+- `openaec::calc::execution`: het afrekenen tijdens de uitvoering, met termijnen, mijlpalen,
+  de vastgelegde aanneemsom en meer- en minderwerk.
+- Bij `openaec::calc::contract` de ondertekenaars, de plaats en de keuze voor
+  ondertekenvakken, en bij `openaec::calc::reportSettings` de ondertekening van een rapport.
+- Bij een regel van `openaec::calc::measurements` het veld `source`: het rekenblad, de
+  PDF-meting of het model waar de maat uit komt.
+- Bij `openaec::calc::estimateLine` het veld `quantityPerItemUnit`: de hoeveelheid per
+  eenheid van de post.
+
 ### Open Geotechniek Studio
 
 - Nieuw: `openaec::geotechniek::placement` op een element (paal, damwand, fundering op
