@@ -236,6 +236,10 @@
               "dataType": "Real",
               "optional": true
             },
+            "quantityPerItemUnit": {
+              "dataType": "Real",
+              "optional": true
+            },
             "vatRate": {
               "dataType": "Enum",
               "enumRestrictions": {
@@ -481,6 +485,75 @@
                                           },
                                           "surchargePercentage": {
                                             "dataType": "Real",
+                                            "optional": true
+                                          },
+                                          "source": {
+                                            "dataType": "Object",
+                                            "objectRestrictions": {
+                                              "values": {
+                                                "source": {
+                                                  "dataType": "Enum",
+                                                  "enumRestrictions": {
+                                                    "options": [
+                                                      "spreadsheet",
+                                                      "pdf",
+                                                      "ifc"
+                                                    ]
+                                                  }
+                                                },
+                                                "sheet": {
+                                                  "dataType": "Reference",
+                                                  "optional": true
+                                                },
+                                                "cell": {
+                                                  "dataType": "String",
+                                                  "optional": true
+                                                },
+                                                "measurement": {
+                                                  "dataType": "String",
+                                                  "optional": true
+                                                },
+                                                "measure": {
+                                                  "dataType": "Enum",
+                                                  "enumRestrictions": {
+                                                    "options": [
+                                                      "length",
+                                                      "area",
+                                                      "sumOfLengths",
+                                                      "sumOfAreas"
+                                                    ]
+                                                  },
+                                                  "optional": true
+                                                },
+                                                "takeoffEntry": {
+                                                  "dataType": "String",
+                                                  "optional": true
+                                                },
+                                                "modelQuantity": {
+                                                  "dataType": "Enum",
+                                                  "enumRestrictions": {
+                                                    "options": [
+                                                      "volume",
+                                                      "area",
+                                                      "length",
+                                                      "count"
+                                                    ]
+                                                  },
+                                                  "optional": true
+                                                },
+                                                "dimension": {
+                                                  "dataType": "Enum",
+                                                  "enumRestrictions": {
+                                                    "options": [
+                                                      "count",
+                                                      "length",
+                                                      "width",
+                                                      "height"
+                                                    ]
+                                                  }
+                                                }
+                                              }
+                                            },
                                             "optional": true
                                           }
                                         }
@@ -1268,6 +1341,75 @@
                       },
                       "surchargePercentage": {
                         "dataType": "Real",
+                        "optional": true
+                      },
+                      "source": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "source": {
+                              "dataType": "Enum",
+                              "enumRestrictions": {
+                                "options": [
+                                  "spreadsheet",
+                                  "pdf",
+                                  "ifc"
+                                ]
+                              }
+                            },
+                            "sheet": {
+                              "dataType": "Reference",
+                              "optional": true
+                            },
+                            "cell": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "measurement": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "measure": {
+                              "dataType": "Enum",
+                              "enumRestrictions": {
+                                "options": [
+                                  "length",
+                                  "area",
+                                  "sumOfLengths",
+                                  "sumOfAreas"
+                                ]
+                              },
+                              "optional": true
+                            },
+                            "takeoffEntry": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "modelQuantity": {
+                              "dataType": "Enum",
+                              "enumRestrictions": {
+                                "options": [
+                                  "volume",
+                                  "area",
+                                  "length",
+                                  "count"
+                                ]
+                              },
+                              "optional": true
+                            },
+                            "dimension": {
+                              "dataType": "Enum",
+                              "enumRestrictions": {
+                                "options": [
+                                  "count",
+                                  "length",
+                                  "width",
+                                  "height"
+                                ]
+                              }
+                            }
+                          }
+                        },
                         "optional": true
                       },
                       "result": {
@@ -2287,6 +2429,35 @@
             },
             "headerLineColor": {
               "dataType": "String",
+              "optional": true
+            },
+            "signatures": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "showPlaceAndDate": {
+                    "dataType": "Boolean"
+                  },
+                  "place": {
+                    "dataType": "String"
+                  },
+                  "showPreparedBy": {
+                    "dataType": "Boolean"
+                  },
+                  "preparedBy": {
+                    "dataType": "String"
+                  },
+                  "showApprovedBy": {
+                    "dataType": "Boolean"
+                  },
+                  "approvedBy": {
+                    "dataType": "String"
+                  },
+                  "showClient": {
+                    "dataType": "Boolean"
+                  }
+                }
+              },
               "optional": true
             }
           }

@@ -6,6 +6,19 @@ lezen.
 
 ## Volgende weekrelease
 
+### Open Calc Studio
+
+Alleen nieuwe, optionele gegevens. Bestaande bestanden blijven geldig.
+
+- `openaec::calc::execution`: het afrekenen tijdens de uitvoering, met termijnen, mijlpalen,
+  de vastgelegde aanneemsom en meer- en minderwerk.
+- Bij `openaec::calc::contract` de ondertekenaars, de plaats en de keuze voor
+  ondertekenvakken, en bij `openaec::calc::reportSettings` de ondertekening van een rapport.
+- Bij een regel van `openaec::calc::measurements` het veld `source`: het rekenblad, de
+  PDF-meting of het model waar de maat uit komt.
+- Bij `openaec::calc::estimateLine` het veld `quantityPerItemUnit`: de hoeveelheid per
+  eenheid van de post.
+
 ### Open Geotechniek Studio
 
 - Nieuw: `openaec::geotechniek::placement` op een element (paal, damwand, fundering op
@@ -154,12 +167,6 @@ Te doen in Open BIM Suite. Blijf de oude vorm lezen.
 | `Height`, `Length` en `Volume` als tekst met eenheid | getal in m of m³ |
 | `null` bij een leeg veld, zoals `crop` | veld weglaten |
 | lege `imports` | de release van het schema |
-
-### Open Calc Studio
-
-- Nieuw en optioneel: `openaec::calc::execution`, het afrekenen tijdens de uitvoering: termijnen,
-  mijlpalen, de vastgelegde aanneemsom en meer- en minderwerk. Bij het contract komen de
-  ondertekenaars, de plaats en de keuze voor ondertekenvakken. Bestaande bestanden blijven geldig.
 
 ### Open Requirements Studio
 
