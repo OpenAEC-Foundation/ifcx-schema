@@ -519,6 +519,7 @@
                                                     "options": [
                                                       "length",
                                                       "area",
+                                                      "count",
                                                       "sumOfLengths",
                                                       "sumOfAreas"
                                                     ]
@@ -967,6 +968,14 @@
                         "dataType": "Real",
                         "optional": true
                       },
+                      "extraItem": {
+                        "dataType": "Reference",
+                        "optional": true
+                      },
+                      "extraQuantity": {
+                        "dataType": "Real",
+                        "optional": true
+                      },
                       "agreedDirectUnitCosts": {
                         "dataType": "Array",
                         "arrayRestrictions": {
@@ -1375,6 +1384,7 @@
                                 "options": [
                                   "length",
                                   "area",
+                                  "count",
                                   "sumOfLengths",
                                   "sumOfAreas"
                                 ]
@@ -1463,6 +1473,26 @@
             "dataBase64": {
               "dataType": "String"
             },
+            "dxfFrame": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "left": {
+                    "dataType": "Real"
+                  },
+                  "top": {
+                    "dataType": "Real"
+                  },
+                  "width": {
+                    "dataType": "Real"
+                  },
+                  "height": {
+                    "dataType": "Real"
+                  }
+                }
+              },
+              "optional": true
+            },
             "pageScales": {
               "dataType": "Array",
               "arrayRestrictions": {
@@ -1499,7 +1529,8 @@
                         "enumRestrictions": {
                           "options": [
                             "length",
-                            "area"
+                            "area",
+                            "count"
                           ]
                         }
                       },
@@ -1550,6 +1581,15 @@
                       },
                       "verified": {
                         "dataType": "Boolean",
+                        "optional": true
+                      },
+                      "shapes": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "String"
+                          }
+                        },
                         "optional": true
                       }
                     }
@@ -1930,6 +1970,7 @@
                       "options": [
                         "length",
                         "area",
+                        "count",
                         "sumOfLengths",
                         "sumOfAreas"
                       ]
