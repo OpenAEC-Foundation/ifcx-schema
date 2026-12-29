@@ -18,6 +18,11 @@ Alleen nieuwe, optionele gegevens. Bestaande bestanden blijven geldig.
   PDF-meting of het model waar de maat uit komt.
 - Bij `openaec::calc::estimateLine` het veld `quantityPerItemUnit`: de hoeveelheid per
   eenheid van de post.
+- Bij `openaec::calc::pdfSource` beschrijft `dxfFrame` het tekengebied van een DXF.
+  Een meting kan ook vormen (`shapes`) bevatten. Het nieuwe type `count` staat voor
+  een telling en kan als bron dienen voor een hoeveelheid of meetregel.
+- Bij meerwerk in `openaec::calc::execution` verwijst `extraItem` naar een bestaande
+  contractpost en geeft `extraQuantity` de extra hoeveelheid aan.
 
 ### Open Geotechniek Studio
 
