@@ -899,6 +899,70 @@
               "dataType": "String",
               "optional": true
             },
+            "deletionsPath": {
+              "dataType": "String",
+              "optional": true
+            },
+            "meshTriangles": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "meshSha256": {
+              "dataType": "String",
+              "optional": true
+            },
+            "meshPath": {
+              "dataType": "String",
+              "optional": true
+            },
+            "meshHidden": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "colouredPoints": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "coloursSha256": {
+              "dataType": "String",
+              "optional": true
+            },
+            "coloursPath": {
+              "dataType": "String",
+              "optional": true
+            },
+            "faces": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "facesSha256": {
+              "dataType": "String",
+              "optional": true
+            },
+            "facesPath": {
+              "dataType": "String",
+              "optional": true
+            },
+            "facesHidden": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "meshTexturePages": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "meshTextureSha256": {
+              "dataType": "String",
+              "optional": true
+            },
+            "meshTexturePath": {
+              "dataType": "String",
+              "optional": true
+            },
+            "meshTextureHidden": {
+              "dataType": "Boolean",
+              "optional": true
+            },
             "hiddenClasses": {
               "dataType": "Array",
               "optional": true,

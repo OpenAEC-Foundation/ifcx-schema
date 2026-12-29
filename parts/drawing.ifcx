@@ -175,6 +175,11 @@
         }
       }
     },
+    "openaec::drawing::subject": {
+      "value": {
+        "dataType": "Reference"
+      }
+    },
     "openaec::drawing::textstyle": {
       "value": {
         "dataType": "Object",

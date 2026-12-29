@@ -1,0 +1,59 @@
+{
+  "header": {
+    "id": "urn:openaec:voorbeeld:projectie-laag",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-23T00:00:00Z"
+  },
+  "imports": [
+    {
+      "uri": "urn:openaec:schema:ontwikkeling"
+    }
+  ],
+  "schemas": {},
+  "data": [
+    {
+      "path": "26d1afd9-e640-53e8-8b83-78dc70fe0a96",
+      "attributes": {
+        "openaec::projection::view": {
+          "source": "44afe2ad-6176-519c-8533-d5266b2f6b68",
+          "storey": "038edea2-eb09-5844-b76c-f92f43c9ff30",
+          "kind": "downwardPlan",
+          "direction": "negativeZ",
+          "cutOffsetM": 1.2,
+          "depthM": 1.3,
+          "output": "cut-and-projected",
+          "generator": "Open BIM Drawing",
+          "generatorVersion": "841851f55",
+          "sourceRevision": "r1"
+        }
+      }
+    },
+    {
+      "path": "2fe347ff-6d30-527f-b1e1-6ed192e9cf28",
+      "attributes": {
+        "openaec::projection::source": {
+          "view": "26d1afd9-e640-53e8-8b83-78dc70fe0a96",
+          "role": "Cut",
+          "elements": [
+            "4ef5bff8-6b26-556d-83b2-d25cdb1cab32",
+            "94389949-e8a0-514b-a746-573f1f7d986e"
+          ]
+        }
+      }
+    },
+    {
+      "path": "4214b75a-2b69-55eb-ae53-b02c61c12116",
+      "attributes": {
+        "openaec::projection::source": {
+          "view": "26d1afd9-e640-53e8-8b83-78dc70fe0a96",
+          "role": "Projected",
+          "elements": [
+            "4ef5bff8-6b26-556d-83b2-d25cdb1cab32"
+          ]
+        }
+      }
+    }
+  ]
+}

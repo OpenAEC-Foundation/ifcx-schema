@@ -1,0 +1,84 @@
+{
+  "header": {
+    "id": "urn:openaec:voorbeeld:projectie-lijnen",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-23T00:00:00Z"
+  },
+  "imports": [
+    {
+      "uri": "urn:openaec:schema:ontwikkeling"
+    }
+  ],
+  "schemas": {},
+  "data": [
+    {
+      "path": "b771b2de-8d6e-5c64-8e7a-0c5e30c5c030",
+      "children": {
+        "b687b8b0-35da-560f-ae28-41d7af99fb0a": "a5be95ed-311b-57ba-b4f7-e5df9677ebc5",
+        "af0a5676-d502-5287-a915-c73c48253a83": "e3e7a1d7-8823-579c-a829-2ef853bb915e"
+      },
+      "attributes": {
+        "ifccad::drawing": {
+          "lengthUnit": "mm"
+        }
+      }
+    },
+    {
+      "path": "e3e7a1d7-8823-579c-a829-2ef853bb915e",
+      "attributes": {
+        "ifccad::layer::name": "Bouwkundig"
+      }
+    },
+    {
+      "path": "a5be95ed-311b-57ba-b4f7-e5df9677ebc5",
+      "children": {
+        "7d779724-bfbf-5d1a-9f27-0ffa357fb6f9": "2fe347ff-6d30-527f-b1e1-6ed192e9cf28",
+        "f3015d50-0c56-5c81-8098-12346f376375": "4214b75a-2b69-55eb-ae53-b02c61c12116"
+      },
+      "attributes": {
+        "ifccad::layout": {
+          "kind": "Model",
+          "tabIndex": 0
+        },
+        "ifccad::drawOrder": [
+          "7d779724-bfbf-5d1a-9f27-0ffa357fb6f9",
+          "f3015d50-0c56-5c81-8098-12346f376375"
+        ]
+      }
+    },
+    {
+      "path": "2fe347ff-6d30-527f-b1e1-6ed192e9cf28",
+      "attributes": {
+        "ifccad::entity::layer": "e3e7a1d7-8823-579c-a829-2ef853bb915e",
+        "ifccad::geom::lineSegment": {
+          "start": [
+            0,
+            0
+          ],
+          "end": [
+            200,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "path": "4214b75a-2b69-55eb-ae53-b02c61c12116",
+      "attributes": {
+        "ifccad::entity::layer": "e3e7a1d7-8823-579c-a829-2ef853bb915e",
+        "ifccad::geom::lineSegment": {
+          "start": [
+            200,
+            0
+          ],
+          "end": [
+            1800,
+            0
+          ]
+        }
+      }
+    }
+  ]
+}

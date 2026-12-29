@@ -1,0 +1,6688 @@
+{
+  "header": {
+    "id": "urn:openaec:schema:open-2d-studio",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "1.0.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-23T00:00:00Z"
+  },
+  "imports": [],
+  "schemas": {
+    "openaec::studio2d::arc": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "center": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "radius": {
+              "dataType": "Real"
+            },
+            "startAngle": {
+              "dataType": "Real"
+            },
+            "endAngle": {
+              "dataType": "Real"
+            },
+            "showCenterMark": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::beam": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "start": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "end": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "profileType": {
+              "dataType": "String"
+            },
+            "profileParameters": {
+              "dataType": "Object"
+            },
+            "presetId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "presetName": {
+              "dataType": "String",
+              "optional": true
+            },
+            "flangeWidth": {
+              "dataType": "Real"
+            },
+            "justification": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "bottom",
+                  "center",
+                  "left",
+                  "right",
+                  "top"
+                ]
+              }
+            },
+            "material": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "aluminum",
+                  "cold-formed-steel",
+                  "concrete",
+                  "other",
+                  "steel",
+                  "timber"
+                ]
+              }
+            },
+            "showCenterline": {
+              "dataType": "Boolean"
+            },
+            "showLabel": {
+              "dataType": "Boolean"
+            },
+            "labelText": {
+              "dataType": "String",
+              "optional": true
+            },
+            "rotation": {
+              "dataType": "Real"
+            },
+            "viewMode": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "elevation",
+                  "plan",
+                  "section",
+                  "side"
+                ]
+              },
+              "optional": true
+            },
+            "startCap": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "butt",
+                  "miter"
+                ]
+              },
+              "optional": true
+            },
+            "endCap": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "butt",
+                  "miter"
+                ]
+              },
+              "optional": true
+            },
+            "startMiterAngle": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "endMiterAngle": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "bulge": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "plateSystemId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "plateSystemRole": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "edge",
+                  "joist"
+                ]
+              },
+              "optional": true
+            },
+            "exposureClasses": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "top": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "bottom": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "left": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "right": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::blockInstance": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "blockDefinitionId": {
+              "dataType": "String"
+            },
+            "position": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "rotation": {
+              "dataType": "Real"
+            },
+            "scaleX": {
+              "dataType": "Real"
+            },
+            "scaleY": {
+              "dataType": "Real"
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::circle": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "center": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "radius": {
+              "dataType": "Real"
+            },
+            "showCenterMark": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::column": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "position": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "width": {
+              "dataType": "Real"
+            },
+            "depth": {
+              "dataType": "Real"
+            },
+            "rotation": {
+              "dataType": "Real"
+            },
+            "material": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "concrete",
+                  "steel",
+                  "timber"
+                ]
+              }
+            },
+            "profile": {
+              "dataType": "String",
+              "optional": true
+            },
+            "section": {
+              "dataType": "String",
+              "optional": true
+            },
+            "baseLevel": {
+              "dataType": "String",
+              "optional": true
+            },
+            "topLevel": {
+              "dataType": "String",
+              "optional": true
+            },
+            "baseOffset": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "topOffset": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "exposureClasses": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "top": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "bottom": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "left": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "right": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::cpt": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "position": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "name": {
+              "dataType": "String"
+            },
+            "fontSize": {
+              "dataType": "Real"
+            },
+            "markerSize": {
+              "dataType": "Real"
+            },
+            "foundationAdvice": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "pileOptions": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "pileType": {
+                              "dataType": "Enum",
+                              "enumRestrictions": {
+                                "options": [
+                                  "prefab-concrete",
+                                  "screw",
+                                  "steel-tube",
+                                  "vibro"
+                                ]
+                              }
+                            },
+                            "dimension": {
+                              "dataType": "String"
+                            },
+                            "bearingCapacityPerLevel": {
+                              "dataType": "Array",
+                              "arrayRestrictions": {
+                                "value": {
+                                  "dataType": "Object",
+                                  "objectRestrictions": {
+                                    "values": {
+                                      "depth": {
+                                        "dataType": "Real"
+                                      },
+                                      "capacity": {
+                                        "dataType": "Real"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "puntniveauNAP": {
+                              "dataType": "Real",
+                              "optional": true
+                            },
+                            "bkPaalPeil": {
+                              "dataType": "Real",
+                              "optional": true
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "kleefmeting": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "waterspanning": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "uitgevoerd": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "depth": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "cptData": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "depth": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Real"
+                      }
+                    }
+                  },
+                  "qc": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Real"
+                      }
+                    }
+                  },
+                  "fs": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Real"
+                      }
+                    }
+                  },
+                  "rf": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Real"
+                      }
+                    },
+                    "optional": true
+                  },
+                  "sourceFile": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::detailLine": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "start": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "end": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "thickness": {
+              "dataType": "Real"
+            },
+            "detailLineTypeId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "patternType": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "crosshatch",
+                  "custom",
+                  "diagonal",
+                  "insulation-nen47",
+                  "insulation-us",
+                  "solid"
+                ]
+              }
+            },
+            "patternAngle": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "patternScale": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "patternColor": {
+              "dataType": "String",
+              "optional": true
+            },
+            "backgroundColor": {
+              "dataType": "String",
+              "optional": true
+            },
+            "justification": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "center",
+                  "left",
+                  "right"
+                ]
+              },
+              "optional": true
+            },
+            "ifcClass": {
+              "dataType": "String",
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::dimension": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "dimensionType": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "aligned",
+                  "angular",
+                  "arc-length",
+                  "diameter",
+                  "linear",
+                  "radius"
+                ]
+              }
+            },
+            "points": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "x": {
+                        "dataType": "Real"
+                      },
+                      "y": {
+                        "dataType": "Real"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "dimensionLineOffset": {
+              "dataType": "Real"
+            },
+            "linearDirection": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "horizontal",
+                  "vertical"
+                ]
+              },
+              "optional": true
+            },
+            "references": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "shapeId": {
+                        "dataType": "String"
+                      },
+                      "snapType": {
+                        "dataType": "Enum",
+                        "enumRestrictions": {
+                          "options": [
+                            "alignment",
+                            "center",
+                            "endpoint",
+                            "grid",
+                            "intersection",
+                            "midpoint",
+                            "nearest",
+                            "origin",
+                            "parallel",
+                            "perpendicular",
+                            "tangent"
+                          ]
+                        }
+                      },
+                      "pointIndex": {
+                        "dataType": "Real",
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "value": {
+              "dataType": "String"
+            },
+            "valueOverridden": {
+              "dataType": "Boolean"
+            },
+            "prefix": {
+              "dataType": "String",
+              "optional": true
+            },
+            "suffix": {
+              "dataType": "String",
+              "optional": true
+            },
+            "dimensionStyle": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "arrowType": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "circle",
+                        "dot",
+                        "filled",
+                        "none",
+                        "open",
+                        "slash",
+                        "tick"
+                      ]
+                    }
+                  },
+                  "arrowSize": {
+                    "dataType": "Real"
+                  },
+                  "extensionLineGap": {
+                    "dataType": "Real"
+                  },
+                  "extensionLineOvershoot": {
+                    "dataType": "Real"
+                  },
+                  "textHeight": {
+                    "dataType": "Real"
+                  },
+                  "textPlacement": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "above",
+                        "below",
+                        "centered"
+                      ]
+                    }
+                  },
+                  "lineColor": {
+                    "dataType": "String"
+                  },
+                  "textColor": {
+                    "dataType": "String"
+                  },
+                  "precision": {
+                    "dataType": "Real"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real",
+                    "optional": true
+                  },
+                  "dotFilled": {
+                    "dataType": "Boolean",
+                    "optional": true
+                  },
+                  "noThousandsSeparator": {
+                    "dataType": "Boolean",
+                    "optional": true
+                  },
+                  "tickMarkType": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "circle",
+                        "dot",
+                        "filled",
+                        "none",
+                        "open",
+                        "slash",
+                        "tick"
+                      ]
+                    },
+                    "optional": true
+                  },
+                  "extensionLineLength": {
+                    "dataType": "Real",
+                    "optional": true
+                  },
+                  "extensionLineOffset": {
+                    "dataType": "Real",
+                    "optional": true
+                  },
+                  "textPosition": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "above",
+                        "below",
+                        "center"
+                      ]
+                    },
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "dimensionLocked": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "textOffset": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              },
+              "optional": true
+            },
+            "witnessLineGaps": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Real"
+                }
+              },
+              "optional": true
+            },
+            "isGridDimension": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "linkedGridlineIds": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              },
+              "optional": true
+            },
+            "dimensionStyleName": {
+              "dataType": "String",
+              "optional": true
+            },
+            "isPileDimension": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "linkedPileIds": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              },
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::document": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "version": {
+              "dataType": "Integer"
+            },
+            "lengthUnit": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "mm"
+                ]
+              }
+            },
+            "name": {
+              "dataType": "String"
+            },
+            "createdAt": {
+              "dataType": "String"
+            },
+            "modifiedAt": {
+              "dataType": "String"
+            },
+            "activeDrawingId": {
+              "dataType": "Reference",
+              "optional": true
+            },
+            "activeSheetId": {
+              "dataType": "Reference",
+              "optional": true
+            },
+            "activeLayerId": {
+              "dataType": "Reference",
+              "optional": true
+            },
+            "settings": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "gridSize": {
+                    "dataType": "Real"
+                  },
+                  "gridVisible": {
+                    "dataType": "Boolean"
+                  },
+                  "snapEnabled": {
+                    "dataType": "Boolean"
+                  }
+                }
+              },
+              "optional": true
+            },
+            "savedPrintPresets": {
+              "dataType": "Object",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::drawing": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "String"
+            },
+            "boundary": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  },
+                  "width": {
+                    "dataType": "Real"
+                  },
+                  "height": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "scale": {
+              "dataType": "Real"
+            },
+            "drawingType": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "plan",
+                  "section",
+                  "standalone"
+                ]
+              }
+            },
+            "planSubtype": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "area-plan",
+                  "floor-plan",
+                  "pile-plan",
+                  "structural-plan"
+                ]
+              },
+              "optional": true
+            },
+            "storeyId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "linkedSectionCalloutId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "sectionReferences": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "sourceDrawingId": {
+                        "dataType": "String"
+                      },
+                      "sourceShapeId": {
+                        "dataType": "String"
+                      },
+                      "position": {
+                        "dataType": "Real"
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "createdAt": {
+              "dataType": "String"
+            },
+            "modifiedAt": {
+              "dataType": "String"
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::ellipse": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "center": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "radiusX": {
+              "dataType": "Real"
+            },
+            "radiusY": {
+              "dataType": "Real"
+            },
+            "rotation": {
+              "dataType": "Real"
+            },
+            "startAngle": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "endAngle": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::filledRegionType": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "String"
+            },
+            "isBuiltIn": {
+              "dataType": "Boolean"
+            },
+            "fgPatternType": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "crosshatch",
+                  "custom",
+                  "diagonal",
+                  "dots",
+                  "horizontal",
+                  "solid",
+                  "vertical"
+                ]
+              }
+            },
+            "fgPatternAngle": {
+              "dataType": "Real"
+            },
+            "fgPatternScale": {
+              "dataType": "Real"
+            },
+            "fgColor": {
+              "dataType": "String"
+            },
+            "fgCustomPatternId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "bgPatternType": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "crosshatch",
+                  "custom",
+                  "diagonal",
+                  "dots",
+                  "horizontal",
+                  "solid",
+                  "vertical"
+                ]
+              },
+              "optional": true
+            },
+            "bgPatternAngle": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "bgPatternScale": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "bgColor": {
+              "dataType": "String",
+              "optional": true
+            },
+            "bgCustomPatternId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "backgroundColor": {
+              "dataType": "String",
+              "optional": true
+            },
+            "masking": {
+              "dataType": "Boolean"
+            },
+            "lineWeight": {
+              "dataType": "Real"
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::foundationZone": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "contourPoints": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "x": {
+                        "dataType": "Real"
+                      },
+                      "y": {
+                        "dataType": "Real"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "cptId": {
+              "dataType": "String"
+            },
+            "selectedPileOption": {
+              "dataType": "String",
+              "optional": true
+            },
+            "fillColor": {
+              "dataType": "String",
+              "optional": true
+            },
+            "fillOpacity": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::gridline": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "start": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "end": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "label": {
+              "dataType": "String"
+            },
+            "bubblePosition": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "both",
+                  "end",
+                  "start"
+                ]
+              }
+            },
+            "bubbleRadius": {
+              "dataType": "Real"
+            },
+            "fontSize": {
+              "dataType": "Real"
+            },
+            "projectGridId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::hatch": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "points": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "x": {
+                        "dataType": "Real"
+                      },
+                      "y": {
+                        "dataType": "Real"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "bulge": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Real"
+                }
+              },
+              "optional": true
+            },
+            "patternType": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "crosshatch",
+                  "custom",
+                  "diagonal",
+                  "dots",
+                  "horizontal",
+                  "solid",
+                  "vertical"
+                ]
+              }
+            },
+            "patternAngle": {
+              "dataType": "Real"
+            },
+            "patternScale": {
+              "dataType": "Real"
+            },
+            "fillColor": {
+              "dataType": "String"
+            },
+            "customPatternId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "bgPatternType": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "crosshatch",
+                  "custom",
+                  "diagonal",
+                  "dots",
+                  "horizontal",
+                  "solid",
+                  "vertical"
+                ]
+              },
+              "optional": true
+            },
+            "bgPatternAngle": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "bgPatternScale": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "bgFillColor": {
+              "dataType": "String",
+              "optional": true
+            },
+            "bgCustomPatternId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "backgroundColor": {
+              "dataType": "String",
+              "optional": true
+            },
+            "masking": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "filledRegionTypeId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "boundaryVisible": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "innerLoops": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "value": {
+                      "dataType": "Object",
+                      "objectRestrictions": {
+                        "values": {
+                          "x": {
+                            "dataType": "Real"
+                          },
+                          "y": {
+                            "dataType": "Real"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::hatchPattern": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "String"
+            },
+            "description": {
+              "dataType": "String",
+              "optional": true
+            },
+            "scaleType": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "drafting",
+                  "model"
+                ]
+              }
+            },
+            "source": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "builtin",
+                  "imported",
+                  "project",
+                  "user"
+                ]
+              }
+            },
+            "sourceFormat": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "pat",
+                  "svg"
+                ]
+              },
+              "optional": true
+            },
+            "lineFamilies": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "angle": {
+                        "dataType": "Real"
+                      },
+                      "originX": {
+                        "dataType": "Real"
+                      },
+                      "originY": {
+                        "dataType": "Real"
+                      },
+                      "deltaX": {
+                        "dataType": "Real"
+                      },
+                      "deltaY": {
+                        "dataType": "Real"
+                      },
+                      "dashPattern": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Real"
+                          }
+                        },
+                        "optional": true
+                      },
+                      "strokeWidth": {
+                        "dataType": "Real",
+                        "optional": true
+                      },
+                      "strokeColor": {
+                        "dataType": "String",
+                        "optional": true
+                      },
+                      "barRatio": {
+                        "dataType": "Real",
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "svgPreview": {
+              "dataType": "String",
+              "optional": true
+            },
+            "createdAt": {
+              "dataType": "String",
+              "optional": true
+            },
+            "modifiedAt": {
+              "dataType": "String",
+              "optional": true
+            },
+            "category": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "basic",
+                  "custom",
+                  "geometric",
+                  "hatching",
+                  "material"
+                ]
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::image": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "position": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "width": {
+              "dataType": "Real"
+            },
+            "height": {
+              "dataType": "Real"
+            },
+            "rotation": {
+              "dataType": "Real"
+            },
+            "imageData": {
+              "dataType": "String"
+            },
+            "sourcePath": {
+              "dataType": "String",
+              "optional": true
+            },
+            "originalWidth": {
+              "dataType": "Real"
+            },
+            "originalHeight": {
+              "dataType": "Real"
+            },
+            "opacity": {
+              "dataType": "Real"
+            },
+            "maintainAspectRatio": {
+              "dataType": "Boolean"
+            },
+            "isUnderlay": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "sourceFileName": {
+              "dataType": "String",
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::label": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "position": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "targetShapeId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "template": {
+              "dataType": "String"
+            },
+            "displayText": {
+              "dataType": "String"
+            },
+            "labelTypeId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "textHeight": {
+              "dataType": "Real"
+            },
+            "rotation": {
+              "dataType": "Real"
+            },
+            "showLeader": {
+              "dataType": "Boolean"
+            },
+            "leaderPoints": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "x": {
+                        "dataType": "Real"
+                      },
+                      "y": {
+                        "dataType": "Real"
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "arrowType": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "dot",
+                  "filled",
+                  "none",
+                  "open",
+                  "tick"
+                ]
+              },
+              "optional": true
+            },
+            "arrowSize": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "unit": {
+              "dataType": "String",
+              "optional": true
+            },
+            "decimalPlaces": {
+              "dataType": "Real"
+            },
+            "prefix": {
+              "dataType": "String",
+              "optional": true
+            },
+            "suffix": {
+              "dataType": "String",
+              "optional": true
+            },
+            "lineColor": {
+              "dataType": "String",
+              "optional": true
+            },
+            "textColor": {
+              "dataType": "String",
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::layer": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "String"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "color": {
+              "dataType": "String"
+            },
+            "lineStyle": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "center",
+                  "dashdot",
+                  "dashed",
+                  "dotted",
+                  "solid"
+                ]
+              }
+            },
+            "lineWidth": {
+              "dataType": "Real"
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::level": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "start": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "end": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "label": {
+              "dataType": "String"
+            },
+            "labelPosition": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "both",
+                  "end",
+                  "start"
+                ]
+              }
+            },
+            "bubbleRadius": {
+              "dataType": "Real"
+            },
+            "fontSize": {
+              "dataType": "Real"
+            },
+            "elevation": {
+              "dataType": "Real"
+            },
+            "peil": {
+              "dataType": "Real"
+            },
+            "description": {
+              "dataType": "String",
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::line": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "start": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "end": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::parametricShape": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "parametricType": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "profile"
+                ]
+              }
+            },
+            "profileType": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "angle",
+                  "channel",
+                  "concrete-rect",
+                  "concrete-round",
+                  "concrete-tee",
+                  "custom",
+                  "generic-circ",
+                  "generic-rect",
+                  "hss-rect",
+                  "hss-round",
+                  "i-beam",
+                  "plate",
+                  "round-bar",
+                  "tee",
+                  "timber-rect",
+                  "timber-round"
+                ]
+              }
+            },
+            "parameters": {
+              "dataType": "Object"
+            },
+            "presetId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "standard": {
+              "dataType": "String",
+              "optional": true
+            },
+            "showLabel": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "labelText": {
+              "dataType": "String",
+              "optional": true
+            },
+            "generatedGeometry": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "outlines": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Object",
+                            "objectRestrictions": {
+                              "values": {
+                                "x": {
+                                  "dataType": "Real"
+                                },
+                                "y": {
+                                  "dataType": "Real"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "closed": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Boolean"
+                      }
+                    }
+                  },
+                  "center": {
+                    "dataType": "Object",
+                    "objectRestrictions": {
+                      "values": {
+                        "x": {
+                          "dataType": "Real"
+                        },
+                        "y": {
+                          "dataType": "Real"
+                        }
+                      }
+                    }
+                  },
+                  "bounds": {
+                    "dataType": "Object",
+                    "objectRestrictions": {
+                      "values": {
+                        "minX": {
+                          "dataType": "Real"
+                        },
+                        "minY": {
+                          "dataType": "Real"
+                        },
+                        "maxX": {
+                          "dataType": "Real"
+                        },
+                        "maxY": {
+                          "dataType": "Real"
+                        }
+                      }
+                    }
+                  },
+                  "generatedAt": {
+                    "dataType": "Real"
+                  },
+                  "arcSegments": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Object",
+                            "objectRestrictions": {
+                              "values": {
+                                "startIndex": {
+                                  "dataType": "Real"
+                                },
+                                "endIndex": {
+                                  "dataType": "Real"
+                                },
+                                "center": {
+                                  "dataType": "Object",
+                                  "objectRestrictions": {
+                                    "values": {
+                                      "x": {
+                                        "dataType": "Real"
+                                      },
+                                      "y": {
+                                        "dataType": "Real"
+                                      }
+                                    }
+                                  }
+                                },
+                                "radius": {
+                                  "dataType": "Real"
+                                },
+                                "startAngle": {
+                                  "dataType": "Real"
+                                },
+                                "endAngle": {
+                                  "dataType": "Real"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "position": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "rotation": {
+              "dataType": "Real"
+            },
+            "scale": {
+              "dataType": "Real"
+            },
+            "exploded": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "constraintGraph": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "parameters": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "id": {
+                              "dataType": "String"
+                            },
+                            "name": {
+                              "dataType": "String"
+                            },
+                            "formula": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "unit": {
+                              "dataType": "Enum",
+                              "enumRestrictions": {
+                                "options": [
+                                  "MPa",
+                                  "deg",
+                                  "ft",
+                                  "in",
+                                  "kN",
+                                  "kg",
+                                  "m",
+                                  "mm",
+                                  "mm2",
+                                  "mm3",
+                                  "mm4",
+                                  "none",
+                                  "rad",
+                                  "ratio"
+                                ]
+                              }
+                            },
+                            "min": {
+                              "dataType": "Real",
+                              "optional": true
+                            },
+                            "max": {
+                              "dataType": "Real",
+                              "optional": true
+                            },
+                            "group": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "isReadOnly": {
+                              "dataType": "Boolean",
+                              "optional": true
+                            },
+                            "type": {
+                              "dataType": "Enum",
+                              "enumRestrictions": {
+                                "options": [
+                                  "boolean",
+                                  "integer",
+                                  "number",
+                                  "string"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "vertices": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "id": {
+                              "dataType": "String"
+                            },
+                            "xParamId": {
+                              "dataType": "String"
+                            },
+                            "yParamId": {
+                              "dataType": "String"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "edges": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "id": {
+                              "dataType": "String"
+                            },
+                            "startVertexId": {
+                              "dataType": "String"
+                            },
+                            "endVertexId": {
+                              "dataType": "String"
+                            },
+                            "type": {
+                              "dataType": "Enum",
+                              "enumRestrictions": {
+                                "options": [
+                                  "arc",
+                                  "line"
+                                ]
+                              }
+                            },
+                            "lengthParamId": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "angleParamId": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "bulge": {
+                              "dataType": "Real",
+                              "optional": true
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "constraintGraph": {
+                    "dataType": "Object",
+                    "objectRestrictions": {
+                      "values": {
+                        "nodes": {
+                          "dataType": "Object"
+                        },
+                        "solveOrder": {
+                          "dataType": "Array",
+                          "arrayRestrictions": {
+                            "value": {
+                              "dataType": "String"
+                            }
+                          }
+                        },
+                        "globalParameters": {
+                          "dataType": "Object"
+                        },
+                        "isDirty": {
+                          "dataType": "Boolean"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "metadata": {
+              "dataType": "Object",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::pile": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "position": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "diameter": {
+              "dataType": "Real"
+            },
+            "label": {
+              "dataType": "String"
+            },
+            "fontSize": {
+              "dataType": "Real"
+            },
+            "showCross": {
+              "dataType": "Boolean"
+            },
+            "contourType": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "circle",
+                  "diamond",
+                  "diamond-circle",
+                  "double-circle",
+                  "octagon",
+                  "square",
+                  "triangle-circle"
+                ]
+              },
+              "optional": true
+            },
+            "fillPattern": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "pileNumber": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "cutoffLevel": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "tipLevel": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "pileType": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "prefab-concrete",
+                  "screw",
+                  "steel-tube",
+                  "vibro"
+                ]
+              },
+              "optional": true
+            },
+            "pileTypeId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "pileSymbol": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "cross",
+                  "diamond",
+                  "filled-circle",
+                  "open-circle",
+                  "plus",
+                  "square",
+                  "star",
+                  "triangle"
+                ]
+              },
+              "optional": true
+            },
+            "cptId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "puntniveauNAP": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "puntniveauFromArea": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "bkPaalPeil": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::pileType": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "String"
+            },
+            "shape": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "round",
+                  "square"
+                ]
+              }
+            },
+            "method": {
+              "dataType": "String"
+            },
+            "defaultDiameter": {
+              "dataType": "Real"
+            },
+            "ifcPredefinedType": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "BORED",
+                  "COHESION",
+                  "DRIVEN",
+                  "FRICTION",
+                  "JETGROUTING",
+                  "SUPPORT",
+                  "USERDEFINED"
+                ]
+              }
+            },
+            "description": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::plateSystem": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "contourPoints": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "x": {
+                        "dataType": "Real"
+                      },
+                      "y": {
+                        "dataType": "Real"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "contourBulges": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Real"
+                }
+              },
+              "optional": true
+            },
+            "systemType": {
+              "dataType": "String"
+            },
+            "mainProfile": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "profileType": {
+                    "dataType": "String"
+                  },
+                  "width": {
+                    "dataType": "Real"
+                  },
+                  "height": {
+                    "dataType": "Real"
+                  },
+                  "spacing": {
+                    "dataType": "Real"
+                  },
+                  "direction": {
+                    "dataType": "Real"
+                  },
+                  "material": {
+                    "dataType": "String"
+                  },
+                  "profileId": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "edgeProfile": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "profileType": {
+                    "dataType": "String"
+                  },
+                  "width": {
+                    "dataType": "Real"
+                  },
+                  "height": {
+                    "dataType": "Real"
+                  },
+                  "material": {
+                    "dataType": "String"
+                  },
+                  "profileId": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
+            "layers": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "name": {
+                        "dataType": "String"
+                      },
+                      "thickness": {
+                        "dataType": "Real"
+                      },
+                      "material": {
+                        "dataType": "String"
+                      },
+                      "position": {
+                        "dataType": "Enum",
+                        "enumRestrictions": {
+                          "options": [
+                            "bottom",
+                            "top"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "edgeBeamEnabled": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Boolean"
+                }
+              },
+              "optional": true
+            },
+            "childShapeIds": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              },
+              "optional": true
+            },
+            "openings": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "id": {
+                        "dataType": "String"
+                      },
+                      "position": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "x": {
+                              "dataType": "Real"
+                            },
+                            "y": {
+                              "dataType": "Real"
+                            }
+                          }
+                        }
+                      },
+                      "width": {
+                        "dataType": "Real"
+                      },
+                      "height": {
+                        "dataType": "Real"
+                      },
+                      "rotation": {
+                        "dataType": "Real",
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "name": {
+              "dataType": "String",
+              "optional": true
+            },
+            "fillColor": {
+              "dataType": "String",
+              "optional": true
+            },
+            "fillOpacity": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::point": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "position": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::polyline": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "points": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "x": {
+                        "dataType": "Real"
+                      },
+                      "y": {
+                        "dataType": "Real"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "closed": {
+              "dataType": "Boolean"
+            },
+            "bulge": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Real"
+                }
+              },
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::projectInfo": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "address": {
+              "dataType": "String"
+            },
+            "architect": {
+              "dataType": "String"
+            },
+            "contractor": {
+              "dataType": "String"
+            },
+            "phase": {
+              "dataType": "String"
+            },
+            "status": {
+              "dataType": "String"
+            },
+            "discipline": {
+              "dataType": "String"
+            },
+            "startDate": {
+              "dataType": "String"
+            },
+            "endDate": {
+              "dataType": "String"
+            },
+            "customFields": {
+              "dataType": "Object"
+            },
+            "erpnext": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "enabled": {
+                    "dataType": "Boolean"
+                  },
+                  "url": {
+                    "dataType": "String"
+                  },
+                  "linkedProjectId": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::projectStructure": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "siteName": {
+              "dataType": "String"
+            },
+            "buildings": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "id": {
+                        "dataType": "String"
+                      },
+                      "name": {
+                        "dataType": "String"
+                      },
+                      "storeys": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Object",
+                            "objectRestrictions": {
+                              "values": {
+                                "id": {
+                                  "dataType": "String"
+                                },
+                                "name": {
+                                  "dataType": "String"
+                                },
+                                "elevation": {
+                                  "dataType": "Real"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "seaLevelDatum": {
+              "dataType": "Real"
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::puntniveau": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "points": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "x": {
+                        "dataType": "Real"
+                      },
+                      "y": {
+                        "dataType": "Real"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "puntniveauNAP": {
+              "dataType": "Real"
+            },
+            "fontSize": {
+              "dataType": "Real"
+            },
+            "labelPosition": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              },
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::query": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "String"
+            },
+            "description": {
+              "dataType": "String",
+              "optional": true
+            },
+            "sql": {
+              "dataType": "String"
+            },
+            "category": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "analysis",
+                  "custom",
+                  "quantity-takeoff",
+                  "schedule"
+                ]
+              }
+            },
+            "createdAt": {
+              "dataType": "String"
+            },
+            "modifiedAt": {
+              "dataType": "String"
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::rebar": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "position": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "diameter": {
+              "dataType": "Real"
+            },
+            "barMark": {
+              "dataType": "String"
+            },
+            "count": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "spacing": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "length": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "bendShape": {
+              "dataType": "String",
+              "optional": true
+            },
+            "viewMode": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "cross-section",
+                  "longitudinal"
+                ]
+              },
+              "optional": true
+            },
+            "endPoint": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              },
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::rectangle": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "topLeft": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "width": {
+              "dataType": "Real"
+            },
+            "height": {
+              "dataType": "Real"
+            },
+            "rotation": {
+              "dataType": "Real"
+            },
+            "cornerRadius": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::sectionCallout": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "calloutType": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "detail",
+                  "section"
+                ]
+              }
+            },
+            "start": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "end": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "label": {
+              "dataType": "String"
+            },
+            "detailCenter": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              },
+              "optional": true
+            },
+            "detailRadius": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "targetDrawingId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "fontSize": {
+              "dataType": "Real"
+            },
+            "bubbleRadius": {
+              "dataType": "Real"
+            },
+            "flipDirection": {
+              "dataType": "Boolean"
+            },
+            "hideStartHead": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "hideEndHead": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "viewDepth": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::sheet": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "String"
+            },
+            "paperSize": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "A0",
+                  "A1",
+                  "A2",
+                  "A3",
+                  "A4",
+                  "Custom",
+                  "Legal",
+                  "Letter",
+                  "Tabloid"
+                ]
+              }
+            },
+            "orientation": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "landscape",
+                  "portrait"
+                ]
+              }
+            },
+            "customWidth": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "customHeight": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "viewports": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "id": {
+                        "dataType": "String"
+                      },
+                      "drawingId": {
+                        "dataType": "Reference"
+                      },
+                      "x": {
+                        "dataType": "Real"
+                      },
+                      "y": {
+                        "dataType": "Real"
+                      },
+                      "width": {
+                        "dataType": "Real"
+                      },
+                      "height": {
+                        "dataType": "Real"
+                      },
+                      "centerX": {
+                        "dataType": "Real"
+                      },
+                      "centerY": {
+                        "dataType": "Real"
+                      },
+                      "scale": {
+                        "dataType": "Real"
+                      },
+                      "locked": {
+                        "dataType": "Boolean"
+                      },
+                      "visible": {
+                        "dataType": "Boolean"
+                      },
+                      "cropRegion": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "type": {
+                              "dataType": "Enum",
+                              "enumRestrictions": {
+                                "options": [
+                                  "polygonal",
+                                  "rectangular"
+                                ]
+                              }
+                            },
+                            "points": {
+                              "dataType": "Array",
+                              "arrayRestrictions": {
+                                "value": {
+                                  "dataType": "Object",
+                                  "objectRestrictions": {
+                                    "values": {
+                                      "x": {
+                                        "dataType": "Real"
+                                      },
+                                      "y": {
+                                        "dataType": "Real"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "enabled": {
+                              "dataType": "Boolean"
+                            }
+                          }
+                        },
+                        "optional": true
+                      },
+                      "layerOverrides": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Object",
+                            "objectRestrictions": {
+                              "values": {
+                                "layerId": {
+                                  "dataType": "Reference"
+                                },
+                                "visible": {
+                                  "dataType": "Boolean",
+                                  "optional": true
+                                },
+                                "colorOverride": {
+                                  "dataType": "String",
+                                  "optional": true
+                                },
+                                "lineWeightOverride": {
+                                  "dataType": "Real",
+                                  "optional": true
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "optional": true
+                      },
+                      "referenceNumber": {
+                        "dataType": "String",
+                        "optional": true
+                      },
+                      "customTitle": {
+                        "dataType": "String",
+                        "optional": true
+                      },
+                      "titleVisibility": {
+                        "dataType": "Enum",
+                        "enumRestrictions": {
+                          "options": [
+                            "always",
+                            "never",
+                            "whenMultiple"
+                          ]
+                        },
+                        "optional": true
+                      },
+                      "showExtensionLine": {
+                        "dataType": "Boolean",
+                        "optional": true
+                      },
+                      "extensionLineLength": {
+                        "dataType": "Real",
+                        "optional": true
+                      },
+                      "showScale": {
+                        "dataType": "Boolean",
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "queryTables": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "id": {
+                        "dataType": "String"
+                      },
+                      "queryId": {
+                        "dataType": "String"
+                      },
+                      "x": {
+                        "dataType": "Real"
+                      },
+                      "y": {
+                        "dataType": "Real"
+                      },
+                      "width": {
+                        "dataType": "Real"
+                      },
+                      "height": {
+                        "dataType": "Real"
+                      },
+                      "columnWidths": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Real"
+                          }
+                        }
+                      },
+                      "rowHeight": {
+                        "dataType": "Real"
+                      },
+                      "headerHeight": {
+                        "dataType": "Real"
+                      },
+                      "fontSize": {
+                        "dataType": "Real"
+                      },
+                      "headerFontSize": {
+                        "dataType": "Real"
+                      },
+                      "locked": {
+                        "dataType": "Boolean"
+                      },
+                      "visible": {
+                        "dataType": "Boolean"
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "titleBlock": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "visible": {
+                    "dataType": "Boolean"
+                  },
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  },
+                  "width": {
+                    "dataType": "Real"
+                  },
+                  "height": {
+                    "dataType": "Real"
+                  },
+                  "fields": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "id": {
+                              "dataType": "String"
+                            },
+                            "label": {
+                              "dataType": "String"
+                            },
+                            "value": {
+                              "dataType": "String"
+                            },
+                            "x": {
+                              "dataType": "Real"
+                            },
+                            "y": {
+                              "dataType": "Real"
+                            },
+                            "width": {
+                              "dataType": "Real"
+                            },
+                            "height": {
+                              "dataType": "Real"
+                            },
+                            "fontSize": {
+                              "dataType": "Real"
+                            },
+                            "fontFamily": {
+                              "dataType": "String"
+                            },
+                            "align": {
+                              "dataType": "Enum",
+                              "enumRestrictions": {
+                                "options": [
+                                  "center",
+                                  "left",
+                                  "right"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "annotations": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object"
+                }
+              }
+            },
+            "createdAt": {
+              "dataType": "String"
+            },
+            "modifiedAt": {
+              "dataType": "String"
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::sheetTemplate": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "String"
+            },
+            "description": {
+              "dataType": "String"
+            },
+            "paperSize": {
+              "dataType": "String"
+            },
+            "orientation": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "landscape",
+                  "portrait"
+                ]
+              }
+            },
+            "titleBlockTemplateId": {
+              "dataType": "String"
+            },
+            "viewportPlaceholders": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "id": {
+                        "dataType": "String"
+                      },
+                      "name": {
+                        "dataType": "String"
+                      },
+                      "x": {
+                        "dataType": "Real"
+                      },
+                      "y": {
+                        "dataType": "Real"
+                      },
+                      "width": {
+                        "dataType": "Real"
+                      },
+                      "height": {
+                        "dataType": "Real"
+                      },
+                      "defaultScale": {
+                        "dataType": "Real"
+                      },
+                      "suggestedDrawingType": {
+                        "dataType": "String",
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "isBuiltIn": {
+              "dataType": "Boolean"
+            },
+            "createdAt": {
+              "dataType": "String"
+            },
+            "modifiedAt": {
+              "dataType": "String"
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::slab": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "points": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "x": {
+                        "dataType": "Real"
+                      },
+                      "y": {
+                        "dataType": "Real"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "innerContours": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "value": {
+                      "dataType": "Object",
+                      "objectRestrictions": {
+                        "values": {
+                          "x": {
+                            "dataType": "Real"
+                          },
+                          "y": {
+                            "dataType": "Real"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "thickness": {
+              "dataType": "Real"
+            },
+            "level": {
+              "dataType": "String"
+            },
+            "elevation": {
+              "dataType": "Real"
+            },
+            "material": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "concrete",
+                  "generic",
+                  "steel",
+                  "timber"
+                ]
+              }
+            },
+            "hatchType": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "crosshatch",
+                  "custom",
+                  "diagonal",
+                  "dots",
+                  "horizontal",
+                  "solid",
+                  "vertical"
+                ]
+              }
+            },
+            "hatchAngle": {
+              "dataType": "Real"
+            },
+            "hatchSpacing": {
+              "dataType": "Real"
+            },
+            "hatchColor": {
+              "dataType": "String",
+              "optional": true
+            },
+            "label": {
+              "dataType": "String",
+              "optional": true
+            },
+            "spanDirection": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "exposureClasses": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "top": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "bottom": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "left": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "right": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::slabLabel": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "position": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "linkedSlabId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "thickness": {
+              "dataType": "Real"
+            },
+            "fontSize": {
+              "dataType": "Real"
+            },
+            "floorType": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "breedplaatvloer",
+                  "custom",
+                  "houten-vloer",
+                  "kanaalplaatvloer",
+                  "massieve-vloer",
+                  "predallen",
+                  "ribcassettevloer",
+                  "staalplaatbetonvloer"
+                ]
+              },
+              "optional": true
+            },
+            "customTypeName": {
+              "dataType": "String",
+              "optional": true
+            },
+            "spanDirection": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "arrowLength": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::slabOpening": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "points": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "x": {
+                        "dataType": "Real"
+                      },
+                      "y": {
+                        "dataType": "Real"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "linkedSlabId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "label": {
+              "dataType": "String",
+              "optional": true
+            },
+            "displayStyle": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "cross",
+                  "diagonal-lines",
+                  "outline-only"
+                ]
+              },
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::slabType": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "String"
+            },
+            "thickness": {
+              "dataType": "Real"
+            },
+            "material": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "calcium-silicate",
+                  "concrete",
+                  "generic",
+                  "insulation",
+                  "masonry",
+                  "steel",
+                  "timber"
+                ]
+              }
+            },
+            "materialId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::space": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "contourPoints": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "x": {
+                        "dataType": "Real"
+                      },
+                      "y": {
+                        "dataType": "Real"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "name": {
+              "dataType": "String"
+            },
+            "number": {
+              "dataType": "String",
+              "optional": true
+            },
+            "level": {
+              "dataType": "String",
+              "optional": true
+            },
+            "area": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "labelPosition": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "fillColor": {
+              "dataType": "String",
+              "optional": true
+            },
+            "fillOpacity": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::spline": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "points": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "x": {
+                        "dataType": "Real"
+                      },
+                      "y": {
+                        "dataType": "Real"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "closed": {
+              "dataType": "Boolean"
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::spotCoordinate": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "position": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "displayX": {
+              "dataType": "Real"
+            },
+            "displayY": {
+              "dataType": "Real"
+            },
+            "unit": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "m",
+                  "mm"
+                ]
+              }
+            },
+            "textHeight": {
+              "dataType": "Real"
+            },
+            "leaderLength": {
+              "dataType": "Real"
+            },
+            "leaderAngle": {
+              "dataType": "Real"
+            },
+            "showLeader": {
+              "dataType": "Boolean"
+            },
+            "decimalPlaces": {
+              "dataType": "Real"
+            },
+            "prefix": {
+              "dataType": "String",
+              "optional": true
+            },
+            "spotCoordinateTypeId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "arrowType": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "dot",
+                  "filled",
+                  "none",
+                  "open",
+                  "tick"
+                ]
+              },
+              "optional": true
+            },
+            "arrowSize": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "lineColor": {
+              "dataType": "String",
+              "optional": true
+            },
+            "textColor": {
+              "dataType": "String",
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::spotElevation": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "position": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "elevation": {
+              "dataType": "Real"
+            },
+            "labelPosition": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "showLeader": {
+              "dataType": "Boolean"
+            },
+            "fontSize": {
+              "dataType": "Real"
+            },
+            "markerSize": {
+              "dataType": "Real"
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::text": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "position": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "text": {
+              "dataType": "String"
+            },
+            "fontSize": {
+              "dataType": "Real"
+            },
+            "fontFamily": {
+              "dataType": "String"
+            },
+            "rotation": {
+              "dataType": "Real"
+            },
+            "alignment": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "center",
+                  "left",
+                  "right"
+                ]
+              }
+            },
+            "verticalAlignment": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "bottom",
+                  "middle",
+                  "top"
+                ]
+              }
+            },
+            "bold": {
+              "dataType": "Boolean"
+            },
+            "italic": {
+              "dataType": "Boolean"
+            },
+            "underline": {
+              "dataType": "Boolean"
+            },
+            "strikethrough": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "color": {
+              "dataType": "String"
+            },
+            "lineHeight": {
+              "dataType": "Real"
+            },
+            "fixedWidth": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "letterSpacing": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "widthFactor": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "obliqueAngle": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "textCase": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "capitalize",
+                  "lowercase",
+                  "none",
+                  "uppercase"
+                ]
+              },
+              "optional": true
+            },
+            "paragraphSpacing": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "leaderPoints": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "x": {
+                        "dataType": "Real"
+                      },
+                      "y": {
+                        "dataType": "Real"
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "leaderConfig": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "arrowType": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "arrow",
+                        "dot",
+                        "filled-arrow",
+                        "none",
+                        "slash"
+                      ]
+                    }
+                  },
+                  "arrowSize": {
+                    "dataType": "Real"
+                  },
+                  "attachment": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "bottom-center",
+                        "bottom-left",
+                        "bottom-right",
+                        "middle-left",
+                        "middle-right",
+                        "top-center",
+                        "top-left",
+                        "top-right"
+                      ]
+                    }
+                  },
+                  "hasLanding": {
+                    "dataType": "Boolean"
+                  },
+                  "landingLength": {
+                    "dataType": "Real"
+                  },
+                  "lineWeight": {
+                    "dataType": "Real"
+                  },
+                  "color": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
+            "leaders": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "points": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Object",
+                            "objectRestrictions": {
+                              "values": {
+                                "x": {
+                                  "dataType": "Real"
+                                },
+                                "y": {
+                                  "dataType": "Real"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "isModelText": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "backgroundMask": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "backgroundColor": {
+              "dataType": "String",
+              "optional": true
+            },
+            "backgroundPadding": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "textStyleId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "linkedShapeId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "labelTemplate": {
+              "dataType": "String",
+              "optional": true
+            },
+            "showBorder": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "borderColor": {
+              "dataType": "String",
+              "optional": true
+            },
+            "spanArrow": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "spanDirection": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "spanLength": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::textStyle": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "String"
+            },
+            "fontFamily": {
+              "dataType": "String"
+            },
+            "fontSize": {
+              "dataType": "Real"
+            },
+            "bold": {
+              "dataType": "Boolean"
+            },
+            "italic": {
+              "dataType": "Boolean"
+            },
+            "underline": {
+              "dataType": "Boolean"
+            },
+            "color": {
+              "dataType": "String"
+            },
+            "alignment": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "center",
+                  "left",
+                  "right"
+                ]
+              }
+            },
+            "verticalAlignment": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "bottom",
+                  "middle",
+                  "top"
+                ]
+              }
+            },
+            "lineHeight": {
+              "dataType": "Real"
+            },
+            "isModelText": {
+              "dataType": "Boolean"
+            },
+            "backgroundMask": {
+              "dataType": "Boolean"
+            },
+            "backgroundColor": {
+              "dataType": "String"
+            },
+            "backgroundPadding": {
+              "dataType": "Real"
+            },
+            "strikethrough": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "textCase": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "capitalize",
+                  "lowercase",
+                  "none",
+                  "uppercase"
+                ]
+              },
+              "optional": true
+            },
+            "letterSpacing": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "widthFactor": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "obliqueAngle": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "paragraphSpacing": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "isBuiltIn": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "isProjectStyle": {
+              "dataType": "Boolean",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::titleBlockTemplate": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "String"
+            },
+            "description": {
+              "dataType": "String"
+            },
+            "paperSizes": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              }
+            },
+            "layout": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "rows": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "height": {
+                              "dataType": "Real"
+                            },
+                            "cells": {
+                              "dataType": "Array",
+                              "arrayRestrictions": {
+                                "value": {
+                                  "dataType": "Object",
+                                  "objectRestrictions": {
+                                    "values": {
+                                      "widthPercent": {
+                                        "dataType": "Real"
+                                      },
+                                      "fieldId": {
+                                        "dataType": "String"
+                                      },
+                                      "alignment": {
+                                        "dataType": "Enum",
+                                        "enumRestrictions": {
+                                          "options": [
+                                            "center",
+                                            "left",
+                                            "right"
+                                          ]
+                                        }
+                                      },
+                                      "fontSize": {
+                                        "dataType": "Real"
+                                      },
+                                      "isBold": {
+                                        "dataType": "Boolean"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "borderWidth": {
+                    "dataType": "Real"
+                  },
+                  "backgroundColor": {
+                    "dataType": "String"
+                  },
+                  "gridColor": {
+                    "dataType": "String"
+                  }
+                }
+              }
+            },
+            "defaultFields": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "id": {
+                        "dataType": "String"
+                      },
+                      "label": {
+                        "dataType": "String"
+                      },
+                      "value": {
+                        "dataType": "String"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "isBuiltIn": {
+              "dataType": "Boolean"
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::unitSettings": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "lengthUnit": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "cm",
+                  "ft",
+                  "ft-in",
+                  "in",
+                  "m",
+                  "mm"
+                ]
+              }
+            },
+            "lengthPrecision": {
+              "dataType": "Real"
+            },
+            "anglePrecision": {
+              "dataType": "Real"
+            },
+            "numberFormat": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "comma",
+                  "period"
+                ]
+              }
+            },
+            "showUnitSuffix": {
+              "dataType": "Boolean"
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::viewport": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "offsetX": {
+              "dataType": "Real"
+            },
+            "offsetY": {
+              "dataType": "Real"
+            },
+            "zoom": {
+              "dataType": "Real"
+            },
+            "rotation": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::wall": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "start": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "end": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "thickness": {
+              "dataType": "Real"
+            },
+            "wallTypeId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "justification": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "center",
+                  "left",
+                  "right"
+                ]
+              }
+            },
+            "showCenterline": {
+              "dataType": "Boolean"
+            },
+            "label": {
+              "dataType": "String",
+              "optional": true
+            },
+            "startCap": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "butt",
+                  "miter"
+                ]
+              }
+            },
+            "endCap": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "butt",
+                  "miter"
+                ]
+              }
+            },
+            "startMiterAngle": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "endMiterAngle": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "hatchType": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "crosshatch",
+                  "diagonal",
+                  "horizontal",
+                  "none"
+                ]
+              }
+            },
+            "hatchAngle": {
+              "dataType": "Real"
+            },
+            "hatchSpacing": {
+              "dataType": "Real"
+            },
+            "hatchColor": {
+              "dataType": "String",
+              "optional": true
+            },
+            "bulge": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "spaceBounding": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "baseLevel": {
+              "dataType": "String",
+              "optional": true
+            },
+            "topLevel": {
+              "dataType": "String",
+              "optional": true
+            },
+            "wallSystemId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "wallSystemOpenings": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "id": {
+                        "dataType": "String"
+                      },
+                      "name": {
+                        "dataType": "String"
+                      },
+                      "type": {
+                        "dataType": "Enum",
+                        "enumRestrictions": {
+                          "options": [
+                            "custom",
+                            "door",
+                            "window"
+                          ]
+                        }
+                      },
+                      "width": {
+                        "dataType": "Real"
+                      },
+                      "height": {
+                        "dataType": "Real"
+                      },
+                      "sillHeight": {
+                        "dataType": "Real"
+                      },
+                      "position": {
+                        "dataType": "Real"
+                      },
+                      "positionType": {
+                        "dataType": "Enum",
+                        "enumRestrictions": {
+                          "options": [
+                            "absolute",
+                            "fraction"
+                          ]
+                        }
+                      },
+                      "frameProfile": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "id": {
+                              "dataType": "String"
+                            },
+                            "name": {
+                              "dataType": "String"
+                            },
+                            "width": {
+                              "dataType": "Real"
+                            },
+                            "depth": {
+                              "dataType": "Real"
+                            },
+                            "material": {
+                              "dataType": "String"
+                            },
+                            "profile": {
+                              "dataType": "Enum",
+                              "enumRestrictions": {
+                                "options": [
+                                  "c-channel",
+                                  "custom",
+                                  "i-beam",
+                                  "rectangular"
+                                ]
+                              }
+                            },
+                            "color": {
+                              "dataType": "String"
+                            },
+                            "layerIds": {
+                              "dataType": "Array",
+                              "arrayRestrictions": {
+                                "value": {
+                                  "dataType": "String"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "optional": true
+                      },
+                      "frameDepth": {
+                        "dataType": "Real",
+                        "optional": true
+                      },
+                      "panelId": {
+                        "dataType": "String",
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "wallSystemStudOverrides": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "wallSystemPanelOverrides": {
+              "dataType": "Object",
+              "optional": true
+            },
+            "groupedWallTypeId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "groupedWallLayerIndex": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "exposureClasses": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "top": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "bottom": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "left": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "right": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::wallOpening": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "hostWallId": {
+              "dataType": "String"
+            },
+            "positionAlongWall": {
+              "dataType": "Real"
+            },
+            "width": {
+              "dataType": "Real"
+            },
+            "height": {
+              "dataType": "Real"
+            },
+            "sillHeight": {
+              "dataType": "Real"
+            },
+            "label": {
+              "dataType": "String",
+              "optional": true
+            },
+            "id": {
+              "dataType": "String"
+            },
+            "layerId": {
+              "dataType": "Reference"
+            },
+            "drawingId": {
+              "dataType": "Reference"
+            },
+            "style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "strokeColor": {
+                    "dataType": "String"
+                  },
+                  "strokeWidth": {
+                    "dataType": "Real"
+                  },
+                  "lineStyle": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "dashdot",
+                        "dashed",
+                        "dotted",
+                        "solid"
+                      ]
+                    }
+                  },
+                  "fillColor": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "visible": {
+              "dataType": "Boolean"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            },
+            "groupId": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::wallSystemType": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "String"
+            },
+            "category": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "curtain-wall",
+                  "custom",
+                  "masonry",
+                  "metal-stud",
+                  "timber-frame"
+                ]
+              }
+            },
+            "totalThickness": {
+              "dataType": "Real"
+            },
+            "layers": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "id": {
+                        "dataType": "String"
+                      },
+                      "name": {
+                        "dataType": "String"
+                      },
+                      "material": {
+                        "dataType": "String"
+                      },
+                      "thickness": {
+                        "dataType": "Real"
+                      },
+                      "offset": {
+                        "dataType": "Real"
+                      },
+                      "function": {
+                        "dataType": "Enum",
+                        "enumRestrictions": {
+                          "options": [
+                            "air-gap",
+                            "finish",
+                            "insulation",
+                            "membrane",
+                            "structure",
+                            "substrate"
+                          ]
+                        }
+                      },
+                      "color": {
+                        "dataType": "String"
+                      },
+                      "hatchPattern": {
+                        "dataType": "String",
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "defaultStud": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "id": {
+                    "dataType": "String"
+                  },
+                  "name": {
+                    "dataType": "String"
+                  },
+                  "width": {
+                    "dataType": "Real"
+                  },
+                  "depth": {
+                    "dataType": "Real"
+                  },
+                  "material": {
+                    "dataType": "String"
+                  },
+                  "profile": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "c-channel",
+                        "custom",
+                        "i-beam",
+                        "rectangular"
+                      ]
+                    }
+                  },
+                  "color": {
+                    "dataType": "String"
+                  },
+                  "layerIds": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "String"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "alternateStuds": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "id": {
+                        "dataType": "String"
+                      },
+                      "name": {
+                        "dataType": "String"
+                      },
+                      "width": {
+                        "dataType": "Real"
+                      },
+                      "depth": {
+                        "dataType": "Real"
+                      },
+                      "material": {
+                        "dataType": "String"
+                      },
+                      "profile": {
+                        "dataType": "Enum",
+                        "enumRestrictions": {
+                          "options": [
+                            "c-channel",
+                            "custom",
+                            "i-beam",
+                            "rectangular"
+                          ]
+                        }
+                      },
+                      "color": {
+                        "dataType": "String"
+                      },
+                      "layerIds": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "String"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "defaultPanel": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "id": {
+                    "dataType": "String"
+                  },
+                  "name": {
+                    "dataType": "String"
+                  },
+                  "material": {
+                    "dataType": "String"
+                  },
+                  "thickness": {
+                    "dataType": "Real"
+                  },
+                  "color": {
+                    "dataType": "String"
+                  },
+                  "opacity": {
+                    "dataType": "Real"
+                  },
+                  "hatchPattern": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "alternatePanels": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "id": {
+                        "dataType": "String"
+                      },
+                      "name": {
+                        "dataType": "String"
+                      },
+                      "material": {
+                        "dataType": "String"
+                      },
+                      "thickness": {
+                        "dataType": "Real"
+                      },
+                      "color": {
+                        "dataType": "String"
+                      },
+                      "opacity": {
+                        "dataType": "Real"
+                      },
+                      "hatchPattern": {
+                        "dataType": "String",
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "grid": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "verticalSpacing": {
+                    "dataType": "Real"
+                  },
+                  "verticalJustification": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "center",
+                        "left",
+                        "right"
+                      ]
+                    }
+                  },
+                  "horizontalSpacing": {
+                    "dataType": "Real"
+                  },
+                  "horizontalJustification": {
+                    "dataType": "Enum",
+                    "enumRestrictions": {
+                      "options": [
+                        "bottom",
+                        "center",
+                        "top"
+                      ]
+                    }
+                  },
+                  "customVerticalLines": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Real"
+                      }
+                    }
+                  },
+                  "customHorizontalLines": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "Real"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "studOverrides": {
+              "dataType": "Object"
+            },
+            "panelOverrides": {
+              "dataType": "Object"
+            }
+          }
+        }
+      }
+    },
+    "openaec::studio2d::wallType": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "String"
+            },
+            "thickness": {
+              "dataType": "Real"
+            },
+            "material": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "calcium-silicate",
+                  "concrete",
+                  "generic",
+                  "insulation",
+                  "masonry",
+                  "steel",
+                  "timber"
+                ]
+              }
+            },
+            "materialId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "color": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "data": []
+}

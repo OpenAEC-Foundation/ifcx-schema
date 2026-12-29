@@ -28,6 +28,10 @@
               "dataType": "Reference",
               "optional": true
             },
+            "schedule": {
+              "dataType": "Reference",
+              "optional": true
+            },
             "place": {
               "dataType": "Integer",
               "optional": true
@@ -444,6 +448,10 @@
           "values": {
             "name": {
               "dataType": "String"
+            },
+            "workplan": {
+              "dataType": "Reference",
+              "optional": true
             },
             "start": {
               "dataType": "DateTime",

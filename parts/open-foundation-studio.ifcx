@@ -1,0 +1,631 @@
+{
+  "header": {
+    "id": "urn:openaec:schema:open-foundation-studio",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-24T00:00:00Z"
+  },
+  "imports": [],
+  "schemas": {
+    "openaec::ofs::beam": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "String"
+            }
+          }
+        }
+      },
+      "description": "A foundation beam."
+    },
+    "openaec::ofs::beamType": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "String"
+            }
+          }
+        }
+      },
+      "description": "Settings that beams share. The one called default is there always."
+    },
+    "openaec::ofs::cage": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "topCount": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "topDiameterMm": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "bottomCount": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "bottomDiameterMm": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "sideCount": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "sideDiameterMm": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "stirrupDiameterMm": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "stirrupSpacingMm": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "cageCostPerM": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      },
+      "description": "The base cage of a beam, in mm, and its price in EUR per m."
+    },
+    "openaec::ofs::combination": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "String"
+            },
+            "type": {
+              "dataType": "String"
+            },
+            "expression": {
+              "dataType": "String",
+              "optional": true
+            },
+            "gFactor": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "qFactor": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      },
+      "description": "A load combination: type uls or sls, with the factors of G and Q."
+    },
+    "openaec::ofs::concrete": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "concreteMpa": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "elasticModulusMpa": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "poissonRatio": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "exposureClass": {
+              "dataType": "String",
+              "optional": true
+            },
+            "structuralClass": {
+              "dataType": "String",
+              "optional": true
+            },
+            "structuralSystem": {
+              "dataType": "String",
+              "optional": true
+            },
+            "crackMethod": {
+              "dataType": "String",
+              "optional": true
+            },
+            "aggregateMm": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "strutAngleDegrees": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      },
+      "description": "The concrete. Without strutAngleDegrees the calculation finds the angle."
+    },
+    "openaec::ofs::cover": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "coverMm": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "separateCovers": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "coverTopMm": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "coverBottomMm": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      },
+      "description": "The concrete cover, in mm."
+    },
+    "openaec::ofs::endAnchorage": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "endAnchorageStartM": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "endAnchorageEndM": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      },
+      "description": "The net anchorage at the ends of a beam, in m; -1 is unknown."
+    },
+    "openaec::ofs::endNode": {
+      "value": {
+        "dataType": "Reference"
+      },
+      "description": "Where a beam ends."
+    },
+    "openaec::ofs::extraReinforcement": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "stirrupLayout": {
+              "dataType": "String",
+              "optional": true
+            },
+            "stirrupCandidateSpacings": {
+              "dataType": "String",
+              "optional": true
+            },
+            "stirrupZoneGridMm": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "minimumStirrupZoneMm": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "extraBarDiameters": {
+              "dataType": "String",
+              "optional": true
+            },
+            "maxExtraBarsPerFace": {
+              "dataType": "Integer",
+              "optional": true
+            }
+          }
+        }
+      },
+      "description": "Which reinforcement may be added to the base cage."
+    },
+    "openaec::ofs::importedConcrete": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "checks": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "description": "The concrete checks that came with an imported FEM model, as Open FEM Studio has them."
+    },
+    "openaec::ofs::lineLoad": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "number": {
+              "dataType": "Integer"
+            },
+            "layer": {
+              "dataType": "String",
+              "optional": true
+            },
+            "startM": {
+              "dataType": "Real"
+            },
+            "endM": {
+              "dataType": "Real"
+            },
+            "permanentKnM": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "permanentEndKnM": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "variableKnM": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "variableEndKnM": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      },
+      "description": "A load along a beam, downwards in kN/m, in layer G or Q."
+    },
+    "openaec::ofs::network": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "example": {
+              "dataType": "String",
+              "optional": true
+            },
+            "importNotes": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      },
+      "description": "A foundation of connected beams on piles. Lengths in m, forces in kN."
+    },
+    "openaec::ofs::node": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "x": {
+              "dataType": "Real"
+            },
+            "y": {
+              "dataType": "Real"
+            }
+          }
+        }
+      },
+      "description": "A point of the plan, in m; beams that share it are connected."
+    },
+    "openaec::ofs::ofBeamType": {
+      "value": {
+        "dataType": "Reference"
+      },
+      "description": "The beam type a beam has its settings of."
+    },
+    "openaec::ofs::ofPileType": {
+      "value": {
+        "dataType": "Reference"
+      },
+      "description": "The pile type a pile has its settings of."
+    },
+    "openaec::ofs::pile": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "number": {
+              "dataType": "Integer"
+            },
+            "positionM": {
+              "dataType": "Real"
+            }
+          }
+        }
+      },
+      "description": "A pile, at positionM from the start of its beam. The number is for people; two piles can have the same."
+    },
+    "openaec::ofs::pileDefaults": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "pileSprings": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "pileStiffnessKnPerM": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "compressionKn": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "tensionKn": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "minPileSpacingM": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      },
+      "description": "What every pile has that says nothing else."
+    },
+    "openaec::ofs::pileProperties": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "stiffnessKnPerM": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "compressionKn": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "tensionKn": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "pileCost": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      },
+      "description": "What a pile or pile type has of its own instead of the default."
+    },
+    "openaec::ofs::pileType": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "id": {
+              "dataType": "String"
+            }
+          }
+        }
+      },
+      "description": "Settings that piles share."
+    },
+    "openaec::ofs::pointLoad": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "number": {
+              "dataType": "Integer"
+            },
+            "layer": {
+              "dataType": "String",
+              "optional": true
+            },
+            "positionM": {
+              "dataType": "Real"
+            },
+            "permanentKn": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "variableKn": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      },
+      "description": "A force on a beam, downwards in kN."
+    },
+    "openaec::ofs::prices": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "pileCost": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "extraSteelCostPerKg": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "extraPieceCost": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "extraStirrupPieceCost": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "zoneCost": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      },
+      "description": "The prices of the whole foundation, in EUR."
+    },
+    "openaec::ofs::rules": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "consequenceClass": {
+              "dataType": "String",
+              "optional": true
+            },
+            "loadCategory": {
+              "dataType": "String",
+              "optional": true
+            },
+            "nationalAnnex": {
+              "dataType": "String",
+              "optional": true
+            },
+            "variableLoad": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "performDeflectionCheck": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "detailingRules": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "bondCondition": {
+              "dataType": "String",
+              "optional": true
+            },
+            "stockLengthM": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "lapPercent": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "anchorageM": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      },
+      "description": "How the whole foundation is checked and detailed."
+    },
+    "openaec::ofs::section": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "widthMm": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "heightMm": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      },
+      "description": "The cross-section of a beam, in mm."
+    },
+    "openaec::ofs::sectionOverride": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "widthMm": {
+              "dataType": "Real"
+            },
+            "heightMm": {
+              "dataType": "Real"
+            },
+            "areaM2": {
+              "dataType": "Real"
+            },
+            "iyM4": {
+              "dataType": "Real"
+            },
+            "izM4": {
+              "dataType": "Real"
+            },
+            "torsionJM4": {
+              "dataType": "Real"
+            }
+          }
+        }
+      },
+      "description": "Stiffness that a reference calculation gave instead of the section."
+    },
+    "openaec::ofs::settlementCombination": {
+      "value": {
+        "dataType": "Reference"
+      },
+      "description": "The load combination for settlement."
+    },
+    "openaec::ofs::settlementLimits": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "maxSettlementMm": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "maxSettlementDifferenceMm": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "settlementSlopeDenominator": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "allSettlementCases": {
+              "dataType": "Boolean",
+              "optional": true
+            }
+          }
+        }
+      },
+      "description": "The settlement that is allowed; a limit that is not there is not checked."
+    },
+    "openaec::ofs::startNode": {
+      "value": {
+        "dataType": "Reference"
+      },
+      "description": "Where a beam starts."
+    }
+  },
+  "data": []
+}

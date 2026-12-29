@@ -14,16 +14,45 @@ IFCX-bestand komt, houdt het pad uit dat bestand.
 
 ## Definities in een bestand
 
-Een bestand noemt de release van het schema in `imports`. Voor elke naam uit die release geldt
-de definitie van de release. Neem die definities bij voorkeur niet ook op in `schemas`. Staat er
-toch een afwijkende, dan gaat een lezer uit van de release en weigert hij het bestand niet. In
-`schemas` horen alleen de namen die de release nog niet heeft.
+Een bestand noemt één release van het schema in `imports`. Neem de definities uit die release
+bij voorkeur niet ook op in `schemas`; daar horen alleen de namen die de release nog niet heeft.
+Staat er toch een definitie van een gedeelde naam, dan bepaalt de release de betekenis. De
+volgorde van de lagen telt alleen voor waarden.
+
+| Definitie in het bestand | Wat geldt | Melding |
+| --- | --- | --- |
+| gelijk aan de release | release | geen |
+| mist optionele velden of keuzes (oude kopie) | release | informatie |
+| voegt een optioneel veld toe | release, aangevuld met dat veld | informatie, met het bestand erbij |
+| wijzigt een type, eenheid of verplicht veld, of voegt een keuze toe | release | waarschuwing bij de definitie, fout bij elke waarde die niet past |
+| naam staat niet in de release | het bestand | geen; een fout als twee bestanden verschillen |
+
+Een lezer kan het bestand altijd openen en tonen, met beide definities en waar ze vandaan komen.
+Een waarde die niet past, verwerkt hij niet stilzwijgend.
+
+**Bestanden met verschillende releases**
+
+- Elk bronbestand wordt gelezen en gecontroleerd met de release uit zijn eigen `imports`. Een
+  begroting toevoegen aan een project verandert dus niets aan de geldigheid van de planning.
+- Bundelen en uitpakken veranderen de uitkomst per bron niet. Een pakket bewaart daarom per bron
+  de `imports`. Hoe een pakket dat doet, ligt nog niet vast.
+- Gebruikt een tool gegevens uit meer bronnen samen, dan kijkt hij per begrip of de definities bij
+  elkaar passen. Verschillen ze alleen in optionele velden, of mist de ene keuzes, dan kan dat
+  zonder meer. Anders is een omzetting nodig, en die doet een tool alleen als de gebruiker erom vraagt.
+
+De [voorbeelden](../examples/definities) laten dit zien: `aangevuld.ifcx`, `gewijzigd.ifcx`, en
+`planning.ifcx` met `begroting.ifcx`, elk met een eigen release. De verwachte uitkomsten staan in
+[test_definities.py](../scripts/test_definities.py).
 
 ## CAD-tekeningen
 
 [IFCCAD](IFCCAD.md) beschrijft de afspraken over objectpaden, tekenvolgorde,
 lagen, blocks en tekst. De definities staan in [ifccad.ifcx](ifccad.ifcx).
 Voor een bestand met deze opbouw heeft een lezer de bijbehorende schemaversie nodig.
+
+[Open BIM Drawing](Open-BIM-Drawing.md) legt onder `openaec::projection` vast
+uit welk aanzicht en welke modelobjecten een getekende lijn voortkomt.
+De [definities](open-bim-drawing.ifcx) gelden voor losse lijnen en gedeelde blocks.
 
 ## Sparing (`openaec::opening`)
 
@@ -75,6 +104,23 @@ koppelingen tussen tools.
 Een planning staat helemaal in deze begrippen. Een tool zet er alleen naast wat geen
 andere tool nodig heeft, in zijn eigen deel.
 
+**Meer planningen in een bestand**
+
+- Een planning is een `workplan` met een `schedule` dat ernaar verwijst. Een bestand kan
+  meer planningen bevatten, bijvoorbeeld een per ploeg.
+- Een taak zonder `parent` noemt in `schedule` het werkschema waar ze bij hoort. Een taak
+  met een ouder hoort bij het werkschema van haar ouder.
+- Een baseline noemt in `workplan` het werkplan waar ze bij hoort.
+- Heeft het bestand één werkschema, dan hoort een taak zonder ouder en zonder `schedule`
+  daarbij. Heeft het één werkplan, dan hoort een baseline zonder `workplan` daarbij. Zijn er
+  meer, dan hoort ze bij geen planning. Een lezer toont haar apart en kiest niet zelf een
+  planning.
+- Een `sequence` mag taken van verschillende planningen verbinden. Een tool die één
+  planning opent, toont de taak van de andere planning met haar momenten en bewaart de
+  relatie.
+- Een toewijzing hoort bij de planning van haar taak. Kalenders en resources horen bij
+  geen planning in het bijzonder: meer planningen kunnen dezelfde gebruiken.
+
 **Duur en moment**
 
 - Een duur is een ISO 8601-duur in dagen (`P3D`) of in minuten (`PT90M`), met een
@@ -93,8 +139,8 @@ andere tool nodig heeft, in zijn eigen deel.
 - `start` en `endExclusive` zijn hele dagen, voor wie alleen een balk tekent.
   `endExclusive` is de dag na de laatste dag. Ze volgen uit de momenten. Moet een taak
   later beginnen, zet dan `constraint` op `SNET` met die datum.
-- `place` is de plaats van de taak onder haar ouder, geteld vanaf 0. Zonder `place` geldt
-  de volgorde in het bestand.
+- `place` is de plaats van de taak onder haar ouder, geteld vanaf 0. Bij een taak zonder
+  ouder telt elke planning apart. Zonder `place` geldt de volgorde in het bestand.
 - In `splits` is `after` de tijd vanaf het begin van de taak tot de onderbreking, met de
   onderbrekingen ervoor meegeteld. `gap` is hoe lang de onderbreking duurt. Beide zijn
   werktijd op de kalender van de taak.

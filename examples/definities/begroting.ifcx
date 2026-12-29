@@ -1,0 +1,29 @@
+{
+  "header": {
+    "id": "urn:openaec:voorbeeld:definities:begroting",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-23T00:00:00Z"
+  },
+  "imports": [
+    {
+      "uri": "https://github.com/OpenAEC-Foundation/ifcx-schema/releases/download/v2026.52.1/openaec.ifcx"
+    }
+  ],
+  "schemas": {},
+  "data": [
+    {
+      "path": "3ce87520-fde1-59a9-a812-003a66089b14",
+      "attributes": {
+        "openaec::quantity": {
+          "value": 6,
+          "unit": "st",
+          "formula": "aantal palen",
+          "status": "example",
+          "name": "Count"
+        }
+      }
+    }
+  ]
+}

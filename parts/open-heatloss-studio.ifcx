@@ -1,0 +1,2444 @@
+{
+  "header": {
+    "id": "urn:openaec:schema:open-heatloss-studio",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "OpenAEC Foundation",
+    "timestamp": "2026-12-24T00:00:00Z"
+  },
+  "imports": [],
+  "schemas": {
+    "openaec::heatloss::id": {
+      "value": {
+        "dataType": "String"
+      }
+    },
+    "openaec::heatloss::project": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "norm": {
+              "dataType": "String"
+            },
+            "calculatedFrom": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::info": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "address": {
+              "dataType": "String",
+              "optional": true
+            },
+            "date": {
+              "dataType": "String",
+              "optional": true
+            },
+            "engineer": {
+              "dataType": "String",
+              "optional": true
+            },
+            "notes": {
+              "dataType": "String",
+              "optional": true
+            },
+            "report_style": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "margin_top_mm": {
+                    "dataType": "Real",
+                    "optional": true
+                  },
+                  "margin_bottom_mm": {
+                    "dataType": "Real",
+                    "optional": true
+                  },
+                  "margin_horizontal_mm": {
+                    "dataType": "Real",
+                    "optional": true
+                  },
+                  "accent_color_hex": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::coverImage": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "data": {
+              "dataType": "String"
+            },
+            "media_type": {
+              "dataType": "String"
+            },
+            "filename": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::headerImage": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "data": {
+              "dataType": "String"
+            },
+            "media_type": {
+              "dataType": "String"
+            },
+            "filename": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::footerImage": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "data": {
+              "dataType": "String"
+            },
+            "media_type": {
+              "dataType": "String"
+            },
+            "filename": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::uniec": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "app_version": {
+              "dataType": "String",
+              "optional": true
+            },
+            "beng1_kwh_m2_jr": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "beng1_limit_kwh_m2_jr": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "beng2_kwh_m2_jr": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "beng2_limit_kwh_m2_jr": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "beng3_pct": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "beng3_limit_pct": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "tojuli": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "tojuli_limit": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "energy_label": {
+              "dataType": "String",
+              "optional": true
+            },
+            "heating_primary_kwh": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "hot_water_primary_kwh": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "cooling_primary_kwh": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "fans_primary_kwh": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "pv_production_kwh": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "cooling_demand_kwh": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "warmtebehoefte_kwh_m2": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "vormfactor": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "verlies_opp_m2": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "gebruiks_opp_m2": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::rcSheet": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "category": {
+              "dataType": "String"
+            },
+            "materialType": {
+              "dataType": "String"
+            },
+            "layers": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "materialId": {
+                        "dataType": "String"
+                      },
+                      "thickness": {
+                        "dataType": "Real"
+                      },
+                      "lambdaOverride": {
+                        "dataType": "Real",
+                        "optional": true
+                      },
+                      "stud": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "materialId": {
+                              "dataType": "String"
+                            },
+                            "width": {
+                              "dataType": "Real"
+                            },
+                            "spacing": {
+                              "dataType": "Real"
+                            }
+                          }
+                        },
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "thetaI": {
+              "dataType": "Real"
+            },
+            "thetaE": {
+              "dataType": "Real"
+            },
+            "rhI": {
+              "dataType": "Real"
+            },
+            "rhE": {
+              "dataType": "Real"
+            },
+            "climateValue": {
+              "dataType": "String"
+            },
+            "fastenerEnabled": {
+              "dataType": "Boolean"
+            },
+            "fastenerMaterialIndex": {
+              "dataType": "Integer"
+            },
+            "fastenerDiameter": {
+              "dataType": "Real"
+            },
+            "fastenerCountPerM2": {
+              "dataType": "Real"
+            },
+            "fastenerPenetration": {
+              "dataType": "Real"
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::report": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "pageSize": {
+              "dataType": "String",
+              "optional": true
+            },
+            "orientation": {
+              "dataType": "String",
+              "optional": true
+            },
+            "colofon": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "toc": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "uitgangspunten": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "constructies": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "vertrekkenOverzicht": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "perVertrek": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "diagrammen": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "gebouwresultaten": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "tojuli": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "backcover": {
+              "dataType": "Boolean",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::material": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "category": {
+              "dataType": "String"
+            },
+            "brand": {
+              "dataType": "String",
+              "optional": true
+            },
+            "lambda": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "lambdaWet": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "mu": {
+              "dataType": "Real"
+            },
+            "rho": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "rdFixed": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "sdFixed": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "alpha": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "keywords": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              }
+            },
+            "hatchPattern": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::other": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::heatloss::building": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "building_type": {
+              "dataType": "String"
+            },
+            "qv10": {
+              "dataType": "Real"
+            },
+            "total_floor_area": {
+              "dataType": "Real"
+            },
+            "security_class": {
+              "dataType": "String"
+            },
+            "built_after_2015": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "c_eff": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "heating_control_type": {
+              "dataType": "String",
+              "optional": true
+            },
+            "has_night_setback": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "warmup_time": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "building_height": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "num_floors": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "default_heating_system": {
+              "dataType": "String",
+              "optional": true
+            },
+            "aggregation_method": {
+              "dataType": "String",
+              "optional": true
+            },
+            "infiltration_method": {
+              "dataType": "String",
+              "optional": true
+            },
+            "frameUValueOverride": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::climate": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "theta_e": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "theta_b_residential": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "theta_b_non_residential": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "wind_factor": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "theta_water": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::ventilation": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "system_type": {
+              "dataType": "String"
+            },
+            "has_heat_recovery": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "heat_recovery_efficiency": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "frost_protection": {
+              "dataType": "String",
+              "optional": true
+            },
+            "supply_temperature": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "has_preheating": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "preheating_temperature": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::ventilationBalance": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "system": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::location": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "postcode": {
+              "dataType": "String",
+              "optional": true
+            },
+            "location": {
+              "dataType": "String",
+              "optional": true
+            },
+            "notes": {
+              "dataType": "String",
+              "optional": true
+            },
+            "construction_year": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "num_storeys": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "building_type": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "kind": {
+                    "dataType": "String"
+                  },
+                  "subtype": {
+                    "dataType": "String"
+                  }
+                }
+              },
+              "optional": true
+            },
+            "q_v10_spec_dm3_s_m2": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "infiltration_m3_per_h": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "mechanical_supply_m3_per_h": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "mechanical_exhaust_m3_per_h": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::isso53Building": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "buildingShape": {
+              "dataType": "String"
+            },
+            "buildingPosition": {
+              "dataType": "String"
+            },
+            "windPressureType": {
+              "dataType": "String"
+            },
+            "thermalMass": {
+              "dataType": "String"
+            },
+            "ventilationSystem": {
+              "dataType": "String"
+            },
+            "bouwfase": {
+              "dataType": "String"
+            },
+            "constructionYear": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "thetaMe": {
+              "dataType": "Real"
+            },
+            "qv10KarClass": {
+              "dataType": "String"
+            },
+            "heatingUp": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "setbackActive": {
+                    "dataType": "Boolean"
+                  },
+                  "regimeType": {
+                    "dataType": "String"
+                  },
+                  "setbackHoursWeekday": {
+                    "dataType": "Real"
+                  },
+                  "setbackHoursWeekend": {
+                    "dataType": "Real"
+                  },
+                  "degreesWeekday": {
+                    "dataType": "Real"
+                  },
+                  "degreesWeekend": {
+                    "dataType": "Real"
+                  },
+                  "airChanges": {
+                    "dataType": "String"
+                  },
+                  "warmupHoursWeekday": {
+                    "dataType": "Real"
+                  },
+                  "warmupHoursWeekend": {
+                    "dataType": "Real"
+                  },
+                  "mechanicalSupplyOff": {
+                    "dataType": "Boolean"
+                  },
+                  "pWPerM2Override": {
+                    "dataType": "Real",
+                    "optional": true
+                  },
+                  "simultaneityFactor": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::heating": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "generator": {
+              "dataType": "String"
+            },
+            "cop": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "hr_class": {
+              "dataType": "String",
+              "optional": true
+            },
+            "district_factor": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "emission": {
+              "dataType": "String",
+              "optional": true
+            },
+            "distribution_efficiency": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "control_factor": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "coverage_fraction": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "source": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "kind": {
+                    "dataType": "String"
+                  },
+                  "reference": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::dhw": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "generator": {
+              "dataType": "String"
+            },
+            "efficiency": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "dwtw": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "efficiency": {
+                    "dataType": "Real"
+                  },
+                  "douche_aandeel": {
+                    "dataType": "Real",
+                    "optional": true
+                  },
+                  "source": {
+                    "dataType": "Object",
+                    "objectRestrictions": {
+                      "values": {
+                        "kind": {
+                          "dataType": "String"
+                        },
+                        "reference": {
+                          "dataType": "String",
+                          "optional": true
+                        }
+                      }
+                    },
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
+            "has_solar_boiler": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "solar_boiler_fraction": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "source": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "kind": {
+                    "dataType": "String"
+                  },
+                  "reference": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::energyVentilation": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "system": {
+              "dataType": "String"
+            },
+            "wtw_efficiency": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "sfp_w_per_m3h": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "bypass_enabled": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "mechanical_supply_m3_per_h": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "mechanical_exhaust_m3_per_h": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "infiltration_m3_per_h": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "source": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "kind": {
+                    "dataType": "String"
+                  },
+                  "reference": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::cooling": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "generator": {
+              "dataType": "String"
+            },
+            "seer": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "cop": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "free_cooling_fraction": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "source": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "kind": {
+                    "dataType": "String"
+                  },
+                  "reference": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::coolingEstimate": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "living_area_m2": {
+              "dataType": "Real"
+            },
+            "other_area_m2": {
+              "dataType": "Real"
+            },
+            "dwelling_count": {
+              "dataType": "Integer"
+            },
+            "persons_per_dwelling": {
+              "dataType": "Real"
+            },
+            "infiltration_m3_per_h": {
+              "dataType": "Real"
+            },
+            "natural_ventilation_m3_per_h": {
+              "dataType": "Real"
+            },
+            "mechanical_supply_m3_per_h": {
+              "dataType": "Real"
+            },
+            "peak_hour": {
+              "dataType": "Integer"
+            },
+            "construction_year": {
+              "dataType": "Integer"
+            },
+            "opaque_area_m2": {
+              "dataType": "Real"
+            },
+            "solar_load_w": {
+              "dataType": "Real"
+            },
+            "glazing_transmission_w": {
+              "dataType": "Real"
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::tojuli": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "system": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "type": {
+                    "dataType": "String"
+                  },
+                  "scop_cooling": {
+                    "dataType": "Real",
+                    "optional": true
+                  },
+                  "cop": {
+                    "dataType": "Real",
+                    "optional": true
+                  },
+                  "factor": {
+                    "dataType": "Real",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "distribution": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "efficiency": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "emission": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "efficiency": {
+                    "dataType": "Real"
+                  },
+                  "regulation_factor": {
+                    "dataType": "Real"
+                  }
+                }
+              }
+            },
+            "shading_factor": {
+              "dataType": "Real"
+            },
+            "heating_setpoint_c": {
+              "dataType": "Real"
+            },
+            "cooling_setpoint_c": {
+              "dataType": "Real"
+            },
+            "product": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::rainwater": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "rainIntensityLpMinM2": {
+              "dataType": "Real"
+            },
+            "systemMode": {
+              "dataType": "String"
+            },
+            "uvSystemCapacityLpMin": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::roofSurface": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "areaInputMode": {
+              "dataType": "String"
+            },
+            "lengthM": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "widthM": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "areaM2": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "pitchDeg": {
+              "dataType": "Real"
+            },
+            "flatRoofFinish": {
+              "dataType": "String",
+              "optional": true
+            },
+            "facadeContributionM2": {
+              "dataType": "Real"
+            },
+            "downpipeCount": {
+              "dataType": "Integer"
+            },
+            "afschotMmPerM": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::ramp": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "hoogteMm": {
+              "dataType": "Real"
+            },
+            "garageTypeId": {
+              "dataType": "String"
+            },
+            "metOvergang": {
+              "dataType": "Boolean"
+            },
+            "breedteMm": {
+              "dataType": "Real"
+            },
+            "hellingOverridePercent": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::automation": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "bacs_class": {
+              "dataType": "String"
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::energy": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::heatloss::bengGeometry": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::heatloss::buildingResult": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "total_envelope_loss": {
+              "dataType": "Real"
+            },
+            "total_neighbor_loss": {
+              "dataType": "Real"
+            },
+            "total_ventilation_loss": {
+              "dataType": "Real"
+            },
+            "total_heating_up": {
+              "dataType": "Real"
+            },
+            "total_system_losses": {
+              "dataType": "Real"
+            },
+            "connection_capacity": {
+              "dataType": "Real"
+            },
+            "collective_contribution": {
+              "dataType": "Real"
+            },
+            "phi_hl_build": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "phi_hl_verdeler": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "aggregation_method": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::roomResult": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "room_name": {
+              "dataType": "String"
+            },
+            "theta_i": {
+              "dataType": "Real"
+            },
+            "transmission": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "h_t_exterior": {
+                    "dataType": "Real"
+                  },
+                  "h_t_adjacent_rooms": {
+                    "dataType": "Real"
+                  },
+                  "h_t_unheated": {
+                    "dataType": "Real"
+                  },
+                  "h_t_adjacent_buildings": {
+                    "dataType": "Real"
+                  },
+                  "h_t_ground": {
+                    "dataType": "Real"
+                  },
+                  "h_t_water": {
+                    "dataType": "Real",
+                    "optional": true
+                  },
+                  "phi_t": {
+                    "dataType": "Real"
+                  },
+                  "norm_refs": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "String"
+                      }
+                    },
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "infiltration": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "h_i": {
+                    "dataType": "Real"
+                  },
+                  "z_i": {
+                    "dataType": "Real"
+                  },
+                  "phi_i": {
+                    "dataType": "Real"
+                  },
+                  "norm_refs": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "String"
+                      }
+                    },
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "ventilation": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "h_v": {
+                    "dataType": "Real"
+                  },
+                  "f_v": {
+                    "dataType": "Real"
+                  },
+                  "q_v": {
+                    "dataType": "Real"
+                  },
+                  "phi_v": {
+                    "dataType": "Real"
+                  },
+                  "phi_vent": {
+                    "dataType": "Real"
+                  },
+                  "norm_refs": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "String"
+                      }
+                    },
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "heating_up": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "phi_hu": {
+                    "dataType": "Real"
+                  },
+                  "p": {
+                    "dataType": "Real"
+                  },
+                  "a_g": {
+                    "dataType": "Real"
+                  },
+                  "norm_refs": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "String"
+                      }
+                    },
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "system_losses": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "phi_floor_loss": {
+                    "dataType": "Real"
+                  },
+                  "phi_wall_loss": {
+                    "dataType": "Real"
+                  },
+                  "phi_ceiling_loss": {
+                    "dataType": "Real"
+                  },
+                  "phi_system_total": {
+                    "dataType": "Real"
+                  },
+                  "norm_refs": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "String"
+                      }
+                    },
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "total_heat_loss": {
+              "dataType": "Real"
+            },
+            "basis_heat_loss": {
+              "dataType": "Real"
+            },
+            "extra_heat_loss": {
+              "dataType": "Real"
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::isso53BuildingResult": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "totalTransmissionLoss": {
+              "dataType": "Real"
+            },
+            "totalVentilationLoss": {
+              "dataType": "Real"
+            },
+            "totalVentilationFlow": {
+              "dataType": "Real"
+            },
+            "totalInfiltrationLoss": {
+              "dataType": "Real"
+            },
+            "totalHeatingUp": {
+              "dataType": "Real"
+            },
+            "totalSystemLosses": {
+              "dataType": "Real"
+            },
+            "totalInternalGains": {
+              "dataType": "Real"
+            },
+            "totalBuildingHeatLoss": {
+              "dataType": "Real"
+            },
+            "connectionCapacityIndividual": {
+              "dataType": "Real"
+            },
+            "connectionCapacityCollective": {
+              "dataType": "Real"
+            },
+            "shellHeatLoss": {
+              "dataType": "Real"
+            },
+            "infiltrationReductionFactorZ": {
+              "dataType": "Real"
+            },
+            "heatingUpSimultaneityFactor": {
+              "dataType": "Real"
+            },
+            "infiltrationMethodOrigin": {
+              "dataType": "String"
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::isso53RoomResult": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "roomName": {
+              "dataType": "String"
+            },
+            "thetaI": {
+              "dataType": "Real"
+            },
+            "phiT": {
+              "dataType": "Real"
+            },
+            "phiV": {
+              "dataType": "Real"
+            },
+            "phiI": {
+              "dataType": "Real"
+            },
+            "phiHu": {
+              "dataType": "Real"
+            },
+            "phiSystem": {
+              "dataType": "Real"
+            },
+            "phiGain": {
+              "dataType": "Real"
+            },
+            "totalHeatLoss": {
+              "dataType": "Real"
+            },
+            "hTExterior": {
+              "dataType": "Real"
+            },
+            "hTAdjacentRooms": {
+              "dataType": "Real"
+            },
+            "hTUnheated": {
+              "dataType": "Real"
+            },
+            "hTAdjacentBuildings": {
+              "dataType": "Real"
+            },
+            "hTGround": {
+              "dataType": "Real"
+            },
+            "hV": {
+              "dataType": "Real"
+            },
+            "hI": {
+              "dataType": "Real"
+            },
+            "qV": {
+              "dataType": "Real"
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::otherResults": {
+      "value": {
+        "dataType": "Array",
+        "arrayRestrictions": {
+          "value": {
+            "dataType": "Object"
+          }
+        }
+      }
+    },
+    "openaec::heatloss::otherIsso53Rooms": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::heatloss::otherRoomVentilation": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::heatloss::otherUnits": {
+      "value": {
+        "dataType": "Array",
+        "arrayRestrictions": {
+          "value": {
+            "dataType": "Object"
+          }
+        }
+      }
+    },
+    "openaec::heatloss::otherAssignments": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::heatloss::zone": {
+      "value": {
+        "dataType": "Object"
+      }
+    },
+    "openaec::heatloss::room": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "function": {
+              "dataType": "String"
+            },
+            "heating_system": {
+              "dataType": "String"
+            },
+            "custom_temperature": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "ventilation_rate": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "has_mechanical_exhaust": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "has_mechanical_supply": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "fraction_outside_air": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "supply_air_temperature": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "internal_air_temperature": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "air_source_room_id": {
+              "dataType": "Reference",
+              "optional": true
+            },
+            "clamp_positive": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "zoneId": {
+              "dataType": "Reference",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::isso53Room": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "gebruiksFunctie": {
+              "dataType": "String"
+            },
+            "ruimteType": {
+              "dataType": "String"
+            },
+            "personen": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "infiltrationReductionZ": {
+              "dataType": "Real"
+            },
+            "unheatedFactor": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "isUnheated": {
+              "dataType": "Boolean",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::roomVentilation": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "ventilationFunction": {
+              "dataType": "String"
+            },
+            "requiredSupplyDm3s": {
+              "dataType": "Real"
+            },
+            "requiredExhaustDm3s": {
+              "dataType": "Real"
+            },
+            "airSourceRoomId": {
+              "dataType": "Reference",
+              "optional": true
+            },
+            "occupancy": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::element": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "area": {
+              "dataType": "Real"
+            },
+            "u_value": {
+              "dataType": "Real"
+            },
+            "boundary_type": {
+              "dataType": "String"
+            },
+            "material_type": {
+              "dataType": "String"
+            },
+            "vertical_position": {
+              "dataType": "String",
+              "optional": true
+            },
+            "temperature_factor": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "adjacent_room_id": {
+              "dataType": "Reference",
+              "optional": true
+            },
+            "adjacent_temperature": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "use_forfaitaire_thermal_bridge": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "custom_delta_u_tb": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "ground_params": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "u_equivalent": {
+                    "dataType": "Real"
+                  },
+                  "ground_water_factor": {
+                    "dataType": "Real",
+                    "optional": true
+                  },
+                  "fg2": {
+                    "dataType": "Real",
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
+            "has_embedded_heating": {
+              "dataType": "Boolean",
+              "optional": true
+            },
+            "project_construction_id": {
+              "dataType": "Reference",
+              "optional": true
+            },
+            "catalog_ref": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::layers": {
+      "value": {
+        "dataType": "Array",
+        "arrayRestrictions": {
+          "value": {
+            "dataType": "Object",
+            "objectRestrictions": {
+              "values": {
+                "materialId": {
+                  "dataType": "String"
+                },
+                "thickness": {
+                  "dataType": "Real"
+                },
+                "lambdaOverride": {
+                  "dataType": "Real",
+                  "optional": true
+                },
+                "stud": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "materialId": {
+                        "dataType": "String"
+                      },
+                      "width": {
+                        "dataType": "Real"
+                      },
+                      "spacing": {
+                        "dataType": "Real"
+                      }
+                    }
+                  },
+                  "optional": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::uw": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "width_mm": {
+              "dataType": "Real"
+            },
+            "height_mm": {
+              "dataType": "Real"
+            },
+            "frame_width_mm": {
+              "dataType": "Real"
+            },
+            "pane_columns": {
+              "dataType": "Integer"
+            },
+            "pane_rows": {
+              "dataType": "Integer"
+            },
+            "u_g": {
+              "dataType": "Real"
+            },
+            "u_g_source": {
+              "dataType": "String",
+              "optional": true
+            },
+            "u_f": {
+              "dataType": "Real"
+            },
+            "u_f_source": {
+              "dataType": "String",
+              "optional": true
+            },
+            "spacer": {
+              "dataType": "String",
+              "optional": true
+            },
+            "psi_g": {
+              "dataType": "Real"
+            },
+            "psi_g_is_manual": {
+              "dataType": "Boolean"
+            },
+            "a_g_m2": {
+              "dataType": "Real"
+            },
+            "a_f_m2": {
+              "dataType": "Real"
+            },
+            "l_g_m": {
+              "dataType": "Real"
+            },
+            "u_w": {
+              "dataType": "Real"
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::construction": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "category": {
+              "dataType": "String"
+            },
+            "materialType": {
+              "dataType": "String"
+            },
+            "verticalPosition": {
+              "dataType": "String"
+            },
+            "uValue": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "catalogueSourceId": {
+              "dataType": "String",
+              "optional": true
+            },
+            "ifcSource": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "wallTypeName": {
+                    "dataType": "String"
+                  },
+                  "globalId": {
+                    "dataType": "String"
+                  },
+                  "originalMaterialNames": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "value": {
+                        "dataType": "String"
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::terminal": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "roomId": {
+              "dataType": "Reference"
+            },
+            "type": {
+              "dataType": "String"
+            },
+            "source": {
+              "dataType": "String"
+            },
+            "wallIndex": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "offsetMm": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "positionMm": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "x": {
+                    "dataType": "Real"
+                  },
+                  "y": {
+                    "dataType": "Real"
+                  }
+                }
+              },
+              "optional": true
+            },
+            "flowDm3s": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "mark": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::ventilationUnit": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "type": {
+              "dataType": "String"
+            },
+            "fabrikant": {
+              "dataType": "String"
+            },
+            "model": {
+              "dataType": "String"
+            },
+            "capaciteitM3h": {
+              "dataType": "Real"
+            },
+            "rendement": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "geluidDb": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "source": {
+              "dataType": "String"
+            },
+            "assigned": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "aantal": {
+                        "dataType": "Integer"
+                      },
+                      "zoneId": {
+                        "dataType": "String",
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::pv": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "peak_power_kwp": {
+              "dataType": "Real"
+            },
+            "azimuth_degrees": {
+              "dataType": "Real"
+            },
+            "tilt_degrees": {
+              "dataType": "Real"
+            },
+            "system_efficiency": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "inverter_efficiency": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "shadow_factor": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "source": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "kind": {
+                    "dataType": "String"
+                  },
+                  "reference": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::bengOpaque": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "omschrijving": {
+              "dataType": "String",
+              "optional": true
+            },
+            "kind": {
+              "dataType": "String"
+            },
+            "thermal": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "rc": {
+                    "dataType": "Real",
+                    "optional": true
+                  },
+                  "u": {
+                    "dataType": "Real",
+                    "optional": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::bengWindow": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "omschrijving": {
+              "dataType": "String",
+              "optional": true
+            },
+            "kind": {
+              "dataType": "String"
+            },
+            "u_w_per_m2k": {
+              "dataType": "Real"
+            },
+            "ggl": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "area_m2": {
+              "dataType": "Real"
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::bengZone": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "naam": {
+              "dataType": "String",
+              "optional": true
+            },
+            "a_g_m2": {
+              "dataType": "Real"
+            },
+            "bouwwijze_vloer": {
+              "dataType": "String",
+              "optional": true
+            },
+            "bouwwijze_wand": {
+              "dataType": "String",
+              "optional": true
+            },
+            "woningtype": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::bengBoundary": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "omschrijving": {
+              "dataType": "String",
+              "optional": true
+            },
+            "vlak_type": {
+              "dataType": "String"
+            },
+            "bruto_buiten_opp_m2": {
+              "dataType": "Real"
+            },
+            "helling_deg": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "omtrek_p_m": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "constructie_ref": {
+              "dataType": "Reference"
+            },
+            "ramen": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "kozijn_ref": {
+                        "dataType": "Reference"
+                      },
+                      "aantal": {
+                        "dataType": "Integer",
+                        "optional": true
+                      },
+                      "belemmering": {
+                        "dataType": "String",
+                        "optional": true
+                      },
+                      "zonwering": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "f_c": {
+                              "dataType": "Real"
+                            },
+                            "control": {
+                              "dataType": "String"
+                            }
+                          }
+                        },
+                        "optional": true
+                      },
+                      "zomernachtventilatie": {
+                        "dataType": "Boolean",
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::bengAdjacency": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "kind": {
+              "dataType": "String"
+            },
+            "orientatie": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::drawnRoom": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "number": {
+              "dataType": "String",
+              "optional": true
+            },
+            "function": {
+              "dataType": "String"
+            },
+            "polygon": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "x": {
+                        "dataType": "Real"
+                      },
+                      "y": {
+                        "dataType": "Real"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "floor": {
+              "dataType": "Integer"
+            },
+            "height": {
+              "dataType": "Real"
+            },
+            "elevation": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "temperature": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "floorConstruction": {
+              "dataType": "String",
+              "optional": true
+            },
+            "roofConstruction": {
+              "dataType": "String",
+              "optional": true
+            },
+            "walls": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "wall": {
+                        "dataType": "Integer"
+                      },
+                      "construction": {
+                        "dataType": "String",
+                        "optional": true
+                      },
+                      "boundary": {
+                        "dataType": "String",
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::drawnWindow": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "roomId": {
+              "dataType": "Reference"
+            },
+            "wallIndex": {
+              "dataType": "Integer"
+            },
+            "offset": {
+              "dataType": "Real"
+            },
+            "width": {
+              "dataType": "Real"
+            },
+            "height": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "sillHeight": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::drawnDoor": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "roomId": {
+              "dataType": "Reference"
+            },
+            "wallIndex": {
+              "dataType": "Integer"
+            },
+            "offset": {
+              "dataType": "Real"
+            },
+            "width": {
+              "dataType": "Real"
+            },
+            "height": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "swing": {
+              "dataType": "String"
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::underlay": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "dataUrl": {
+              "dataType": "String"
+            },
+            "fileName": {
+              "dataType": "String"
+            },
+            "x": {
+              "dataType": "Real"
+            },
+            "y": {
+              "dataType": "Real"
+            },
+            "width": {
+              "dataType": "Real"
+            },
+            "height": {
+              "dataType": "Real"
+            },
+            "opacity": {
+              "dataType": "Real"
+            },
+            "rotation": {
+              "dataType": "Real"
+            },
+            "locked": {
+              "dataType": "Boolean"
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::importedBoundary": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "roomId": {
+              "dataType": "Reference"
+            },
+            "adjacentRoomId": {
+              "dataType": "Reference"
+            },
+            "orientation": {
+              "dataType": "String"
+            },
+            "boundaryCondition": {
+              "dataType": "String"
+            },
+            "area_m2": {
+              "dataType": "Real"
+            },
+            "compass": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::importedGeometry": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "trueNorthDeg": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::importedFootprint": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "roomId": {
+              "dataType": "Reference"
+            },
+            "polygon": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "value": {
+                      "dataType": "Real"
+                    }
+                  }
+                }
+              }
+            },
+            "name": {
+              "dataType": "String",
+              "optional": true
+            },
+            "level": {
+              "dataType": "String",
+              "optional": true
+            },
+            "heightM": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "floorZ": {
+              "dataType": "Real",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::heatloss::importedSurface": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "of": {
+              "dataType": "String"
+            },
+            "vertices": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "value": {
+                      "dataType": "Real"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "data": []
+}
