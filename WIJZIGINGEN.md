@@ -6,6 +6,10 @@ lezen.
 
 ## Volgende weekrelease
 
+Nog geen wijzigingen.
+
+## 2026.53.0
+
 ### Open Calc Studio
 
 Alleen nieuwe, optionele gegevens. Bestaande bestanden blijven geldig.
