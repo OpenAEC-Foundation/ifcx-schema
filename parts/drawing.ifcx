@@ -4,7 +4,7 @@
     "ifcxVersion": "ifcx_alpha",
     "dataVersion": "1.0.0",
     "author": "OpenAEC Foundation",
-    "timestamp": "2026-12-22T00:00:00Z"
+    "timestamp": "2027-01-02T00:00:00Z"
   },
   "imports": [],
   "schemas": {
@@ -828,7 +828,8 @@
                         "enumRestrictions": {
                           "options": [
                             "label",
-                            "dimension"
+                            "dimension",
+                            "level"
                           ]
                         }
                       },
@@ -841,6 +842,10 @@
                         "optional": true
                       },
                       "chain": {
+                        "dataType": "Boolean",
+                        "optional": true
+                      },
+                      "off": {
                         "dataType": "Boolean",
                         "optional": true
                       }

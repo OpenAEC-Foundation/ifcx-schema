@@ -6,7 +6,23 @@ lezen.
 
 ## Volgende weekrelease
 
-Nog geen wijzigingen.
+### Open BIM Suite
+
+Bestaande bestanden blijven geldig.
+
+- Het deel van de suite heet nu `parts/open-bim-suite.ifcx`, naar de nieuwe naam van de repository.
+  Het was `parts/open-3d-viewer.ifcx`.
+- Nieuw onder `openaec::obs`: wat een model naast zijn elementen bewaart (projectgegevens, fasen,
+  ruimten, staten, opgeslagen aanzichten, rekenmodellen), de bladen en tekeningen van het bestand
+  waar het uit komt, texturen, splats en het energiemodel.
+- Nieuw: `openaec::slabDefinition`, `openaec::systems`, `openaec::library::phase`,
+  `openaec::aspect::mark`, `openaec::aspect::propertysets`, `openaec::issues` en
+  `openaec::issueViewpoint`. Ze zijn van de suite alleen: bouw er niet op.
+- `openaec::wallDefinition` kent ook een gebogen wand (`kind` is dan `arc`, met `bulge`) en een
+  gekantelde (`tilt`).
+- `standard` is optioneel bij `openaec::servicetype`: niet elk kanaaltype volgt een norm.
+- Een regel van `openaec::drawingset` kan ook een peilmaat geven (`gives` is dan `level`) en uit
+  staan (`off`).
 
 ## 2026.53.0
 

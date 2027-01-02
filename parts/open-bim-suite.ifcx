@@ -1,10 +1,10 @@
 {
   "header": {
-    "id": "urn:openaec:schema:open-3d-viewer",
+    "id": "urn:openaec:schema:open-bim-suite",
     "ifcxVersion": "ifcx_alpha",
     "dataVersion": "1.0.0",
     "author": "OpenAEC Foundation",
-    "timestamp": "2026-12-22T00:00:00Z"
+    "timestamp": "2027-01-02T00:00:00Z"
   },
   "imports": [],
   "schemas": {
@@ -1358,7 +1358,8 @@
               "dataType": "Enum",
               "enumRestrictions": {
                 "options": [
-                  "straight"
+                  "straight",
+                  "arc"
                 ]
               }
             },
@@ -1418,6 +1419,39 @@
             "thickness": {
               "dataType": "Real",
               "quantityKind": "Length"
+            },
+            "bulge": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "tilt": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "turn": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "min": 4,
+                      "max": 4,
+                      "value": {
+                        "dataType": "Real"
+                      }
+                    }
+                  },
+                  "shift": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "min": 3,
+                      "max": 3,
+                      "value": {
+                        "dataType": "Real",
+                        "quantityKind": "Length"
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
             }
           }
         }
@@ -2625,7 +2659,8 @@
               "dataType": "String"
             },
             "standard": {
-              "dataType": "String"
+              "dataType": "String",
+              "optional": true
             },
             "code": {
               "dataType": "String",
@@ -3735,6 +3770,2064 @@
             },
             "drivingOrder": {
               "dataType": "Integer",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::slabDefinition": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "role": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "floor",
+                  "roof",
+                  "ceiling",
+                  "ramp"
+                ]
+              }
+            },
+            "unit": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "m"
+                ]
+              }
+            },
+            "frame": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "project"
+                ]
+              }
+            },
+            "outline": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 3,
+                "value": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "min": 2,
+                    "max": 2,
+                    "value": {
+                      "dataType": "Real",
+                      "quantityKind": "Length"
+                    }
+                  }
+                }
+              }
+            },
+            "bulges": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Real"
+                }
+              },
+              "optional": true
+            },
+            "holes": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "min": 3,
+                    "value": {
+                      "dataType": "Array",
+                      "arrayRestrictions": {
+                        "min": 2,
+                        "max": 2,
+                        "value": {
+                          "dataType": "Real",
+                          "quantityKind": "Length"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "top": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "thickness": {
+              "dataType": "Real",
+              "quantityKind": "Length"
+            },
+            "slope": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "edge": {
+                    "dataType": "Integer"
+                  },
+                  "angle": {
+                    "dataType": "Real",
+                    "quantityKind": "Plane angle"
+                  }
+                }
+              },
+              "optional": true
+            },
+            "tilt": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "turn": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "min": 4,
+                      "max": 4,
+                      "value": {
+                        "dataType": "Real"
+                      }
+                    }
+                  },
+                  "shift": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "min": 3,
+                      "max": 3,
+                      "value": {
+                        "dataType": "Real",
+                        "quantityKind": "Length"
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::systems": {
+      "value": {
+        "dataType": "Array",
+        "arrayRestrictions": {
+          "value": {
+            "dataType": "Object",
+            "objectRestrictions": {
+              "values": {
+                "service": {
+                  "dataType": "Enum",
+                  "enumRestrictions": {
+                    "options": [
+                      "supply_air",
+                      "return_air",
+                      "exhaust_air",
+                      "heating_supply",
+                      "heating_return",
+                      "cold_water",
+                      "hot_water",
+                      "waste",
+                      "rain_water",
+                      "gas",
+                      "fire_water",
+                      "power",
+                      "data"
+                    ]
+                  }
+                },
+                "name": {
+                  "dataType": "String",
+                  "optional": true
+                },
+                "colour": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "min": 3,
+                    "max": 3,
+                    "value": {
+                      "dataType": "Integer"
+                    }
+                  },
+                  "optional": true
+                },
+                "of": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "value": {
+                      "dataType": "Integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "openaec::aspect::mark": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "source": {
+              "dataType": "String",
+              "optional": true
+            },
+            "date": {
+              "dataType": "String",
+              "optional": true
+            },
+            "region": {
+              "dataType": "String",
+              "optional": true
+            },
+            "mark": {
+              "dataType": "String"
+            }
+          }
+        }
+      }
+    },
+    "openaec::aspect::propertysets": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "source": {
+              "dataType": "String",
+              "optional": true
+            },
+            "date": {
+              "dataType": "String",
+              "optional": true
+            },
+            "region": {
+              "dataType": "String",
+              "optional": true
+            },
+            "sets": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "name": {
+                        "dataType": "String"
+                      },
+                      "properties": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Object",
+                            "objectRestrictions": {
+                              "values": {
+                                "name": {
+                                  "dataType": "String"
+                                },
+                                "value": {
+                                  "dataType": "String"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "openaec::library::phase": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "made": {
+              "dataType": "String",
+              "optional": true
+            },
+            "demolished": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::obs::anchor": {
+      "value": {
+        "dataType": "Array",
+        "arrayRestrictions": {
+          "min": 3,
+          "max": 3,
+          "value": {
+            "dataType": "Real",
+            "quantityKind": "Length"
+          }
+        }
+      }
+    },
+    "openaec::obs::information": {
+      "value": {
+        "dataType": "Array",
+        "arrayRestrictions": {
+          "value": {
+            "dataType": "Array",
+            "arrayRestrictions": {
+              "min": 2,
+              "max": 2,
+              "value": {
+                "dataType": "String"
+              }
+            }
+          }
+        }
+      }
+    },
+    "openaec::obs::phases": {
+      "value": {
+        "dataType": "Array",
+        "arrayRestrictions": {
+          "value": {
+            "dataType": "String"
+          }
+        }
+      }
+    },
+    "openaec::obs::phasing": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "elements": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array"
+                }
+              }
+            },
+            "halftone": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 7,
+                "max": 7,
+                "value": {
+                  "dataType": "Boolean"
+                }
+              }
+            },
+            "views": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "openaec::obs::spaces": {
+      "value": {
+        "dataType": "Array",
+        "arrayRestrictions": {
+          "value": {
+            "dataType": "Object",
+            "objectRestrictions": {
+              "values": {
+                "number": {
+                  "dataType": "String"
+                },
+                "name": {
+                  "dataType": "String"
+                },
+                "level": {
+                  "dataType": "String",
+                  "optional": true
+                },
+                "extra": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "value": {
+                      "dataType": "Array",
+                      "arrayRestrictions": {
+                        "min": 2,
+                        "max": 2,
+                        "value": {
+                          "dataType": "String"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "openaec::obs::schedules": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "tables": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "name": {
+                        "dataType": "String"
+                      },
+                      "title": {
+                        "dataType": "String"
+                      },
+                      "columns": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "String"
+                          }
+                        }
+                      },
+                      "computed": {
+                        "dataType": "Boolean"
+                      },
+                      "rows": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Object",
+                            "objectRestrictions": {
+                              "values": {
+                                "cells": {
+                                  "dataType": "Array"
+                                },
+                                "images": {
+                                  "dataType": "Array",
+                                  "arrayRestrictions": {
+                                    "value": {
+                                      "dataType": "Array",
+                                      "arrayRestrictions": {
+                                        "min": 2,
+                                        "max": 2,
+                                        "value": {
+                                          "dataType": "Integer"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "optional": true
+                                },
+                                "elements": {
+                                  "dataType": "Array",
+                                  "arrayRestrictions": {
+                                    "value": {
+                                      "dataType": "Reference"
+                                    }
+                                  },
+                                  "optional": true
+                                },
+                                "total": {
+                                  "dataType": "Boolean",
+                                  "optional": true
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "images": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "openaec::obs::savedViews": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "views": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "name": {
+                        "dataType": "String"
+                      },
+                      "kind": {
+                        "dataType": "Enum",
+                        "enumRestrictions": {
+                          "options": [
+                            "ThreeD",
+                            "Plan",
+                            "Section",
+                            "Elevation",
+                            "Detail"
+                          ]
+                        }
+                      },
+                      "camera": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "eye": {
+                              "dataType": "Array",
+                              "arrayRestrictions": {
+                                "min": 3,
+                                "max": 3,
+                                "value": {
+                                  "dataType": "Real",
+                                  "quantityKind": "Length"
+                                }
+                              }
+                            },
+                            "forward": {
+                              "dataType": "Array",
+                              "arrayRestrictions": {
+                                "min": 3,
+                                "max": 3,
+                                "value": {
+                                  "dataType": "Real"
+                                }
+                              }
+                            },
+                            "perspective": {
+                              "dataType": "Boolean"
+                            },
+                            "fov_y": {
+                              "dataType": "Real",
+                              "quantityKind": "Plane angle",
+                              "optional": true
+                            }
+                          }
+                        },
+                        "optional": true
+                      },
+                      "clip": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "min": {
+                              "dataType": "Array",
+                              "arrayRestrictions": {
+                                "min": 3,
+                                "max": 3,
+                                "value": {
+                                  "dataType": "Real",
+                                  "quantityKind": "Length"
+                                }
+                              }
+                            },
+                            "max": {
+                              "dataType": "Array",
+                              "arrayRestrictions": {
+                                "min": 3,
+                                "max": 3,
+                                "value": {
+                                  "dataType": "Real",
+                                  "quantityKind": "Length"
+                                }
+                              }
+                            },
+                            "turn": {
+                              "dataType": "Real",
+                              "quantityKind": "Plane angle"
+                            },
+                            "pivot": {
+                              "dataType": "Array",
+                              "arrayRestrictions": {
+                                "min": 3,
+                                "max": 3,
+                                "value": {
+                                  "dataType": "Real",
+                                  "quantityKind": "Length"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "optional": true
+                      },
+                      "plan": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "low": {
+                              "dataType": "Real",
+                              "quantityKind": "Length"
+                            },
+                            "high": {
+                              "dataType": "Real",
+                              "quantityKind": "Length"
+                            },
+                            "from_below": {
+                              "dataType": "Boolean"
+                            }
+                          }
+                        },
+                        "optional": true
+                      },
+                      "level": {
+                        "dataType": "String",
+                        "optional": true
+                      },
+                      "folder": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "String"
+                          }
+                        }
+                      },
+                      "style": {
+                        "dataType": "Enum",
+                        "enumRestrictions": {
+                          "options": [
+                            "Wireframe",
+                            "HiddenLine",
+                            "Shaded",
+                            "ShadedEdges"
+                          ]
+                        },
+                        "optional": true
+                      },
+                      "shadows": {
+                        "dataType": "Boolean",
+                        "optional": true
+                      },
+                      "drawing": {
+                        "dataType": "Reference",
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "orders": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "name": {
+                        "dataType": "String"
+                      },
+                      "folders": {
+                        "dataType": "Array"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "order": {
+              "dataType": "Integer",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::obs::drawnAs": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "joins": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "min": 2,
+                    "max": 2,
+                    "value": {
+                      "dataType": "Reference"
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "switchedOff": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array"
+                }
+              },
+              "optional": true
+            },
+            "looks": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array"
+                }
+              },
+              "optional": true
+            },
+            "earth": {
+              "dataType": "Array",
+              "optional": true
+            },
+            "section": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "normal": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "min": 3,
+                      "max": 3,
+                      "value": {
+                        "dataType": "Real"
+                      }
+                    }
+                  },
+                  "offset": {
+                    "dataType": "Real",
+                    "quantityKind": "Length"
+                  }
+                }
+              },
+              "optional": true
+            },
+            "dots": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "at": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "min": 3,
+                          "max": 3,
+                          "value": {
+                            "dataType": "Real",
+                            "quantityKind": "Length"
+                          }
+                        }
+                      },
+                      "text": {
+                        "dataType": "String"
+                      },
+                      "color": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "min": 3,
+                          "max": 3,
+                          "value": {
+                            "dataType": "Integer"
+                          }
+                        }
+                      },
+                      "layer": {
+                        "dataType": "String"
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "cutPatterns": {
+              "dataType": "Object",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::obs::analysisModel": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "number": {
+              "dataType": "Integer"
+            },
+            "zero": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 3,
+                "max": 3,
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              }
+            },
+            "elements": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array"
+                }
+              }
+            },
+            "format": {
+              "dataType": "String"
+            },
+            "model": {
+              "dataType": "Object"
+            }
+          }
+        }
+      }
+    },
+    "openaec::obs::texturing": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "images": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Reference"
+                }
+              }
+            },
+            "vertices": {
+              "dataType": "String"
+            }
+          }
+        }
+      }
+    },
+    "openaec::obs::image": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "name": {
+              "dataType": "String"
+            },
+            "png": {
+              "dataType": "String",
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::obs::splats": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "covariances": {
+              "dataType": "String"
+            },
+            "opacity": {
+              "dataType": "String",
+              "optional": true
+            },
+            "degree": {
+              "dataType": "Integer"
+            },
+            "coefficients": {
+              "dataType": "String"
+            },
+            "frame": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 3,
+                "max": 3,
+                "value": {
+                  "dataType": "Array",
+                  "arrayRestrictions": {
+                    "min": 3,
+                    "max": 3,
+                    "value": {
+                      "dataType": "Real"
+                    }
+                  }
+                }
+              }
+            },
+            "linear": {
+              "dataType": "Boolean"
+            }
+          }
+        }
+      }
+    },
+    "openaec::obs::readSheet": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "place": {
+              "dataType": "Integer"
+            },
+            "number": {
+              "dataType": "String"
+            },
+            "name": {
+              "dataType": "String"
+            },
+            "title": {
+              "dataType": "String"
+            },
+            "paper": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "min": 4,
+                "max": 4,
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              },
+              "optional": true
+            },
+            "viewports": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "title": {
+                        "dataType": "String"
+                      },
+                      "view": {
+                        "dataType": "Integer",
+                        "optional": true
+                      },
+                      "drawing": {
+                        "dataType": "Integer",
+                        "optional": true
+                      },
+                      "path": {
+                        "dataType": "Reference",
+                        "optional": true
+                      },
+                      "rect": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "min": 4,
+                          "max": 4,
+                          "value": {
+                            "dataType": "Real",
+                            "quantityKind": "Length"
+                          }
+                        }
+                      },
+                      "estimated": {
+                        "dataType": "Boolean",
+                        "optional": true
+                      },
+                      "scale": {
+                        "dataType": "String"
+                      },
+                      "detail": {
+                        "dataType": "String",
+                        "optional": true
+                      },
+                      "label": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "min": 2,
+                          "max": 2,
+                          "value": {
+                            "dataType": "Real",
+                            "quantityKind": "Length"
+                          }
+                        },
+                        "optional": true
+                      },
+                      "origin": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "min": 2,
+                          "max": 2,
+                          "value": {
+                            "dataType": "Real",
+                            "quantityKind": "Length"
+                          }
+                        }
+                      },
+                      "ratio": {
+                        "dataType": "Real"
+                      },
+                      "anchor": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Real"
+                          }
+                        },
+                        "optional": true
+                      },
+                      "turn": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "min": 2,
+                          "max": 2,
+                          "value": {
+                            "dataType": "Real"
+                          }
+                        },
+                        "optional": true
+                      },
+                      "written": {
+                        "dataType": "String",
+                        "optional": true
+                      },
+                      "face": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "family": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "bold": {
+                              "dataType": "Boolean",
+                              "optional": true
+                            },
+                            "italic": {
+                              "dataType": "Boolean",
+                              "optional": true
+                            },
+                            "underline": {
+                              "dataType": "Boolean",
+                              "optional": true
+                            }
+                          }
+                        },
+                        "optional": true
+                      },
+                      "outline": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Real",
+                            "quantityKind": "Length"
+                          }
+                        },
+                        "optional": true
+                      },
+                      "split": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "axis": {
+                              "dataType": "Integer"
+                            },
+                            "pieces": {
+                              "dataType": "Array",
+                              "arrayRestrictions": {
+                                "value": {
+                                  "dataType": "Array",
+                                  "arrayRestrictions": {
+                                    "min": 3,
+                                    "max": 3,
+                                    "value": {
+                                      "dataType": "Real"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "lines": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Real",
+                  "quantityKind": "Length"
+                }
+              },
+              "optional": true
+            },
+            "lineColors": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array"
+                }
+              },
+              "optional": true
+            },
+            "lineWidths": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array"
+                }
+              },
+              "optional": true
+            },
+            "texts": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "element": {
+                        "dataType": "Integer"
+                      },
+                      "at": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "min": 2,
+                          "max": 2,
+                          "value": {
+                            "dataType": "Real",
+                            "quantityKind": "Length"
+                          }
+                        }
+                      },
+                      "box": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "min": 2,
+                          "max": 2,
+                          "value": {
+                            "dataType": "Real",
+                            "quantityKind": "Length"
+                          }
+                        }
+                      },
+                      "size": {
+                        "dataType": "Real",
+                        "quantityKind": "Length"
+                      },
+                      "align": {
+                        "dataType": "Integer"
+                      },
+                      "angle": {
+                        "dataType": "Real",
+                        "quantityKind": "Plane angle",
+                        "optional": true
+                      },
+                      "text": {
+                        "dataType": "String"
+                      },
+                      "face": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "family": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "bold": {
+                              "dataType": "Boolean",
+                              "optional": true
+                            },
+                            "italic": {
+                              "dataType": "Boolean",
+                              "optional": true
+                            },
+                            "underline": {
+                              "dataType": "Boolean",
+                              "optional": true
+                            }
+                          }
+                        },
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "tables": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "schedule": {
+                        "dataType": "String"
+                      },
+                      "origin": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "min": 2,
+                          "max": 2,
+                          "value": {
+                            "dataType": "Real",
+                            "quantityKind": "Length"
+                          }
+                        }
+                      },
+                      "columns": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Real",
+                            "quantityKind": "Length"
+                          }
+                        }
+                      },
+                      "rows": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Object",
+                            "objectRestrictions": {
+                              "values": {
+                                "height": {
+                                  "dataType": "Real",
+                                  "quantityKind": "Length"
+                                },
+                                "title": {
+                                  "dataType": "Boolean"
+                                },
+                                "plain": {
+                                  "dataType": "Boolean"
+                                },
+                                "cells": {
+                                  "dataType": "Array",
+                                  "arrayRestrictions": {
+                                    "value": {
+                                      "dataType": "Object",
+                                      "objectRestrictions": {
+                                        "values": {
+                                          "column": {
+                                            "dataType": "Integer"
+                                          },
+                                          "span": {
+                                            "dataType": "Integer"
+                                          },
+                                          "text": {
+                                            "dataType": "String"
+                                          },
+                                          "size": {
+                                            "dataType": "Real",
+                                            "quantityKind": "Length"
+                                          },
+                                          "align": {
+                                            "dataType": "Integer"
+                                          },
+                                          "vertical": {
+                                            "dataType": "Integer"
+                                          },
+                                          "open": {
+                                            "dataType": "Boolean",
+                                            "optional": true
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "images": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "center": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "min": 2,
+                          "max": 2,
+                          "value": {
+                            "dataType": "Real",
+                            "quantityKind": "Length"
+                          }
+                        }
+                      },
+                      "size": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "min": 2,
+                          "max": 2,
+                          "value": {
+                            "dataType": "Real",
+                            "quantityKind": "Length"
+                          }
+                        }
+                      },
+                      "angle": {
+                        "dataType": "Real",
+                        "quantityKind": "Plane angle"
+                      },
+                      "image": {
+                        "dataType": "String"
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "fills": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "element": {
+                        "dataType": "Integer"
+                      },
+                      "color": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "min": 3,
+                          "max": 3,
+                          "value": {
+                            "dataType": "Integer"
+                          }
+                        }
+                      },
+                      "loops": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Array",
+                            "arrayRestrictions": {
+                              "value": {
+                                "dataType": "Real",
+                                "quantityKind": "Length"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::obs::readDrawing": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "place": {
+              "dataType": "Integer"
+            },
+            "id": {
+              "dataType": "Integer"
+            },
+            "name": {
+              "dataType": "String"
+            },
+            "kind": {
+              "dataType": "Enum",
+              "enumRestrictions": {
+                "options": [
+                  "legend",
+                  "drafting",
+                  "drawing"
+                ]
+              }
+            },
+            "scale": {
+              "dataType": "Real"
+            },
+            "lines": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array"
+                }
+              },
+              "optional": true
+            },
+            "lineColors": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array"
+                }
+              },
+              "optional": true
+            },
+            "texts": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "element": {
+                        "dataType": "Integer"
+                      },
+                      "at": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "min": 2,
+                          "max": 2,
+                          "value": {
+                            "dataType": "Real",
+                            "quantityKind": "Length"
+                          }
+                        }
+                      },
+                      "box": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "min": 2,
+                          "max": 2,
+                          "value": {
+                            "dataType": "Real",
+                            "quantityKind": "Length"
+                          }
+                        }
+                      },
+                      "size": {
+                        "dataType": "Real",
+                        "quantityKind": "Length"
+                      },
+                      "align": {
+                        "dataType": "Integer"
+                      },
+                      "angle": {
+                        "dataType": "Real",
+                        "quantityKind": "Plane angle",
+                        "optional": true
+                      },
+                      "text": {
+                        "dataType": "String"
+                      },
+                      "face": {
+                        "dataType": "Object",
+                        "objectRestrictions": {
+                          "values": {
+                            "family": {
+                              "dataType": "String",
+                              "optional": true
+                            },
+                            "bold": {
+                              "dataType": "Boolean",
+                              "optional": true
+                            },
+                            "italic": {
+                              "dataType": "Boolean",
+                              "optional": true
+                            },
+                            "underline": {
+                              "dataType": "Boolean",
+                              "optional": true
+                            }
+                          }
+                        },
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "dimensions": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "element": {
+                        "dataType": "Integer"
+                      },
+                      "line": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "min": 4,
+                          "max": 4,
+                          "value": {
+                            "dataType": "Real",
+                            "quantityKind": "Length"
+                          }
+                        }
+                      },
+                      "measured": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "min": 4,
+                          "max": 4,
+                          "value": {
+                            "dataType": "Real",
+                            "quantityKind": "Length"
+                          }
+                        }
+                      },
+                      "style": {
+                        "dataType": "Integer"
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "styles": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object"
+                }
+              },
+              "optional": true
+            },
+            "fills": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "element": {
+                        "dataType": "Integer"
+                      },
+                      "color": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "min": 3,
+                          "max": 3,
+                          "value": {
+                            "dataType": "Integer"
+                          }
+                        }
+                      },
+                      "loops": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Array",
+                            "arrayRestrictions": {
+                              "value": {
+                                "dataType": "Real",
+                                "quantityKind": "Length"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::obs::readDrawingParts": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "groups": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "rows": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Array"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "elements": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array"
+                }
+              },
+              "optional": true
+            },
+            "pairs": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Array"
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::issues": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "bcfVersion": {
+              "dataType": "String",
+              "optional": true
+            },
+            "project": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "id": {
+                    "dataType": "String",
+                    "optional": true
+                  },
+                  "name": {
+                    "dataType": "String",
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        }
+      }
+    },
+    "openaec::issueViewpoint": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "guid": {
+              "dataType": "String",
+              "optional": true
+            },
+            "camera": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "position": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "min": 3,
+                      "max": 3,
+                      "value": {
+                        "dataType": "Real",
+                        "quantityKind": "Length"
+                      }
+                    }
+                  },
+                  "direction": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "min": 3,
+                      "max": 3,
+                      "value": {
+                        "dataType": "Real"
+                      }
+                    }
+                  },
+                  "up": {
+                    "dataType": "Array",
+                    "arrayRestrictions": {
+                      "min": 3,
+                      "max": 3,
+                      "value": {
+                        "dataType": "Real"
+                      }
+                    }
+                  },
+                  "fieldOfView": {
+                    "dataType": "Real",
+                    "optional": true
+                  },
+                  "viewToWorldScale": {
+                    "dataType": "Real",
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
+            "selection": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "globalId": {
+                        "dataType": "String"
+                      },
+                      "node": {
+                        "dataType": "Reference",
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "exceptions": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "globalId": {
+                        "dataType": "String"
+                      },
+                      "node": {
+                        "dataType": "Reference",
+                        "optional": true
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "coloring": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "color": {
+                        "dataType": "String"
+                      },
+                      "elements": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Object",
+                            "objectRestrictions": {
+                              "values": {
+                                "globalId": {
+                                  "dataType": "String"
+                                },
+                                "node": {
+                                  "dataType": "Reference",
+                                  "optional": true
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "clippingPlanes": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "location": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "min": 3,
+                          "max": 3,
+                          "value": {
+                            "dataType": "Real",
+                            "quantityKind": "Length"
+                          }
+                        }
+                      },
+                      "direction": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "min": 3,
+                          "max": 3,
+                          "value": {
+                            "dataType": "Real"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "lines": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "from": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "min": 3,
+                          "max": 3,
+                          "value": {
+                            "dataType": "Real",
+                            "quantityKind": "Length"
+                          }
+                        }
+                      },
+                      "to": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "min": 3,
+                          "max": 3,
+                          "value": {
+                            "dataType": "Real",
+                            "quantityKind": "Length"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "notes": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "at": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "min": 3,
+                          "max": 3,
+                          "value": {
+                            "dataType": "Real",
+                            "quantityKind": "Length"
+                          }
+                        }
+                      },
+                      "text": {
+                        "dataType": "String"
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "marks": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "Object",
+                  "objectRestrictions": {
+                    "values": {
+                      "kind": {
+                        "dataType": "String"
+                      },
+                      "points": {
+                        "dataType": "Array",
+                        "arrayRestrictions": {
+                          "value": {
+                            "dataType": "Array",
+                            "arrayRestrictions": {
+                              "min": 3,
+                              "max": 3,
+                              "value": {
+                                "dataType": "Real",
+                                "quantityKind": "Length"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "snapshot": {
+              "dataType": "Object",
+              "objectRestrictions": {
+                "values": {
+                  "name": {
+                    "dataType": "String"
+                  },
+                  "data": {
+                    "dataType": "String"
+                  }
+                }
+              },
+              "optional": true
+            },
+            "defaultVisibility": {
+              "dataType": "Boolean"
+            },
+            "spacesVisible": {
+              "dataType": "Boolean"
+            },
+            "spaceBoundariesVisible": {
+              "dataType": "Boolean"
+            },
+            "openingsVisible": {
+              "dataType": "Boolean"
+            }
+          }
+        }
+      }
+    },
+    "openaec::obs::energyModel": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "complete": {
+              "dataType": "Boolean"
+            },
+            "trueNorth": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "missing": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              }
+            },
+            "assumed": {
+              "dataType": "Array",
+              "arrayRestrictions": {
+                "value": {
+                  "dataType": "String"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "openaec::obs::energySurface": {
+      "value": {
+        "dataType": "Object",
+        "objectRestrictions": {
+          "values": {
+            "kind": {
+              "dataType": "String"
+            },
+            "beyond": {
+              "dataType": "String"
+            },
+            "room": {
+              "dataType": "Reference",
+              "optional": true
+            },
+            "area": {
+              "dataType": "Real"
+            },
+            "tilt": {
+              "dataType": "Real"
+            },
+            "azimuth": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "compass": {
+              "dataType": "String",
+              "optional": true
+            },
+            "resistance": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "surfaceResistance": {
+              "dataType": "Real"
+            },
+            "transmittance": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "solarTransmittance": {
+              "dataType": "Real",
+              "optional": true
+            },
+            "construction": {
+              "dataType": "Reference",
+              "optional": true
+            },
+            "element": {
+              "dataType": "Integer",
+              "optional": true
+            },
+            "groundTransmittance": {
+              "dataType": "Real",
               "optional": true
             }
           }
